@@ -33,6 +33,7 @@ Table of Contents
    * [Workflows](#workflows)
 * [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
 * [Common questions](#common-questions)
+   * [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
    * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
    * [How to redundancy filter sequences with identical length and 100\x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
@@ -969,6 +970,13 @@ Common questions
 
 This section describes common questions.
 
+### How is MMseqs handling low complexity
+MMseqs uses reduces low complexity effects on the query and target database. 
+
+Query sequences are handled by an amino acid local compositional bias correction. In prefilter and alignment stages we apply a correction to substitution matrix scores assigning lower scores to the matches of amino acids that are overrepresented in the local sequence neighborhood. To switch the compositional bias correction on and off use `--comp-bias-corr`. 
+
+Target sequences low-complexity regions are masked during the prefilter stage. Regions satisfying one of the following criteria are masked out: (1) all 6-mers are under a bit score of 8.75 after amino acid local composition bias correction, (2) four consecutive identical residues, (3) four consecutive 2-mers with at most one mismatch between them, (4) four consecutive 3-mers at most two mismatches. Using GPLv2-licensed code from pfilt ("Getting the most from PSI–BLAST", DT Jones, 2002) and default parameters, we also mask (5) coiled coils and (6) all windows of size 12 that contain only three distinct amino acids. Masking can be controlled with `--mask`.
+
 ### How to search nucleotides against a protein database
 
 To search with nucleotide sequences against a protein database the
@@ -1038,18 +1046,10 @@ Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. For detailed explanation see section
 \[sub:Prefiltering\].
 
-`--z-score [float] Z-score threshold (default: 50.0)`
-
-Prefiltering Z-score cutoff. A lower z-score cutoff yields more results,
-since also less significant results are written to the output. For
-detailed explanation see section \[sub:Prefiltering\].
-
 `--max-seqs Maximum result sequences per query (default=300)`
 
 Maximum number of sequences passing the prefiltering and alignment per
-query. If the prefiltering result list exceeds the `--max-seqs` value,
-only the sequences with the best Z-score pass the prefiltering and are
-aligned in the alignment step.
+query. 
 
 `--max-seq-len [int] Maximum sequence length (default=32000).`
 
