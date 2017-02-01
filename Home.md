@@ -1,6 +1,6 @@
 MMseqs2 User Guide
 ==================
-
+<!--- TOC START -->
 Table of Contents
 -----------------
 * [Summary](#summary)
@@ -40,7 +40,7 @@ Table of Contents
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
 * [Detailed Parameter List](#detailed-parameter-list)
-
+<!--- TOC END -->
 Summary
 -------
 MMseqs2 (Many-against-Many searching) is a software suite to search and
