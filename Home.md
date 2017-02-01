@@ -1,8 +1,8 @@
 MMseqs2 User Guide
-------------------
+==================
 
 Table of Contents
-=================
+-----------------
 * [Summary](#summary)
 * [Installation](#installation)
 * [Getting Started](#getting-started)
