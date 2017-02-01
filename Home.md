@@ -37,7 +37,7 @@ Table of Contents
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
    * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
-   * [How to redundancy filter sequences with identical length and 100\x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
+   * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
 * [Detailed Parameter List](#detailed-parameter-list)
 
@@ -353,7 +353,7 @@ And the three core modules:
 
 Complete list of all tools
 
-``` {.bash language="bash" basicstyle="\footnotesize"}
+```
 Main tools  (for non-experts)
 createdb              Convert protein sequence set in a FASTA file to MMseqs’ sequence DB format
 search                Search with query sequence or profile DB (iteratively) through target sequence DB
@@ -1053,7 +1053,7 @@ target database.
 
 Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. For detailed explanation see section
-\[sub:Prefiltering\].
+[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `--max-seqs Maximum result sequences per query (default=300)`
 
@@ -1083,13 +1083,13 @@ Calculates the clustering of the sequences in the input database.
 
 The database is clustered incrementally in three steps and improves the
 sensitivity of the clustering greatly compared to the general workflow.
-For detailed explanation, see the section \[sub:Clustering\].
+For detailed explanation, see the section [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster).
 
 `-s [float] Target sensitivity in the range [2:9] (default=4).`
 
 Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. For detailed explanation see section
-\[sub:Prefiltering\].
+[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `--max-seqs Maximum result sequences per query (default=300).`
 
@@ -1142,13 +1142,13 @@ database and all sequences in the target database.
 
 Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. For detailed explanation see section
-\[sub:Prefiltering\].
+[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `-k [int] k-mer size in the range [6:7] (default=6).`
 
 The size of k-mers used in the prefiltering. For guidelines for
 choosing a different k as the default, see section
-\[sub:Prefiltering\].
+[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `–k-score [int] Set the K-mer threshold for the K-mer generation.`
 
@@ -1168,7 +1168,7 @@ The length of the longest sequence in the database.
 
 Prefiltering Z-score cutoff. A lower z-score cutoff yields more results,
 since also less significant results are written to the output. For
-detailed explanation see section \[sub:Prefiltering\].
+detailed explanation see section [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `--max-seqs [int] Maximum result sequences per query (default=300).`
 
@@ -1275,7 +1275,7 @@ alignment scores of the sequence pairs.
 
 `–cluster-mode 0 Setcover, 1 connected component, 2 Greedy clustering by sequence length).`
 
-For the description of the three algorithms, see section \[sub:Clustering\_module\].
+For the description of the three algorithms, see section [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster).
 
 `–min-seq-id [float] Minimum sequence identity of sequences in a cluster (default = 0.0)`
 
