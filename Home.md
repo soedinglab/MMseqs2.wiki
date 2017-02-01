@@ -1,4 +1,4 @@
-Summary
+MMseqs2 User Guide
 -------
 
 MMseqs2 (Many-against-Many searching) is a software suite to search and
