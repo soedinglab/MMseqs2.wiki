@@ -313,10 +313,11 @@ Complete list of all tools
 
 ``` {.bash language="bash" basicstyle="\footnotesize"}
 Main tools  (for non-experts)
-createdb       Convert protein sequence set in a FASTA file to MMseqs’ sequence DB format
-Search       Search with query sequence or profile DB (iteratively) through target sequence DB
+createdb              Convert protein sequence set in a FASTA file to MMseqs’ sequence DB format
+search                Search with query sequence or profile DB (iteratively) through target sequence DB
 cluster               Compute clustering of a sequence DB (quadratic time)
 createindex           Precompute index table of sequence DB for faster searches
+linclust              Cluster sequences of >50% sequence identity *in linear time*
 
 Utility tools for format conversions
   createtsv             Create tab-separated flat file from prefilter DB, alignment DB, or cluster DB
@@ -434,7 +435,7 @@ clustering modules into either a simple clustering or a cascaded
 clustering of a sequence database. There are two ways to execute the
 clustering:
 
--   The *Simple clustering* runs the prefiltering, alignment and
+-   The *Simple clustering* runs the hashclust, prefiltering, alignment and
     clustering modules with predefined parameters with a single
     iteration.
 
