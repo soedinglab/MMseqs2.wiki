@@ -1,12 +1,52 @@
 MMseqs2 User Guide
--------
+------------------
 
+Table of Contents
+=================
+* [Summary](#summary)
+* [Installation](#installation)
+* [Getting Started](#getting-started)
+   * [Search](#search)
+   * [Clustering](#clustering)
+* [System Requirements](#system-requirements)
+* [Database Format](#database-format)
+* [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
+* [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
+* [Description of Workflows](#description-of-workflows)
+   * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
+   * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
+      * [Cascaded Clustering](#cascaded-clustering)
+   * [Linear time clustering using mmseqs linclust](#linear-time-clustering-using-mmseqs-linclust)
+   * [Updating a Database Clustering using mmseqs clusterupdate](#updating-a-database-clustering-using-mmseqs-clusterupdate)
+* [Description of Core Modules](#description-of-core-modules)
+   * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
+   * [Local alignment of prefiltering sequences using mmseqs alignment](#local-alignment-of-prefiltering-sequences-using-mmseqs-alignment)
+   * [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster)
+* [Output File Formats](#output-file-formats)
+   * [Prefiltering](#prefiltering)
+   * [Alignment](#alignment)
+   * [Clustering](#clustering-1)
+* [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
+   * [Prefiltering module](#prefiltering-module)
+   * [Alignment Module](#alignment-module)
+   * [Clustering Module](#clustering-module)
+   * [Workflows](#workflows)
+* [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
+* [Common questions](#common-questions)
+   * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
+   * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
+   * [How to redundancy filter sequences with identical length and 100\x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
+   * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
+* [Detailed Parameter List](#detailed-parameter-list)
+
+Summary
+-------
 MMseqs2 (Many-against-Many searching) is a software suite to search and
 cluster huge sequence sets. MMseqs2 is open source GPL-licensed software
 implemented in C++ for Linux and Mac OS. The software is designed to run
 on multiple cores and servers and exhibits very good scalability.
 MMseqs2 reaches the same sensitivity as BLAST magnitude faster and which
-can also perform profile searches like PSI-BLAST but also  270x faster.
+can also perform profile searches like PSI-BLAST but also 270x faster.
 
 At the core of MMseqs2 are two modules for the comparison of two
 sequence sets with each other - the prefiltering and the alignment
