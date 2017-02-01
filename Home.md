@@ -970,6 +970,7 @@ Common questions
 ----------------
 
 This section describes common questions.
+
 ### How is MMseqs computing the sequence identity
 There are two ways MMseqs can compute the sequence identity. 
 
