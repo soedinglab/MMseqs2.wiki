@@ -474,6 +474,16 @@ maximum number of sequences passing the prefiltering and the alignment.
 Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
+### Linear time clustering using `mmseqs linclust`
+Linclust can cluster sequences down to 50% pairwise sequence similarity and its runtime scales linearly with the input set size.
+Linclust is composed of five stages: 1.) Finding exact k-mer matches `kmermatcher`, 2.) Hamming distance pre-clustering `rescorediagonal and clust`, 3.) Ungapped alignment filtering `rescorediagonal`, 4.) Local gapped sequence alignment `align` and 5.) Clustering using greedy set cover `clust`.     
+Linclust needs a sequence database converted with `createdb` and an empty directory for temporary files. Then, you can run
+the clustering with. 
+
+    $ mmseqs linclust inDB outDB tmp
+
+The output format of linclust is the same format as in `mmseqs cluster`.  
+
 ### Updating a Database Clustering using `mmseqs clusterupdate`
 
 To run the updating, you need the old and the new version of your
