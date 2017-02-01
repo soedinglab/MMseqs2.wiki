@@ -40,6 +40,7 @@ Table of Contents
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
 * [Detailed Parameter List](#detailed-parameter-list)
+* [License Terms](#license-terms)
 <!--- TOC END -->
 Summary
 -------
@@ -1292,3 +1293,7 @@ maximum possible number of sequences in the cluster.
 
 Verbosity level in the range [0:3]. With verbosity 0, there is no
 terminal output.
+
+License Terms
+-------------
+The software is made available under the terms of the GNU General Public License v3.0. Its contributors assume no responsibility for errors or omissions in the software.
