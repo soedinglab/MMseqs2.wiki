@@ -42,6 +42,7 @@ Table of Contents
 * [Detailed Parameter List](#detailed-parameter-list)
 * [License Terms](#license-terms)
 <!--- TOC END -->
+
 Summary
 -------
 MMseqs2 (Many-against-Many searching) is a software suite to search and
