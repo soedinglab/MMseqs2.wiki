@@ -1038,6 +1038,22 @@ could be used instead if the backtrace is not needed. This would save
 disk space. The backtrace is however computed anyway (for the
 calculation of the sequence identities) and then discarded.
 
+### How to manually cascade clusterings 
+It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
+
+    # first clustering run
+    mkdir tmp1
+    mmseqs linclust sequenceDB clu1 tmp1
+    # extract ids of representative sequences from prev. clustering
+    awk '{ print  }' "clu1.index" > “order_frag"
+    # create a subset of the sequenceDB only with representative sequences
+    mmseqs createsubdb "order_frag" sequenceDB “cluSequenceDB”
+    # cluster representative sequences
+    mkdir tmp2
+    mmseqs cluster "cluSequenceDB” clu2 tmp2
+    # merge two clusterings in to one results
+    mmseqs mergecluster sequenceDB final_clu clu1 clu2
+
 Detailed Parameter List
 -----------------------
 
