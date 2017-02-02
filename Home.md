@@ -39,6 +39,7 @@ Table of Contents
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
+   * [How to manually cascade clusterings](#how-to-manually-cascade-clusterings)
 * [Detailed Parameter List](#detailed-parameter-list)
 * [License Terms](#license-terms)
 <!--- TOC END -->
