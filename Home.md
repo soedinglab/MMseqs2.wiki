@@ -16,7 +16,7 @@ Table of Contents
    * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
    * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
       * [Cascaded Clustering](#cascaded-clustering)
-   * [Linear time clustering using mmseqs linclust](#linear-time-clustering-using-mmseqs-linclust)
+   * [Linear time clustering using mmseqs _linclust_](#linear-time-clustering-using-mmseqs-linclust)
    * [Updating a Database Clustering using mmseqs clusterupdate](#updating-a-database-clustering-using-mmseqs-clusterupdate)
 * [Description of Core Modules](#description-of-core-modules)
    * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
@@ -521,13 +521,16 @@ to cluster larger databases and to obtain maximum sensitivity.
 
 ### Linear time clustering using `mmseqs linclust`
 Linclust can cluster sequences down to 50% pairwise sequence similarity and its runtime scales linearly with the input set size.
-Linclust is composed of five stages: 1.) Finding exact k-mer matches `kmermatcher`, 2.) Hamming distance pre-clustering `rescorediagonal and clust`, 3.) Ungapped alignment filtering `rescorediagonal`, 4.) Local gapped sequence alignment `align` and 5.) Clustering using greedy set cover `clust`.     
-Linclust needs a sequence database converted with `createdb` and an empty directory for temporary files. Then, you can run
-the clustering with. 
+Linclust is composed of five stages: 1.) Finding exact k-mer matches with `kmermatcher`, 2.) Hamming distance pre-clustering with `rescorediagonal` and `clust`, 3.) Ungapped alignment filtering with `rescorediagonal`, 4.) Local gapped sequence alignment with `align` and 5.) Clustering using greedy set cover with `clust`.     
+Linclust needs a sequence database created by `createdb` and an empty directory for temporary files. Then, you can run
+the clustering with the following command:
 
     $ mmseqs linclust inDB outDB tmp
 
-The output format of linclust is the same format as in `mmseqs cluster`.  
+Increasing the k-mers selected per sequence increases the sensitivity of linclust at a moderate loss of speed. 
+Use the paramter `--kmer-per-seq` to increase the number of k-mers selected per sequence. The default is 20 k-mers per sequence. 
+
+The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering](#clustering-1).
 
 ### Updating a Database Clustering using `mmseqs clusterupdate`
 
