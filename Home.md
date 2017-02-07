@@ -34,6 +34,7 @@ Table of Contents
 * [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
 * [Common questions](#common-questions)
    * [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
+   * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
    * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
@@ -985,6 +986,10 @@ There are two ways MMseqs can compute the sequence identity.
   (2) the fraction of identical residues in the alignment relative to the number of aligned columns including gaps. This option is only activated while using `--alignment-mode 3`.
 
 Both measures produces very similar results.
+
+### How to restart a search or clustering workflow
+MMseqs checks if files are already computed in the `tmpDir` and skips already computed results. 
+To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognise the temporary files that should be deleted by their file ending `.[0-9]+`. 
 
 ### How is MMseqs handling low complexity
 MMseqs uses reduces low complexity effects on the query and target database. 
