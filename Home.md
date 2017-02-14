@@ -248,6 +248,7 @@ result2flat can produce a result.
 Having a big database of sequences that you already clustered, you may want to cluster a newer version of your sequence database without re-clustering everything from scratch. Here is an example of how to proceed:
 
 Let's create an older version of the DB.fasta by trimming out some sequences:
+
     $ cd examples
     $ awk '/^>/{seqCount++;} {if (seqCount <= 19000) {print $0;}}' DB.fasta > DB_trimmed.fasta
 
