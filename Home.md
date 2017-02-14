@@ -8,7 +8,7 @@ Table of Contents
 * [Getting Started](#getting-started)
    * [Search](#search)
    * [Clustering](#clustering)
-   * [Updating a clustered database](#updating-a-cluster-database)
+   * [Updating a clustered database](#updating-a-clustered-database)
 * [System Requirements](#system-requirements)
 * [Database Format](#database-format)
 * [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
