@@ -8,6 +8,7 @@ Table of Contents
 * [Getting Started](#getting-started)
    * [Search](#search)
    * [Clustering](#clustering)
+   * [Updating a clustered database](#updating-a-cluster-database)
 * [System Requirements](#system-requirements)
 * [Database Format](#database-format)
 * [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
@@ -241,6 +242,27 @@ result2flat can produce a result.
 
     $ mmseqs createseqfiledb DB DB_clu DB_clu_seq
     $ mmseqs result2flat DB DB DB_clu_seq DB_clu_seq.fasta
+
+### Updating a clustered database
+
+Having a big database of sequences that you already clustered, you may want to cluster a newer version of your sequence database without re-clustering everything from scratch. Here is an example of how to proceed:
+
+Let's create an older version of the DB.fasta by trimming out some sequences:
+    $ cd examples
+    $ awk '/^>/{seqCount++;} {if (seqCount <= 19000) {print $0;}}' DB.fasta > DB_trimmed.fasta
+
+Now we create the FFindex sequence databases, and cluster the old (trimmed) database:
+
+    $ mmseqs createdb DB.fasta DB_new
+    $ mmseqs createdb DB_trimmed.fasta DB_trimmed
+    $ mkdir tmp
+    $ mmseqs cluster DB_trimmed DB_trimmed_clu
+
+If you want to update DB_trimmed_clu with the newer version of your database DB_new
+    $ rm tmp/*
+    $ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_clusterupdate tmp
+
+DB_clusterupdate contains now the fresh clustering of DB_new.
 
 System Requirements
 -------------------
