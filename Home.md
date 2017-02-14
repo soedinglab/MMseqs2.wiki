@@ -257,9 +257,10 @@ Now we create the FFindex sequence databases, and cluster the old (trimmed) data
     $ mmseqs createdb DB.fasta DB_new
     $ mmseqs createdb DB_trimmed.fasta DB_trimmed
     $ mkdir tmp
-    $ mmseqs cluster DB_trimmed DB_trimmed_clu
+    $ mmseqs cluster DB_trimmed DB_trimmed_clu tmp
 
 If you want to update DB_trimmed_clu with the newer version of your database DB_new
+
     $ rm tmp/*
     $ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_clusterupdate tmp
 
