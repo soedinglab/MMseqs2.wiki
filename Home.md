@@ -34,7 +34,7 @@ Table of Contents
    * [Workflows](#workflows)
 * [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
 * [Common questions](#common-questions)
-   * [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-clustering)
+   * [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
    * [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
