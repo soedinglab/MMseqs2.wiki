@@ -35,6 +35,7 @@ Table of Contents
 * [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
 * [Common questions](#common-questions)
    * [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
+   * [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-clustering)
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
    * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
@@ -1001,6 +1002,36 @@ Common questions
 ----------------
 
 This section describes common questions.
+
+
+### How to set the right alignment coverage to cluster 
+MMseqs has two modes to control the coverage. 
+
+ (1) `-c` only sequences are clustered that have a sequence length overlap greater than x% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80%.
+
+For example:
+
+     q: MAVGTACRPA
+     t: -AVGTAC---
+The coverage of would be 6/10=60%
+
+     q: -AVGTAC---
+     t: MAVGTACRPA
+The coverage of would be 6/10=60%
+
+ (2) `--target-cov` only sequences are clustered that have a sequence length overlap greater than x% of the target sequence. The target-cov can be used to cluster fragments protein fragments. When using `--target-cov`. To avoid that fragments might become representative sequence it is recommended to use `--cluster-mode 2`.
+
+For example:
+
+     q: MAVGTACRPA
+     t: -AVGTAC---
+
+The target coverage would be 6/6=100%
+
+     q: -AVGTAC---
+     t: MAVGTACRPA
+
+The target coverage would be 6/10=60%
 
 ### How is MMseqs computing the sequence identity
 There are two ways MMseqs can compute the sequence identity. 
