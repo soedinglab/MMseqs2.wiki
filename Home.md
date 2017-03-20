@@ -1121,11 +1121,11 @@ It is possible to cluster the representative sequences of an clustering run and 
 ### How to create a HHblits database
 One can turn the output of a search into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database hhblitsDB:
 
-    $ mmseqs search DBquery DBtarget searchOut tmp
-    $ mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
-    $ ln -s searchMsa_ca3m searchMsa_ca3m.ffdata
-    $ ln -s searchMsa_ca3m.index searchMsa_ca3m.ffindex
-    $ mpirun -np 2 cstranslate_mpi -i searchMsa -o hhblitsDB -A /path/to/cs219.lib -I ca3m
+    mmseqs search DBquery DBtarget searchOut tmp
+    mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
+    ln -s searchMsa_ca3m searchMsa_ca3m.ffdata
+    ln -s searchMsa_ca3m.index searchMsa_ca3m.ffindex
+    mpirun -np 2 cstranslate_mpi -i searchMsa -o hhblitsDB -A /path/to/cs219.lib -I ca3m
 
 The file /path/to/cs219.lib is provided in the subfolder "data" of your HH-suite installation.
 
