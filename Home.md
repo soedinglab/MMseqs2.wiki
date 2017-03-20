@@ -43,6 +43,7 @@ Table of Contents
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to manually cascade clusterings](#how-to-manually-cascade-clusterings)
+   * [How to create a HHblits database](#how-to-create-a-hhblits-database)
 * [Detailed Parameter List](#detailed-parameter-list)
 * [License Terms](#license-terms)
 <!--- TOC END -->
@@ -1117,6 +1118,17 @@ It is possible to cluster the representative sequences of an clustering run and 
     mmseqs cluster "cluSequenceDB” clu2 tmp2
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
+### How to create a HHblits database
+One can turn the output of a search into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database hhblitsDB:
+
+    $ mmseqs search DBquery DBtarget searchOut tmp
+    $ mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
+    $ ln -s searchMsa_ca3m searchMsa_ca3m.ffdata
+    $ ln -s searchMsa_ca3m.index searchMsa_ca3m.ffindex
+    $ mpirun -np 2 cstranslate_mpi -i searchMsa -o hhblitsDB -A /path/to/cs219.lib -I ca3m
+
+The file /path/to/cs219.lib is provided in the subfolder "data" of your HH-suite installation.
+
 
 Detailed Parameter List
 -----------------------
