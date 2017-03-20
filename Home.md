@@ -1119,7 +1119,7 @@ It is possible to cluster the representative sequences of an clustering run and 
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
 ### How to create a HHblits database
-One can turn the output of a search into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database hhblitsDB:
+One can turn the output of a search (or clustering) into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database "hhblitsDB" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
 
     mmseqs search DBquery DBtarget searchOut tmp
     mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
