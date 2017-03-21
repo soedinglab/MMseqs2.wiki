@@ -1119,13 +1119,13 @@ It is possible to cluster the representative sequences of an clustering run and 
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
 ### How to create a HHblits database
-One can turn the output of a search (or clustering) into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database "hhblitsDB" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
+One can turn the output of a search (or clustering) into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
 
     mmseqs search DBquery DBtarget searchOut tmp
     mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
     ln -s searchMsa_ca3m searchMsa_ca3m.ffdata
     ln -s searchMsa_ca3m.index searchMsa_ca3m.ffindex
-    mpirun -np 2 cstranslate_mpi -i searchMsa -o hhblitsDB -A /path/to/cs219.lib -I ca3m
+    mpirun -np 2 cstranslate_mpi -i searchMsa -o searchMsa_cs219 -A /path/to/cs219.lib -I ca3m
 
 The file /path/to/cs219.lib is provided in the subfolder "data" of your HH-suite installation.
 
@@ -1139,7 +1139,7 @@ For creating a HHblits database from a clustering, the procedure is almost the s
     ln -s DB_h.index cluMsa_header.ffindex
     ln -s DB cluMsa_sequence.ffdata
     ln -s DB.index cluMsa_sequence.ffindex
-    mpirun -np 2 cstranslate_mpi -i cluMsa -o hhblitsDB -A /path/to/cs219.lib -I ca3m
+    mpirun -np 2 cstranslate_mpi -i cluMsa -o cluMsa_cs219 -A /path/to/cs219.lib -I ca3m
 
 
 Detailed Parameter List
