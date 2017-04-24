@@ -385,58 +385,54 @@ Complete list of all tools
 
 ```
 Main tools  (for non-experts)
-createdb              Convert protein sequence set in a FASTA file to MMseqs’ sequence DB format
-search                Search with query sequence or profile DB (iteratively) through target sequence DB
-cluster               Compute clustering of a sequence DB (quadratic time)
-createindex           Precompute index table of sequence DB for faster searches
-linclust              Cluster sequences of >50% sequence identity *in linear time*
+  createdb          	Convert protein sequence set in a FASTA file to MMseqs’ sequence DB format
+  search            	Search with query sequence or profile DB (iteratively) through target sequence DB
+  cluster           	Compute clustering of a sequence DB (quadratic time)
+  createindex       	Precompute index table of sequence DB for faster searches
 
 Utility tools for format conversions
-  createtsv             Create tab-separated flat file from prefilter DB, alignment DB, or cluster DB
-  convertalis           Convert alignment DB to BLAST-tab format, SAM flat file, or to raw pairwise alignments
-  convertprofiledb      Convert ffindex DB of HMM/HMMER3/PSSM files to MMseqs profile DB
-  convert2fasta         Convert sequence DB to FASTA format
-  result2flat           Create a FASTA-like flat file from prefilter DB, alignment DB, or cluster DB
+  createtsv         	Create tab-separated flat file from prefilter DB, alignment DB, or cluster DB
+  convertalis       	Convert alignment DB to BLAST-tab format, SAM flat file, or to raw pairwise alignments
+  convertprofiledb  	Convert ffindex DB of HMM/HMMER3/PSSM files to MMseqs profile DB
+  convert2fasta     	Convert sequence DB to FASTA format
+  result2flat       	Create a FASTA-like flat file from prefilter DB, alignment DB, or cluster DB
 
 Utility tools for clustering
-  clusterupdate         Update clustering of old sequence DB to clustering of new sequence DB
-  createseqfiledb       Create DB of unaligned FASTA files (1 per cluster) from sequence DB and cluster DB
-  mergeclusters         Merge multiple cluster DBs into single cluster DB
+  clusterupdate     	Update clustering of old sequence DB to clustering of new sequence DB
+  createseqfiledb   	Create DB of unaligned FASTA files (1 per cluster) from sequence DB and cluster DB
+  mergeclusters     	Merge multiple cluster DBs into single cluster DB
 
 Core tools (for advanced users)
-  prefilter             Search with query sequence / profile DB through target DB (k-mer matching + ungapped alignment)
-  align                 Compute Smith-Waterman alignments for previous results (e.g. prefilter DB, cluster DB)
-  clust                 Cluster sequence DB from alignment DB (e.g. created by searching DB against itself)
-  clustlinear           Cluster sequences of >70% sequence identity *in linear time*
-  clusthash             Cluster sequences of same length and >90% sequence identity *in linear time*
+  prefilter         	Search with query sequence / profile DB through target DB (k-mer matching + ungapped alignment)
+  align             	Compute Smith-Waterman alignments for previous results (e.g. prefilter DB, cluster DB)
+  clust             	Cluster sequence DB from alignment DB (e.g. created by searching DB against itself)
+  clustlinear       	Cluster sequences of >70% sequence identity *in linear time*
+  clusthash         	Cluster sequences of same length and >90% sequence identity *in linear time*
 
 Utility tools to manipulate DBs
-  extractorfs           Extract open reading frames from all six frames from nucleotide sequence DB
-  translatenucs         Translate nucleotide sequence DB into protein sequence DB
-  swapresults           Reformat prefilter/alignment/cluster DB as if target DB had been searched through query DB
-  mergedbs              Merge multiple DBs into a single DB, based on IDs (names) of entries
-  splitdb               Split a mmseqs DB into multiple DBs
-  subtractdbs           Generate a DB with entries of first DB not occurring in second DB
-  filterdb              Filter a DB by conditioning (regex, numerical, ...) on one of its whitespace-separated columns
-  createsubdb           Create a subset of a DB from a file of IDs of entries
-  result2profile        Compute profile and consensus DB from a prefilter, alignment or cluster DB
-  result2msa            Generate MSAs for queries by locally aligning their matched targets in prefilter/alignment/cluster DB
-  result2stats          Compute statistics for each entry in a sequence, prefilter, alignment or cluster DB
+  extractorfs       	Extract open reading frames from all six frames from nucleotide sequence DB
+  translatenucs     	Translate nucleotide sequence DB into protein sequence DB
+  swapresults       	Reformat prefilter/alignment/cluster DB as if target DB had been searched through query DB
+  mergedbs          	Merge multiple DBs into a single DB, based on IDs (names) of entries
+  splitdb           	Split a mmseqs DB into multiple DBs
+  subtractdbs       	Generate a DB with entries of first DB not occurring in second DB
+  filterdb          	Filter a DB by conditioning (regex, numerical, ...) on one of its whitespace-separated columns
+  createsubdb       	Create a subset of a DB from a file of IDs of entries
+  result2profile    	Compute profile and consensus DB from a prefilter, alignment or cluster DB
+  result2msa        	Generate MSAs for queries by locally aligning their matched targets in prefilter/alignment/cluster DB
+  result2stats      	Compute statistics for each entry in a sequence, prefilter, alignment or cluster DB
 
 Special-purpose utilities
-  diffseqdbs            Find IDs of sequences kept, added and removed between two versions of sequence DB
-  concatdbs             Concatenate two DBs, giving new IDs to entries from second input DB
-  summarizetabs         Extract annotations from HHblits BAST-tab-formatted results
-  gff2db                Turn a gff3 (generic feature format) file into a gff3 DB
-  maskbygff             X out sequence regions in a sequence DB by features in a gff3 file
-  prefixid              For each entry in a DB prepend the entry ID to the entry itself
-  convertkb             Convert UniProt knowledge flat file into knowledge DB for the selected column types
-  summarizeheaders      Return a new summarized header DB from the UniProt headers of a cluster DB
-  extractalignedregion  Extract aligned sequence region
-  extractdomains        Extract highest scoring alignment region for each sequence from BLAST-tab file
-
-Bash completion for tools and parameters can be installed by adding "source path/to/mmseqs/util/bash-completion.sh" to your "$HOME/.bash_profile".
-Include the location of the MMseqs binaries is in your "$PATH" environment variable.
+  diffseqdbs        	Find IDs of sequences kept, added and removed between two versions of sequence DB
+  concatdbs         	Concatenate two DBs, giving new IDs to entries from second input DB
+  summarizetabs     	Extract annotations from HHblits BAST-tab-formatted results
+  gff2db            	Turn a gff3 (generic feature format) file into a gff3 DB
+  maskbygff         	X out sequence regions in a sequence DB by features in a gff3 file
+  prefixid          	For each entry in a DB prepend the entry ID to the entry itself
+  convertkb         	Convert UniProt knowledge flat file into knowledge DB for the selected column types
+  summarizeheaders  	Return a new summarized header DB from the UniProt headers of a cluster DB
+  extractalignedregion	Extract aligned sequence region
+  extractdomains    	Extract highest scoring alignment region for each sequence from BLAST-tab file
 ```
 
 Description of Workflows
@@ -507,12 +503,12 @@ clustering modules into either a simple clustering or a cascaded
 clustering of a sequence database. There are two ways to execute the
 clustering:
 
--   The *Simple clustering* runs the hashclust, prefiltering, alignment and
+-   The *Simple clustering* runs the linclust, prefiltering, alignment and
     clustering modules with predefined parameters with a single
     iteration.
 
 -   *Cascaded clustering* clusters the sequence database using the
-    prefiltering, alignment and clustering modules incrementally in
+    as first step linclust and then prefiltering, alignment and clustering modules incrementally in
     three steps.
 
 #### Cascaded Clustering
