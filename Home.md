@@ -1070,8 +1070,8 @@ by `translatenucleotide`.
 To extract the representative of a clustering the following commands can
 be used.
 
-    mmseqs result2msa sequenceDB sequenceDB clu clu_rep --only-rep-seq
-    mmseqs result2flat sequenceDB sequenceDB clu_rep clu_rep.fasta
+    mmseqs result2repseq sequenceDB clu clu_rep
+    mmseqs result2flat sequenceDB sequenceDB clu_rep clu_rep.fasta --use-fasta-header
 
 ### How to redundancy filter sequences with identical length and 100% length overlap.
 
