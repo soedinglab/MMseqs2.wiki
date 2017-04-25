@@ -45,6 +45,8 @@ Table of Contents
    * [How to manually cascade clusterings](#how-to-manually-cascade-clusterings)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
 * [Detailed Parameter List](#detailed-parameter-list)
+* [Developers Guide](#developers-guide)
+   * [Regression test](#regression-test)
 * [License Terms](#license-terms)
 <!--- TOC END -->
 
@@ -1394,6 +1396,34 @@ maximum possible number of sequences in the cluster.
 
 Verbosity level in the range [0:3]. With verbosity 0, there is no
 terminal output.
+
+Developers Guide
+-------------
+### Regression test
+
+To run a search regression test execute the following steps: 
+    
+    # download the runner script and set permissions 
+    $ wget https://bitbucket.org/martin_steinegger/mmseqs-benchmark/raw/master/scripts/run_codeship_pipeline.sh
+    $ chmod +x run_codeship_pipeline.sh
+
+    # change three varialbes in this file edit the following variables:
+    # If you dont have AVX2 on the machine just comment all lines containing MMSEQSAVX
+
+`BASE_DIR="$HOME/clone/regression_test”`
+`MMSEQSSSE="$HOME/clone/build/src/mmseqs”`
+`MMSEQSAVX="$HOME/clone/build_avx2/src/mmseqs"`
+
+    # run script and set CI_COMMIT_ID to some non-empty string (in our CI system this is automatically set to the git commit).
+    $ CI_COMMIT_ID="TESTING" ./run_codeship_pipeline.sh
+
+    # The script will return an error code != 0 if there is a regression in sensitivity of MMseqs2. The error code can be checked with "echo $?".  
+    $ [ $? -eq 1 ] && echo "Error"
+
+It will print a report with sensitivity AUCs it achieved and then error out if it did not achieve the minimum AUCs. Currently 0.235 for normal sequence searches and 0.331 for profile searches.
+
+
+
 
 License Terms
 -------------
