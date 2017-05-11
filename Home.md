@@ -282,7 +282,7 @@ We offer an option for limiting the memory usage at the cost of longer
 runtimes. The database is split into chunks and the program only holds
 one chunk in memory at any time. For clustering large databases
 containing tens of millions of sequences, you should provide enough free
-disc space (≈500 GB). In section [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), we will discuss the runtime, memory
+disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), we will discuss the runtime, memory
 and disc space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
