@@ -21,7 +21,7 @@ Table of Contents
    * [Updating a Database Clustering using mmseqs clusterupdate](#updating-a-database-clustering-using-mmseqs-clusterupdate)
 * [Description of Core Modules](#description-of-core-modules)
    * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
-   * [Local alignment of prefiltering sequences using mmseqs alignment](#local-alignment-of-prefiltering-sequences-using-mmseqs-alignment)
+   * [Local alignment of prefiltering sequences using mmseqs align](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
    * [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster)
 * [Output File Formats](#output-file-formats)
    * [Prefiltering](#prefiltering)
@@ -381,7 +381,7 @@ And the three core modules:
 
 -   `mmseqs clust:` Computes a similarity clustering of a sequence
     database based on Smith Waterman alignment scores of the sequence
-    pairs computed by `mmseqs alignment`.
+    pairs computed by `mmseqs align`.
 
 Complete list of all tools
 
@@ -648,7 +648,7 @@ matching should take most of the computation time, which is only the
 case for large databases. As default MMseqs try to compute the optimal
 k-mer length based on the target database size.
 
-### Local alignment of prefiltering sequences using `mmseqs alignment`
+### Local alignment of prefiltering sequences using `mmseqs align`
 
 In the alignment module, you can also specify either identical or
 different query and target databases. If you want to do a clustering in
