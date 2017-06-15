@@ -1085,8 +1085,8 @@ that satisfy the sequence identity threshold into the same cluster.
 
 Example: cluster sequences at 90% sequence identity
 
-    mmseqs clusterhash sequenceDB resultDB --min-seq-id 0.9
-    mmseqs cluster sequenceDB resultDB clusterDB
+    mmseqs clusthash sequenceDB resultDB --min-seq-id 0.9
+    mmseqs clust sequenceDB resultDB clusterDB
 
 ### How to add sequence identities and other alignment information to a clustering result.
 
