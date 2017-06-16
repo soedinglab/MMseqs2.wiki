@@ -1058,8 +1058,8 @@ To search with nucleotide sequences against a protein database the
 following protocol can be used.
 
     mmseqs createdb nucl.fasta nucldb
-    mmseqs extractorf nucldb nucldb_orf --longest-orf --min-length 30 --max-length 48000
-    mmseqs translatenucleotide  nucldb_orf nucldb_orf_aa
+    mmseqs extractorfs nucldb nucldb_orf --longest-orf --min-length 30 --max-length 48000
+    mmseqs translatenucs  nucldb_orf nucldb_orf_aa
     mmseqs search nucldb_orf_aa targetDB resultDB tmp 
 
 First you convert your DNA fasta file to a mmseqs database with
