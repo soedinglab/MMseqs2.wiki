@@ -1047,7 +1047,9 @@ To restart delete temporary result files from the crashing step that were create
 
 If the job crashed while merging files the can be merged manually using ffindex_build (https://github.com/soedinglab/ffindex_soedinglab). For example, if the merge step of the alignment fails while using 56 threads then the result could be recovered by using the following command.
 
-`for i in $(seq 0 55); do ffindex_build -a aln{,.index} -d aln.$i  -i aln.index.$i ; done`
+    for i in $(seq 0 55); do ffindex_build -a aln{,.tmp.index} -d aln.$i  -i aln.index.$i ; done
+    LC_ALL=C sort --parallel 28 -n -k 1,1 aln.tmp.index > aln.index
+
 
 ### How is MMseqs handling low complexity
 MMseqs uses reduces low complexity effects on the query and target database. 
