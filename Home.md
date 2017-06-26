@@ -1045,6 +1045,10 @@ Both measures produces very similar results.
 MMseqs checks if files are already computed in the `tmpDir` and skips already computed results. 
 To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognise the temporary files that should be deleted by their file ending `.[0-9]+`. 
 
+If the job crashed while merging files the can be merged manually using ffindex_build (https://github.com/soedinglab/ffindex_soedinglab). For example, if the merge step of the alignment fails while using 56 threads then the result could be recovered by using the following command.
+
+`for i in $(seq 0 55); do ffindex_build -a aln{,.index} -d aln.$i  -i aln.index.$i ; done`
+
 ### How is MMseqs handling low complexity
 MMseqs uses reduces low complexity effects on the query and target database. 
 
