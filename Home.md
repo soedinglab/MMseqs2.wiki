@@ -47,6 +47,7 @@ Table of Contents
 * [Detailed Parameter List](#detailed-parameter-list)
 * [Developers Guide](#developers-guide)
    * [Regression test](#regression-test)
+   * [Sanitizers](#sanitizers)
 * [License Terms](#license-terms)
 <!--- TOC END -->
 
@@ -1428,7 +1429,15 @@ To run a search regression test execute the following steps:
 
 It will print a report with sensitivity AUCs it achieved and then error out if it did not achieve the minimum AUCs. Currently 0.235 for normal sequence searches and 0.331 for profile searches.
 
+### Sanitizers
 
+MMseqs2 can be built with [Asan](https://github.com/google/sanitizers/wiki/AddressSanitizer)/[Msan](https://github.com/google/sanitizers/wiki/MemorySanitizer)/[Ubsan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)/[Tsan](https://clang.llvm.org/docs/ThreadSanitizer.html) support by specifying calling:
+
+```
+cmake -DHAVE_SANITIZER=1 -DCMAKE_BUILD_TYPE=Asan ...
+```
+
+Replace Asan with Msan, Ubsan or Tsan for the other sanitizers. CMake will error and abort if your compiler does not support the respective sanitizer.
 
 
 License Terms
