@@ -1431,13 +1431,13 @@ It will print a report with sensitivity AUCs it achieved and then error out if i
 
 ### Sanitizers
 
-MMseqs2 can be built with [Asan](https://github.com/google/sanitizers/wiki/AddressSanitizer)/[Msan](https://github.com/google/sanitizers/wiki/MemorySanitizer)/[Ubsan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)/[Tsan](https://clang.llvm.org/docs/ThreadSanitizer.html) support by specifying calling:
+MMseqs2 can be built with [ASan](https://github.com/google/sanitizers/wiki/AddressSanitizer)/[MSan](https://github.com/google/sanitizers/wiki/MemorySanitizer)/[UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)/[TSan](https://clang.llvm.org/docs/ThreadSanitizer.html) support by specifying calling:
 
 ```
-cmake -DHAVE_SANITIZER=1 -DCMAKE_BUILD_TYPE=Asan ...
+cmake -DHAVE_SANITIZER=1 -DCMAKE_BUILD_TYPE=ASan ...
 ```
 
-Replace Asan with Msan, Ubsan or Tsan for the other sanitizers. CMake will error and abort if your compiler does not support the respective sanitizer.
+Replace ASan with MSan, UBsan or TSan for the other sanitizers. CMake will error and abort if your compiler does not support the respective sanitizer.
 
 
 License Terms
