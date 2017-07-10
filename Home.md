@@ -730,16 +730,16 @@ The database accession code is a numerical id of the query which was
 sequentially assigned by `createdb`. Each line in the prefiltering
 result database record (= one match) has the following format:
 
-    targetID E-value diagonal
+    targetID -log(E-value) diagonal
 
 where `targetID` is the database identifier of the matched sequence,
-`E-value` is the ungapped E-value of the match and `diagonal` is the
+`-log(E-value)` is the ungapped negative logarithmic E-value of the match and `diagonal` is the
 diagonal on which the match occurs. Example of a prefiltering. The first
-line is a hit in diagonal 0 with an e-value of 8.60e-39.
+line is a hit at sequence 2 on `diagonal` 0 with a `-log(e-value)` of 71 (e-value 1.46e-31).
 
-    2       8.60e-39        0
-    3       2.85e-37        0
-    5       1.99e-36        8
+    2       71        0
+    3       35        0
+    5       -2        8
 
 ### Alignment
 
