@@ -1007,7 +1007,7 @@ This section describes common questions.
 ### How to set the right alignment coverage to cluster 
 MMseqs has two modes to control the coverage. 
 
- (1) `-c` only sequences are clustered that have a sequence length overlap greater than x% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80%.
+ (1) With `--cov-mode 1 -c [0.0,1.0]` only sequences are clustered that have a sequence length overlap greater than X% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80% (`-c 0.8`).
 
 For example:
 
@@ -1019,7 +1019,7 @@ The coverage of would be 6/10=60%
      t: MAVGTACRPA
 The coverage of would be 6/10=60%
 
- (2) `--target-cov` only sequences are clustered that have a sequence length overlap greater than x% of the target sequence. The target-cov can be used to cluster fragments protein fragments. When using `--target-cov`. To avoid that fragments might become representative sequence it is recommended to use `--cluster-mode 2`.
+ (2) With `--cov-mode 1 -c [0.0,1.0]` (target-cov mode) only sequences are clustered that have a sequence length overlap greater than X% of the target sequence. The target cov mode can be used to cluster protein fragments. To suppress fragments from becoming representative sequences, it is recommended to use `--cluster-mode 2` in conjunction with `--cov-mode 1`.
 
 For example:
 
