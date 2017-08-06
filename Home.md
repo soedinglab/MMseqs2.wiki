@@ -1192,8 +1192,9 @@ Read more about how MMseqs is computing sequence identity in section
 [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity).
 
 `--cov-mode [int] "0: coverage of query and target, 1: coverage of target [0:1] (default=0).`
+`-c [float] "list matches above this fraction of covered residues (see cov-mode) [0.0:1.0] (default=0.8).`
 Read more about coverage is computed at section 
-
+[How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
 
 ### Updating Workflow
 
