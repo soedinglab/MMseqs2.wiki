@@ -122,7 +122,7 @@ subcommands and parameters can be installed by sourcing the
 
 `source path/to/mmseqs/util/bash-completion.sh`
 
-#### Homebrew
+#### Homebrew (Linux/MacOS)
 
 If you are using Mac OS you can install MMseqs through [Homebrew](http://brew.sh/) by
 executing the following:
