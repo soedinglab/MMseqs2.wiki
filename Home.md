@@ -37,6 +37,7 @@ Table of Contents
    * [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
    * [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
+   * [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
    * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
@@ -1050,6 +1051,22 @@ If the job crashed while merging files the can be merged manually using ffindex_
     for i in $(seq 0 55); do ffindex_build -a aln{,.tmp.index} -d aln.$i  -i aln.index.$i ; done
     LC_ALL=C sort --parallel 28 -n -k 1,1 aln.tmp.index > aln.index
 
+### How to find the best hit the fastest way
+MMseqs can apply an iterative appraoch to speed up best-hit-searches. It will start searching with the lowest sensitivity defined with `--start-sens` and search until the target sensitivity `-s` is reached.
+The step size can be defined with `--sens-step-size`. 
+```
+S_next_it = S_prev_it + S_step_size
+```
+
+Queries are only used again in the next iteration, if no match could be found that fullfillled the acceptance critiera in the previous iteration.
+
+For example the following search performs three search steps with sensitivity `-s` 1, 4 and 7.
+
+```
+    mmseqs search queryDB targetDB resultDB tmp --start-sens 1 --sens-step-size 3 -s 7
+```
+
+Using this iterative approach can speed up best-hit-searches 4-10 times. 
 
 ### How is MMseqs handling low complexity
 MMseqs uses reduces low complexity effects on the query and target database. 
