@@ -44,7 +44,7 @@ Table of Contents
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to manually cascade clusterings](#how-to-manually-cascade-clusterings)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
-* [Detailed Parameter List](#detailed-parameter-list)
+* [Important Parameter to control workflows](#important-parameter-to-control-workflows)
 * [Developers Guide](#developers-guide)
    * [Regression test](#regression-test)
    * [Sanitizers](#sanitizers)
@@ -1143,7 +1143,7 @@ For creating a HHblits database from a clustering, the procedure is almost the s
     mpirun -np 2 cstranslate_mpi -i cluMsa -o cluMsa_cs219 -A /path/to/cs219.lib -I ca3m
 
 
-Important Parameter for to control the workflows
+Important Parameter to control the workflows
 -----------------------
 
 ### Search Workflow
