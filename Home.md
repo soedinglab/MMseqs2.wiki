@@ -261,7 +261,6 @@ Now we create the FFindex sequence databases, and cluster the old (trimmed) data
 
     $ mmseqs createdb DB.fasta DB_new
     $ mmseqs createdb DB_trimmed.fasta DB_trimmed
-    $ mkdir tmp
     $ mmseqs cluster DB_trimmed DB_trimmed_clu tmp
 
 If you want to update DB_trimmed_clu with the newer version of your database DB_new
@@ -1112,17 +1111,14 @@ calculation of the sequence identities) and then discarded.
 It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
 
     # first clustering run
-    mkdir tmp1
     mmseqs linclust sequenceDB clu1 tmp1
-    # extract ids of representative sequences from prev. clustering
-    awk '{ print  }' "clu1.index" > “order_frag"
     # create a subset of the sequenceDB only with representative sequences
-    mmseqs createsubdb "order_frag" sequenceDB “cluSequenceDB”
+    mmseqs createsubdb clu1 sequenceDB cluSequenceDB
     # cluster representative sequences
-    mkdir tmp2
     mmseqs cluster "cluSequenceDB” clu2 tmp2
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
+
 ### How to create a HHblits database
 One can turn the output of a search (or clustering) into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
 
@@ -1161,25 +1157,13 @@ target database.
 
 **Options:**
 
-`-s [float] Target sensitivity in the range [1:9] (default=4).`
+`-s [float] Target sensitivity in the range [1:8.5] (default=4).`
 
 Adjusts the sensitivity of the prefiltering and influences the
-prefiltering run time. For detailed explanation see section
+prefiltering run time. 
+1.0 fastest - 8.5 sensitive. The sensitivty between 8 to 8.5 should be as sensitive as BLAST. 
+For detailed explanation see section
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
-
-`--max-seqs Maximum result sequences per query (default=300)`
-
-Maximum number of sequences passing the prefiltering and alignment per
-query. 
-
-`--max-seq-len [int] Maximum sequence length (default=32000).`
-
-The length of the longest sequence in the input database.
-
-`--sub-mat [file] Amino acid substitution matrix file (default: BLOSUM62).`
-
-Substitution matrices for different sequence diversities in the required
-format can be found in the MMseqs2 `data` folder.
 
 ### Clustering Workflow
 
@@ -1203,21 +1187,13 @@ Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. For detailed explanation see section
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
-`--max-seqs Maximum result sequences per query (default=300).`
+`--min-seq-id [float] list matches above this sequence identity [0.0:1.0] (default=0.0).`
+Read more about how MMseqs is computing sequence identity in section 
+[How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity).
 
-Maximum number of sequences passing the prefiltering and alignment per
-query. If the prefiltering result list exceeds the `--max-seqs` value,
-only the sequences with the best Z-score pass the prefiltering and are
-aligned in the alignment step.
+`--cov-mode [int] "0: coverage of query and target, 1: coverage of target [0:1] (default=0).`
+Read more about coverage is computed at section 
 
-`--max-seq-len [int] Maximum sequence length (default=32000).`
-
-The length of the longest sequence in the database.
-
-`--sub-mat [file] Amino acid substitution matrix file.`
-
-Substitution matrices for different sequence diversities in the required
-format can be found in the MMseqs2 `data` folder.
 
 ### Updating Workflow
 
@@ -1234,10 +1210,6 @@ new sequences from the current version of the same database.
 
 Substitution matrices for different sequence diversities in the required
 format can be found in the MMseqs2 `data` folder.
-
-`--max-seq-len [int] Maximum sequence length (default=32000).`
-
-The length of the longest sequence in the database.
 
 ### Prefiltering
 
