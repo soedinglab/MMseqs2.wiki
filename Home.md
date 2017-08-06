@@ -44,7 +44,7 @@ Table of Contents
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to manually cascade clusterings](#how-to-manually-cascade-clusterings)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
-* [Important Parameter to control workflows](#important-parameter-to-control-workflows)
+* [Important Parameter to control the workflows](#important-parameter-to-control-the-workflows)
 * [Developers Guide](#developers-guide)
    * [Regression test](#regression-test)
    * [Sanitizers](#sanitizers)
