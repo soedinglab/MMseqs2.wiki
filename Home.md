@@ -1063,7 +1063,7 @@ Queries are only used again in the next iteration, if no match could be found th
 For example, the following search performs three search steps with sensitivity `-s` 1, 4 and 7.
  
 ```
-    mmseqs search queryDB targetDB resultDB tmp --start-sens 1 --sens-step-size 3 -s 7 --max-accept 1
+mmseqs search queryDB targetDB resultDB tmp --start-sens 1 --sens-step-size 3 -s 7 --max-accept 1
 ```
  
 Using this iterative approach can speed up best-hit-searches 4-10 times. 
