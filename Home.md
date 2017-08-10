@@ -1262,7 +1262,7 @@ You can also use our Docker images to run this benchmark:
     cd mmseqs-benchmark
     docker build -t mmseqs-benchmark .
 
-The regression test passed, if the second image exists cleanly.
+The regression test passed, if the second image exits cleanly.
  
 ### Sanitizers
 
