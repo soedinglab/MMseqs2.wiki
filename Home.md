@@ -1254,6 +1254,16 @@ To run a search regression test execute the following steps:
 
 It will print a report with sensitivity AUCs it achieved and then error out if it did not achieve the minimum AUCs. Currently 0.235 for normal sequence searches and 0.331 for profile searches.
 
+You can also use our Docker images to run this benchmark:
+
+    cd mmseqs-folder
+    docker build -t mmseqs2 .
+    git clone https://bitbucket.org/martin_steinegger/mmseqs-benchmark.git
+    cd mmseqs-benchmark
+    docker build -t mmseqs-benchmark .
+
+The regression test passed, if the second image exists cleanly.
+ 
 ### Sanitizers
 
 MMseqs2 can be built with [ASan](https://github.com/google/sanitizers/wiki/AddressSanitizer)/[MSan](https://github.com/google/sanitizers/wiki/MemorySanitizer)/[UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)/[TSan](https://clang.llvm.org/docs/ThreadSanitizer.html) support by specifying calling:
