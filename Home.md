@@ -761,12 +761,14 @@ where `targetID` is the database identifier of the matched sequence,
 `-log(E-value)` is the ungapped negative logarithmic E-value of the match, and `diagonal` is the
 diagonal i-j (i = position in query, j = position in db sequence) on which the match occurs. 
 
-Example of a prefiltering result: 
-The first line is a hit at sequence 2 on `diagonal` 0 with a `-log(e-value)` of 71 (e-value 1.46e-31).
+Example of a database record for prefiltering: 
 
     2       71        0
     3       35        0
     5       -2        8
+
+The first line describes a match with database sequence 2 on `diagonal` 0 with a `-log(e-value)` of 71 (e-value 1.46e-31).
+
 
 ### Alignment format
 
