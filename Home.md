@@ -296,9 +296,11 @@ The format was originally developed by Andreas Hauser to avoid drastically
 slowing down the file system when millions of files would otherwise 
 need  to be written or accessed, e.g. one file per query sequence 
 in a many-to-many sequence search. 
+
 ffindex databases have a simple key => data_record structure, in 
-which the alphanumerical key string corresponds to the file name
-and the file content corresponds to the data_record.  
+which data records, corresponding to the file contents, 
+can be accessed using their unique alphanumerical 
+key string, corresponding to the file name.
 ffindex databases consist of two files: an *index file* 
 `<name>.index` and a *data file* `<name>`. 
 The data file contains the plain concatenated data records,
@@ -306,9 +308,9 @@ separated by single \0 bytes (which in some editors are rendered as ^@),
 thereby hiding them from the file system.
 The data records can be accessed by the alphanumerical key string
 using the *index file*. The *index file* contains 
-in each line the key and, separated by a tab, the offset in bytes
-of the start of the corresponding data_record, 
-counted from the start of the data file. 
+in each line, separated by tabs, (1) the key, (2) the offset in bytes
+of the data_record counted from the start of the data file, and (3) 
+the size of the data record. 
 
 An example index file (file extension `.index`) could look like this.
 
@@ -317,8 +319,8 @@ An example index file (file extension `.index`) could look like this.
     12  25  10
     13  35  12
 
-The index contains four entries 10, 11, 12 and 13. The
-entries have the offset position 0, 10, 25, 35 and the entry size 10,
+The index contains four data records 10, 11, 12 and 13. The
+entries have the offset position 0, 10, 25, 35 and the data record size 10,
 15, 10, 12 respectively. The according datafile could look like this:
 
     PSSLDIRL\0GTLKRLSAHYTPAW\0AEAIFIHEG\0YTHGAGFDNDI\0
