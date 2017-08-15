@@ -10,7 +10,7 @@ Table of Contents
    * [Clustering](#clustering)
    * [Updating a clustered database](#updating-a-clustered-database)
 * [System Requirements](#system-requirements)
-* [MMseqs Database Format](#mmseqs-database-format)
+* [MMseqs database format}(#mmseqs-database-format)
 * [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
 * [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
 * [Description of Workflows](#description-of-workflows)
@@ -23,10 +23,11 @@ Table of Contents
    * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
    * [Local alignment of prefiltering sequences using mmseqs align](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
    * [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster)
-* [Output File Formats](#output-file-formats)
-   * [Prefiltering](#prefiltering)
-   * [Alignment](#alignment)
-   * [Clustering](#clustering-1)
+* [File Formats](#output-file-formats)
+   * [General MMseqs database format](#general-mmseqs-database-format)
+   * [Prefiltering format](#prefiltering)
+   * [Alignment format](#alignment)
+   * [Clustering format](#clustering-1)
 * [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
    * [Prefiltering module](#prefiltering-module)
    * [Alignment Module](#alignment-module)
@@ -290,46 +291,17 @@ requirements for large databases.
 MMseqs Database Format
 ----------------------
 
-Most MMseqs2 commands use the [[ffindex]] database format 
+Most MMseqs2 commands use the [ffindex](#ffindex) database format 
 (https://github.com/soedinglab/ffindex_soedinglab). 
 The format was originally developed by Andreas Hauser to avoid drastically 
 slowing down the file system when millions of files would otherwise 
 need  to be written or accessed, e.g. one file per query sequence 
 in a many-to-many sequence search. 
-
-ffindex databases have a simple key => data_record structure, in 
-which data records, corresponding to the file contents, 
-can be accessed using their unique alphanumerical 
-key string, corresponding to the file name.
 ffindex databases consist of two files: an *index file* 
-`<name>.index` and a *data file* `<name>`. 
-The data file contains the plain concatenated data records,
-separated by single \0 bytes (which in some editors are rendered as ^@), 
-thereby hiding them from the file system.
-The data records can be accessed by the alphanumerical key string
-using the *index file*. The *index file* contains 
-in each line, separated by tabs, (1) the key, (2) the offset in bytes
-of the data_record counted from the start of the data file, and (3) 
-the size of the data record. The keys have to be sorted 
-alphanumerically in ascending order, since matching keys are found
-by binary search.
-
-
-An example index file (file extension `.index`) could look like this.
-
-    10  0   10
-    11  10  15  
-    12  25  10
-    13  35  12
-
-The index contains four data records 10, 11, 12 and 13. The
-entries have the offset position 0, 10, 25, 35 and the data record size 10,
-15, 10, 12 respectively. The corresponding data file could look like this:
-
-    PSSLDIRL\0GTLKRLSAHYTPAW\0AEAIFIHEG\0YTHGAGFDNDI\0
-
-Each of the four lines in the index has an corresponding null-terminated 
-data record in the data file.
+`<name>.index` and a *data file* `<name>`. The database file
+contains the content of the files (data records) concatenated and separated
+by \0 characters. The index file contains for each file name (the alphanumerical key) 
+the position of the corresponding data record in the data file.
 
 The MMseqs2 modules `createdb` and `createfasta` do the format
 conversion from fasta to the internal database format. `createdb`
@@ -735,11 +707,46 @@ with many alignment results per query.
 Output File Formats
 -------------------
 
-Results of MMseqs2 commands are stored in ffindex database format (see [MMseqs Database Format](#mmseqs-database-format)). 
+### General MMseqs database format
+
+Results of MMseqs2 commands are stored in ffindex database format. 
+ffindex databases have a simple key => data_record structure, in 
+which data records (corresponding to contents of files) 
+can be accessed using their unique alphanumerical 
+key strings (corresponding to the file names).
+ffindex databases consist of two files: an *index file* 
+`<name>.index` and a *data file* `<name>`. 
+The data file contains the plain concatenated data records,
+separated by single \0 bytes (which in some editors are rendered as ^@), 
+thereby hiding them from the file system.
+The data records can be accessed by the alphanumerical key string
+using the *index file*. The *index file* contains 
+in each line, separated by tabs, (1) the key, (2) the offset in bytes
+of the data_record counted from the start of the data file, and (3) 
+the size of the data record. The keys have to be sorted 
+alphanumerically in ascending order, since matching keys are found
+by binary search.
+
+Here is an example for a database containing four sequences:
+
+    PSSLDIRL\0GTLKRLSAHYTPAW\0AEAIFIHEG\0YTHGAGFDNDI\0
+
+The corresponding index file (file extension `.index`) could look like this.
+
+    10  0   9
+    11  9  15  
+    12  24  10
+    13  34  12
+
+The index contains four keys, one for each data record: 
+10, 11, 12 and 13. The corresponding data records
+have offset positions 0, 9, 25, 35 and the data record sizes are 9,
+15, 10, and 12 respectively. 
+
 
 ### Prefiltering
 
-The database accession code is a numerical id of the query which was
+The database accession code is a numerical identifier (ID) of the query which was
 sequentially assigned by `createdb`. Each line in the prefiltering
 result database record (= one match) has the following format:
 
@@ -747,8 +754,10 @@ result database record (= one match) has the following format:
 
 where `targetID` is the database identifier of the matched sequence,
 `-log(E-value)` is the ungapped negative logarithmic E-value of the match and `diagonal` is the
-diagonal on which the match occurs. Example of a prefiltering. The first
-line is a hit at sequence 2 on `diagonal` 0 with a `-log(e-value)` of 71 (e-value 1.46e-31).
+diagonal i-j (i = position in query, j = position in db sequence) on which the match occurs. 
+
+Example of a prefiltering result: 
+The first line is a hit at sequence 2 on `diagonal` 0 with a `-log(e-value)` of 71 (e-value 1.46e-31).
 
     2       71        0
     3       35        0
