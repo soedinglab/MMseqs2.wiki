@@ -287,10 +287,10 @@ disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Reso
 and disc space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
-Database Format
----------------
+MMseqs Database Format
+----------------------
 
-MMseqs2 works internally with the [[ffindex]] database format 
+Most MMseqs2 commands use the [[ffindex]] database format 
 (https://github.com/soedinglab/ffindex_soedinglab). 
 The format was originally developed by Andreas Hauser to avoid drastically 
 slowing down the file system when millions of files would otherwise 
@@ -310,7 +310,10 @@ The data records can be accessed by the alphanumerical key string
 using the *index file*. The *index file* contains 
 in each line, separated by tabs, (1) the key, (2) the offset in bytes
 of the data_record counted from the start of the data file, and (3) 
-the size of the data record. 
+the size of the data record. The keys have to be sorted 
+alphanumerically in ascending order, since matching keys are found
+by binary search.
+
 
 An example index file (file extension `.index`) could look like this.
 
@@ -321,28 +324,28 @@ An example index file (file extension `.index`) could look like this.
 
 The index contains four data records 10, 11, 12 and 13. The
 entries have the offset position 0, 10, 25, 35 and the data record size 10,
-15, 10, 12 respectively. The according datafile could look like this:
+15, 10, 12 respectively. The corresponding data file could look like this:
 
     PSSLDIRL\0GTLKRLSAHYTPAW\0AEAIFIHEG\0YTHGAGFDNDI\0
 
-Each of the four entries in the index has an corresponding null
-terminated data block in the data file.
+Each of the four lines in the index has an corresponding null-terminated 
+data record in the data file.
 
 The MMseqs2 modules `createdb` and `createfasta` do the format
 conversion from fasta to the internal database format. `createdb`
-generates a ffindex database from a FASTA sequence database. It assigns
-each sequences in the faster file sequentially a numerical id. Sequences
-that are longer than 32768 are split. `createfasta` converts an
+generates an ffindex database from a FASTA sequence database. It assigns
+each sequence in the FASTA file sequentially a numerical id. Sequences
+that are longer than 32768 letters are split. `createfasta` converts an
 ffindex database to a FASTA formatted text file: the headers are ffindex
 accession codes preceded by `>`, with the corresponding dataset from
 the ffindex data file following.
 
-However, for a fast access to the particular datasets in very large
-databases it is advisable to use the ffindex database directly without
-converting. We provided several tools (query, build and apply function
-on each entry) to work with ffindex databases at
-<http://github.com/soedinglab/ffindex_soedinglab/>. The binary
-`ffindex_get` can be used to directly access single records stored in an
+However, for fast access in very large databases it is advisable 
+to use the ffindex database directly without converting it to FASTA 
+format. We provide several tools at
+<http://github.com/soedinglab/ffindex_soedinglab/> 
+(query, build and apply function on each entry) to work with ffindex databases. 
+The binary `ffindex_get` can be used to directly access single records stored in an
 ffindex database.
 
 Overview of Folders in MMseqs
