@@ -406,32 +406,43 @@ Core tools (for advanced users)
   clust             	Cluster sequence DB from alignment DB (e.g. created by searching 
                         a DB against itself)
   clustlinear       	Cluster sequences of >50% sequence identity *in linear time*
-  clusthash         	Cluster same-length sequences with >90% sequence id *in linear time*
+  clusthash         	Cluster same-length sequences with >90% sequence id 
+                        *in linear time*
 
 Utility tools to manipulate DBs
-  extractorfs       	Extract open reading frames from all six frames from nucleotide sequence DB
+  extractorfs       	Extract open reading frames from all 6 frames of a nucleotide 
+                        sequence DB
   translatenucs     	Translate nucleotide sequence DB into protein sequence DB
-  swapresults       	Reformat prefilter/alignment/cluster DB as if target DB had been searched through query DB
-  mergedbs          	Merge multiple DBs into a single DB, based on IDs (names) of entries
-  splitdb           	Split a mmseqs DB into multiple DBs
-  subtractdbs       	Generate a DB with entries of first DB not occurring in second DB
-  filterdb          	Filter a DB by conditioning (regex, numerical, ...) on one of its whitespace-separated columns
+  swapresults       	Reformat prefilter, alignment, or cluster DB as if target DB 
+                        had been searched through query DB
+  mergedbs          	Merge multiple DBs into a single DB, based on IDs of entries
+  splitdb           	Split an mmseqs DB into multiple DBs
+  subtractdbs       	Generate DB with entries of first DB not occurring in second DB
+  filterdb          	Filter a DB by conditioning (regex, numerical, ...) on one of 
+                        its whitespace-separated columns
   createsubdb       	Create a subset of a DB from a file of IDs of entries
-  result2profile    	Compute profile and consensus DB from a prefilter, alignment or cluster DB
-  result2msa        	Generate MSAs for queries by locally aligning their matched targets in a prefilter DB, alignment DB, or cluster DB file
-  result2stats      	Compute statistics for each entry in a sequence, prefilter, alignment or cluster DB
+  result2profile    	Compute profile and consensus DB from a prefilter, alignment 
+                        or cluster DB
+  result2msa        	Generate MSAs for queries by locally aligning their matched 
+                        targets in a prefilter, alignment, or cluster DB file
+  result2stats      	Compute statistics for each entry in a sequence, prefilter, 
+                        alignment or cluster DB
 
 Special-purpose utilities
-  diffseqdbs        	Find IDs of sequences kept, added and removed between two versions of sequence DB
-  concatdbs         	Concatenate two DBs, giving new IDs to entries from second input DB
+  diffseqdbs        	Find IDs of sequences kept, added and removed between two 
+                        versions of sequence DB
+  concatdbs         	Concatenate two DBs, giving new IDs to entries from 2nd DB
   summarizetabs     	Extract annotations from HHblits BAST-tab-formatted results
   gff2db            	Turn a gff3 (generic feature format) file into a gff3 DB
-  maskbygff         	X out sequence regions in a sequence DB by features in a gff3 file
-  prefixid          	For each entry in a DB prepend the entry ID to the entry itself
-  convertkb         	Convert UniProt knowledge flat file into knowledge DB for the selected column types
-  summarizeheaders  	Return a new summarized header DB from the UniProt headers of a cluster DB
+  maskbygff         	X out sequence regions in sequence DB by features in gff3 file
+  prefixid          	For each entry in a DB prepend entry ID to the entry itself
+  convertkb         	Convert UniProt knowledge flat file into knowledge DB for
+                        the selected column types
+  summarizeheaders  	Return a new summarized header DB from the UniProt headers 
+                        of a cluster DB
   extractalignedregion	Extract aligned sequence region
-  extractdomains    	Extract highest scoring alignment region for each sequence from BLAST-tab file
+  extractdomains    	Extract highest scoring alignment region for each sequence 
+                        from BLAST-tab file
 ```
 
 Description of Workflows
