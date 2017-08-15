@@ -10,7 +10,7 @@ Table of Contents
    * [Clustering](#clustering)
    * [Updating a clustered database](#updating-a-clustered-database)
 * [System Requirements](#system-requirements)
-* [Database Format](#database-format)
+* [MMseqs Database Format](#mmseqs-database-format)
 * [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
 * [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
 * [Description of Workflows](#description-of-workflows)
@@ -287,7 +287,7 @@ disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Reso
 and disc space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
-Database Format
+MMseqs Database Format
 ----------------------
 
 Most MMseqs2 commands use the [[ffindex]] database format 
