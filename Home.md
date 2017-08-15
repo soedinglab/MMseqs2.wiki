@@ -290,7 +290,7 @@ requirements for large databases.
 Database Format
 ---------------
 
-MMseqs2 works internally with the [ffindex] database format 
+MMseqs2 works internally with the [[ffindex]] database format 
 (https://github.com/soedinglab/ffindex_soedinglab). 
 The format was originally developed by Andreas Hauser to avoid drastically 
 slowing down the file system when millions of files would otherwise 
