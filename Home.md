@@ -744,13 +744,16 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
 
 
-### Prefiltering
+### Prefiltering format
 
-The database accession code is a numerical identifier (ID) of the query which was
-sequentially assigned by `createdb`. Each line in the prefiltering
-result database record (= one match) has the following format:
+Each data record consists of the prefilter results for one query sequence. 
+The key is the database accession code, a numerical identifier (ID) for the query that was
+sequentially assigned by `createdb`. 
 
-    targetID -log(E-value) diagonal
+Each line in the prefiltering result data record reports on one matched database sequence. 
+It has the following format (white space = \tab):
+
+    targetID  -log(E-value)  diagonal
 
 where `targetID` is the database identifier of the matched sequence,
 `-log(E-value)` is the ungapped negative logarithmic E-value of the match and `diagonal` is the
@@ -763,13 +766,16 @@ The first line is a hit at sequence 2 on `diagonal` 0 with a `-log(e-value)` of 
     3       35        0
     5       -2        8
 
-### Alignment
+### Alignment format
 
-The database accession code is a numerical id of the query which was
-sequentially assigned by `createdb`. One line of the alignment results
-record has the following format:
+Each data record consists of the alignment results for one query sequence. 
+The key is again the numerical identifier (ID) for the query which was
+sequentially assigned by `createdb`.
 
-    targetID, alnScore, seqIdentity, eVal, qStart, qEnd, qLen, tStart, tEnd, tLen, alnCigar
+Each line in the alignment result data record reports on one database sequence
+aligned to the query. It has the following format (white space = \tab)
+
+    targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen  alnCigar
 
 where `targetID` is the database identifier of the matched sequence,
 `alnScore` is the bit score of the alignment in half bits, `seqIdentity`
@@ -791,20 +797,22 @@ and the e-value 2.722e-99, the query start and end position is 13,367 of
 the total length 373, the target start and end position is 20,367 of the
 total length 373, the alignment string is 10M5I53M3I118M1D166M.
 
-### Clustering
+### Clustering format
 
-Every cluster is stored once (i.e. one result database record per
-cluster). Each database record contains the numerical IDs of the
-sequences assigned to this cluster, one ID per line. The accession code
-in the index file is the ID of the representative sequence of the
-cluster. The first line per cluster contains the ID of the representative sequence.
-An example of a cluster record with 3 cluster members:
+Each data record consists of the IDs of the members of one cluster. 
+The key is the numerical identifier (ID) for the representative sequence of that cluster,
+(usually assigned by `createdb`).
+
+Each line in the cluster result data contains one ID of a cluster member.
+The first line per cluster contains the ID of the representative sequence.
+Here is an example of a cluster record with 3 cluster members:
 
     2
     5
     3
 
-The id 2 is the representatives sequence while 5 and 3 are members.
+The 2 is the ID of the representatives sequence while 5 and 3 are further members.
+
 
 Optimizing Sensitivity and Consumption of Resources
 ---------------------------------------------------
