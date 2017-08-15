@@ -375,29 +375,38 @@ Complete list of all tools
 
 ```
 Main tools  (for non-experts)
-  createdb          	Convert protein sequence set in a FASTA file to MMseqs’ sequence DB format
-  search            	Search with query sequence or profile DB (iteratively) through target sequence DB
+  createdb          	Convert protein sequence set in a FASTA file to MMseqs’ sequence 
+                        DB format
+  search            	Search with query sequence or profile DB (iteratively) through 
+                        target sequence DB
   cluster           	Compute clustering of a sequence DB (quadratic time)
   createindex       	Precompute index table of sequence DB for faster searches
 
 Utility tools for format conversions
-  createtsv         	Create tab-separated flat file from prefilter DB, alignment DB, or cluster DB
-  convertalis       	Convert alignment DB to BLAST-tab format, SAM flat file, or to raw pairwise alignments
+  createtsv         	Create tab-separated flat file from prefilter DB, alignment DB, 
+                        or cluster DB
+  convertalis       	Convert alignment DB to BLAST-tab format, SAM flat file, or to 
+                        raw pairwise alignments
   convertprofiledb  	Convert ffindex DB of HMM/HMMER3/PSSM files to MMseqs profile DB
   convert2fasta     	Convert sequence DB to FASTA format
-  result2flat       	Create a FASTA-like flat file from prefilter DB, alignment DB, or cluster DB
+  result2flat       	Create a FASTA-like flat file from prefilter DB, alignment DB,  
+                        or cluster DB
 
 Utility tools for clustering
-  clusterupdate     	Update clustering of old sequence DB to clustering of new sequence DB
-  createseqfiledb   	Create DB of unaligned FASTA files (1 per cluster) from sequence DB and cluster DB
+  clusterupdate     	Update clustering of old sequence DB to clustering of new DB
+  createseqfiledb   	Create DB of unaligned FASTA files (1 per cluster) from 
+                        sequence DB and cluster DB
   mergeclusters     	Merge multiple cluster DBs into single cluster DB
 
 Core tools (for advanced users)
-  prefilter         	Search with query sequence / profile DB through target DB (k-mer matching + ungapped alignment)
-  align             	Compute Smith-Waterman alignments for previous results (e.g. prefilter DB, cluster DB)
-  clust             	Cluster sequence DB from alignment DB (e.g. created by searching DB against itself)
-  clustlinear       	Cluster sequences of >70% sequence identity *in linear time*
-  clusthash         	Cluster sequences of same length and >90% sequence identity *in linear time*
+  prefilter         	Search with query sequence DB or profile DB through target DB 
+                        (k-mer matching + ungapped alignment)
+  align             	Compute Smith-Waterman alignments for previous results 
+                        (e.g. prefilter DB, cluster DB)
+  clust             	Cluster sequence DB from alignment DB (e.g. created by searching 
+                        a DB against itself)
+  clustlinear       	Cluster sequences of >50% sequence identity *in linear time*
+  clusthash         	Cluster same-length sequences with >90% sequence id *in linear time*
 
 Utility tools to manipulate DBs
   extractorfs       	Extract open reading frames from all six frames from nucleotide sequence DB
