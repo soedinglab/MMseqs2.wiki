@@ -735,8 +735,7 @@ with many alignment results per query.
 Output File Formats
 -------------------
 
-Results of MMseqs2 commands are stored in ffindex database format (see [Database Format] separator #database-format
-). 
+Results of MMseqs2 commands are stored in ffindex database format (see [MMseqs Database Format] separator (#mmseqs-database-format) end ). 
 
 ### Prefiltering
 
