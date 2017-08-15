@@ -287,7 +287,7 @@ disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Reso
 and disc space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
-MMseqs Database Format
+Database Format
 ----------------------
 
 Most MMseqs2 commands use the [[ffindex]] database format 
