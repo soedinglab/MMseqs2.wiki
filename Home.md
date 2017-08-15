@@ -750,13 +750,13 @@ Each data record consists of the prefilter results for one query sequence.
 The key is the database accession code, a numerical identifier (ID) for the query that was
 sequentially assigned by `createdb`. 
 
-Each line in the prefiltering result data record reports on one matched database sequence. 
-It has the following format (white space = \tab):
+Each line in a data record reports on one matched database sequence and 
+has the following format (white space = \tab):
 
     targetID  -log(E-value)  diagonal
 
 where `targetID` is the database identifier of the matched sequence,
-`-log(E-value)` is the ungapped negative logarithmic E-value of the match and `diagonal` is the
+`-log(E-value)` is the ungapped negative logarithmic E-value of the match, and `diagonal` is the
 diagonal i-j (i = position in query, j = position in db sequence) on which the match occurs. 
 
 Example of a prefiltering result: 
@@ -769,23 +769,26 @@ The first line is a hit at sequence 2 on `diagonal` 0 with a `-log(e-value)` of 
 ### Alignment format
 
 Each data record consists of the alignment results for one query sequence. 
-The key is again the numerical identifier (ID) for the query which was
-sequentially assigned by `createdb`.
+The key is again the ID for the query which was sequentially assigned by `createdb`.
 
-Each line in the alignment result data record reports on one database sequence
+Each line in a data record reports on match, i.e., one database sequence
 aligned to the query. It has the following format (white space = \tab)
 
-    targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen  alnCigar
+    targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen  [alnCigar]
 
-where `targetID` is the database identifier of the matched sequence,
+Here, `targetID` is the database identifier of the matched sequence,
 `alnScore` is the bit score of the alignment in half bits, `seqIdentity`
-is the sequence identity [0:1], `eVal` is the e-value of the match
-`qStart` is the begin of the alignment in the query `qEnd` is the end of
-the alignment in the query, `tStart,tEnd,tLen` is the same for the
-target, `alnCigar` describes a compressed alignment (M = Match, I =
-insertion, D = deletion). Eg. 373M = 373 x matches. The `alnCigar` is
-just included in the result if the option `-a` was used at the search
-workflow.
+is the sequence identity [0:1], `eVal` is the e-value of the match,
+`qStart` is the start position of the alignment in the query, 
+`qEnd` is the end position of the alignment in the query, 
+`tStart` and `tEnd` are the start and end positions in the target (i.e. the database sequence), `
+`tLen` is the target sequence length,
+the optional `alnCigar` string encodes the alignment in compressed format and is
+only included in the results if option `-a` was used in mmseqs2 search. The numbers preceding
+the three letters M, I, and D give the number of match positions in a block aligned without gaps, 
+the number of insertions and of deletions, respectively. 
+
+Example data record for alignment results:
 
     2 705 1.000 8.771e-207 0  372 373 0  372 373 373M
     5 367 0.595 3.319e-105 29 372 373 21 364 369 52M3I126M3D163M
@@ -800,18 +803,19 @@ total length 373, the alignment string is 10M5I53M3I118M1D166M.
 ### Clustering format
 
 Each data record consists of the IDs of the members of one cluster. 
-The key is the numerical identifier (ID) for the representative sequence of that cluster,
+The key is the ID of the representative sequence of that cluster,
 (usually assigned by `createdb`).
 
-Each line in the cluster result data contains one ID of a cluster member.
-The first line per cluster contains the ID of the representative sequence.
+Each line in a data record contains one ID of a cluster member.
+The first line of each data record contains the ID of the representative sequence of that cluster.
+
 Here is an example of a cluster record with 3 cluster members:
 
     2
     5
     3
 
-The 2 is the ID of the representatives sequence while 5 and 3 are further members.
+The 2 is the ID of the representatives sequence while 5 and 3 are further cluster members.
 
 
 Optimizing Sensitivity and Consumption of Resources
