@@ -716,14 +716,18 @@ can be accessed using their unique alphanumerical
 key strings (corresponding to the file names).
 ffindex databases consist of two files: an *index file* 
 `<name>.index` and a *data file* `<name>`. 
+
 The data file contains the plain concatenated data records,
 separated by single \0 bytes (which in some editors are rendered as ^@), 
 thereby hiding them from the file system.
 The data records can be accessed by the alphanumerical key string
-using the *index file*. The *index file* contains 
-in each line, separated by tabs, (1) the key, (2) the offset in bytes
-of the data_record counted from the start of the data file, and (3) 
-the size of the data record. The keys have to be sorted 
+using the *index file*. 
+
+Each line of the *index file* contains,
+separated by tabs,  
+(1) the key, (2) the offset in bytes of the data_record 
+counted from the start of the data file, and 
+(3) the size of the data record. The keys have to be sorted 
 alphanumerically in ascending order, since matching keys are found
 by binary search.
 
