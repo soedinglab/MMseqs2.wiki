@@ -290,15 +290,25 @@ requirements for large databases.
 Database Format
 ---------------
 
-MMseqs2 works internally with a database format similar to the [ffindex](https://github.com/soedinglab/ffindex_soedinglab)
-databases. The format was developed to avoid drastically slowing down
-the file system when millions of files need to be written and accessed.
-ffindex hides the single files from the file system by storing them as
-unstructured data records in a single huge binary *data file*. In
-addition to this data file, an ffindex database includes a secondary
-file: This *index file* stores for each entry as tab separated line with
-an unique accession code, the start position in bytes of the data record
-in the ffindex data file, and a record length.
+MMseqs2 works internally with the [ffindex] database format 
+(https://github.com/soedinglab/ffindex_soedinglab). 
+The format was originally developed by Andreas Hauser to avoid drastically 
+slowing down the file system when millions of files would otherwise 
+need  to be written or accessed, e.g. one file per query sequence 
+in a many-to-many sequence search. 
+ffindex databases have a simple key => data_record structure, in 
+which the alphanumerical key string corresponds to the file name
+and the file content corresponds to the data_record.  
+ffindex databases consist of two files: an *index file* 
+`<name>.index` and a *data file* `<name>`. 
+The data file contains the plain concatenated data records,
+separated by single \0 bytes (which in some editors are rendered as ^@), 
+thereby hiding them from the file system.
+The data records can be accessed by the alphanumerical key string
+using the *index file*. The *index file* contains 
+in each line the key and, separated by a tab, the offset in bytes
+of the start of the corresponding data_record, 
+counted from the start of the data file. 
 
 An example index file (file extension `.index`) could look like this.
 
@@ -720,19 +730,7 @@ with many alignment results per query.
 Output File Formats
 -------------------
 
-Results of MMseqs2 commands are stored in ffindex database format. 
-This format avoids creating gazillions of individual results files,
-e.g. one for each query sequence of a many-to-many sequence search.
-ffindex databases have a simple <key> => <data_record> structure and consist 
-of two files: an _index file_ <name>.index and a _data file_ <name>. 
-The _data file_ contains the concatenated data records split by \0 bytes
-(which in some editors are rendered as ^@). 
-The _index file_ contains a list of <key> => <offset> pairs, one per line. 
-The offset gives the start of the <data_record> for <key> in bytes, 
-counted from the start of the data file. 
-
-The file <name>.index contains the identifiers of the 
-sequences for which t
+Results of MMseqs2 commands are stored in ffindex database format (see explanation here). 
 
 ### Prefiltering
 
