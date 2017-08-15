@@ -409,7 +409,7 @@ Utility tools to manipulate DBs
   filterdb          	Filter a DB by conditioning (regex, numerical, ...) on one of its whitespace-separated columns
   createsubdb       	Create a subset of a DB from a file of IDs of entries
   result2profile    	Compute profile and consensus DB from a prefilter, alignment or cluster DB
-  result2msa        	Generate MSAs for queries by locally aligning their matched targets in prefilter/alignment/cluster DB
+  result2msa        	Generate MSAs for queries by locally aligning their matched targets in a prefilter DB, alignment DB, or cluster DB file
   result2stats      	Compute statistics for each entry in a sequence, prefilter, alignment or cluster DB
 
 Special-purpose utilities
