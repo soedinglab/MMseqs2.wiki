@@ -258,7 +258,7 @@ Let's create an older version of the DB.fasta by trimming out some sequences:
     $ cd examples
     $ awk '/^>/{seqCount++;} {if (seqCount <= 19000) {print $0;}}' DB.fasta > DB_trimmed.fasta
 
-Now we create the FFindex sequence databases, and cluster the old (trimmed) database:
+Now we create the ffindex sequence databases, and cluster the old (trimmed) database:
 
     $ mmseqs createdb DB.fasta DB_new
     $ mmseqs createdb DB_trimmed.fasta DB_trimmed
