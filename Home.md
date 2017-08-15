@@ -723,9 +723,7 @@ thereby hiding them from the file system.
 The data records can be accessed by the alphanumerical key string
 using the *index file*. 
 
-Each line of the *index file* contains,
-separated by tabs,  
-(1) the key, (2) the offset in bytes of the data_record 
+Each line of the *index file* contains, separated by tabs, (1) the key, (2) the offset in bytes of the data_record 
 counted from the start of the data file, and 
 (3) the size of the data record. The keys have to be sorted 
 alphanumerically in ascending order, since matching keys are found
