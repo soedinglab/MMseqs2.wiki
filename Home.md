@@ -720,9 +720,19 @@ with many alignment results per query.
 Output File Formats
 -------------------
 
-Results of MMseqs2 commands are stored in ffindex a like databases
-format. All records within those ffindex databases are in plain ASCII
-text format.
+Results of MMseqs2 commands are stored in ffindex database format. 
+This format avoids creating gazillions of individual results files,
+e.g. one for each query sequence of a many-to-many sequence search.
+ffindex databases have a simple <key> => <data_record> structure and consist 
+of two files: an _index file_ <name>.index and a _data file_ <name>. 
+The _data file_ contains the concatenated data records split by \0 bytes
+(which in some editors are rendered as ^@). 
+The _index file_ contains a list of <key> => <offset> pairs, one per line. 
+The offset gives the start of the <data_record> for <key> in bytes, 
+counted from the start of the data file. 
+
+The file <name>.index contains the identifiers of the 
+sequences for which t
 
 ### Prefiltering
 
@@ -775,7 +785,7 @@ Every cluster is stored once (i.e. one result database record per
 cluster). Each database record contains the numerical IDs of the
 sequences assigned to this cluster, one ID per line. The accession code
 in the index file is the ID of the representative sequence of the
-cluster. Also the first line per cluster is representatives sequence id.
+cluster. The first line per cluster contains the ID of the representative sequence.
 An example of a cluster record with 3 cluster members:
 
     2
