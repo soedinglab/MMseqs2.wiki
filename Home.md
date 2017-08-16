@@ -140,16 +140,19 @@ for [Linuxbrew](http://linuxbrew.sh/).
 
 ## System Requirements
 
-MMseqs2 runs on modern UNIX operating systems; it was tested on Linux
+MMseqs2 should run on modern UNIX operating systems and is tested on Linux
 and OSX. Alignment and prefiltering modules are using with SSE4.1 and
 OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
 
-MMseqs2 needs uses a lot main memory (see section memory requirements).
+When searching large databases, MMseqs2 may need a lot main memory 
+(see section memory requirements).
 We offer an option for limiting the memory usage at the cost of longer
 runtimes. The database is split into chunks and the program only holds
 one chunk in memory at any time. For clustering large databases
 containing tens of millions of sequences, you should provide enough free
-disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), we will discuss the runtime, memory
+disc space (~500 GB). In section 
+[Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), 
+we will discuss the runtime, memory
 and disc space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
