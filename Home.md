@@ -241,7 +241,7 @@ To generate a TSV formatted output file from the output file, type:
 You can adjust the sequence identity threshold with `--min-seq-id` and
 the alignment coverage with `-c`. MMseqs2 will set the sensitivity
 parameters automatic based on target sequence identity ( `--min-seq-id`
-), if it is not already specified through the `-s` or `–k-score`
+), if it is not already specified through the `-s` or `--k-score`
 parameters.
 
 Sequence information can be added by using createseqfiledb and
@@ -504,7 +504,7 @@ and cascaded clustering with:
 
 The sensitivity of the clustering can be adjust with the `-s` option.
 MMseqs2 will automatically adjust the sensitivity based on the
-`–min-seq-id` parameter, if neither `--cascaded` nor `-s` are provided.
+`--min-seq-id` parameter, if neither `--cascaded` nor `-s` are provided.
 
     $ mmseqs cluster inDB outDB tmp 
 
@@ -693,8 +693,8 @@ Clustering results are stored in the MMseqs database files
 `resultsDB_clu` and `resultsDB_clu.index`.
 
 The clustering module offers the possibility to run three different
-clustering algorithms by altering the `–cluster-mode` parameter. A
-greedy set cover algorithm is the default (`–cluster-mode 0`). It tries
+clustering algorithms by altering the `--cluster-mode` parameter. A
+greedy set cover algorithm is the default (`--cluster-mode 0`). It tries
 to cover the database by as few clusters as possible. At each step, it
 forms a cluster containing the representative sequence with the most
 alignments above the special or default thresholds with other sequences
@@ -703,7 +703,7 @@ contained in the cluster are removed and the next representative
 sequence is chosen.
 
 The second clustering algorithm is a greedy clustering algorithm
-(`–cluster-mode 2`), as used in CD-HIT. It sorts sequences by length and
+(`--cluster-mode 2`), as used in CD-HIT. It sorts sequences by length and
 in each step forms a cluster containing the longest sequence and
 sequences that it matches. Then, these sequences are removed and the
 next cluster is chosen from the remaining sequences.
@@ -1131,7 +1131,7 @@ MMseqs uses reduces low complexity effects on the query and target database.
 
 Query sequences are handled by an amino acid local compositional bias correction. In prefilter and alignment stages we apply a correction to substitution matrix scores assigning lower scores to the matches of amino acids that are overrepresented in the local sequence neighborhood. To switch the compositional bias correction on and off use `--comp-bias-corr`. 
 
-Target sequences low-complexity regions are masked during the prefilter stage. Regions satisfying one of the following criteria are masked out: (1) all 6-mers are under a bit score of 8.75 after amino acid local composition bias correction, (2) four consecutive identical residues, (3) four consecutive 2-mers with at most one mismatch between them, (4) four consecutive 3-mers at most two mismatches. Using GPLv2-licensed code from pfilt ("Getting the most from PSI–BLAST", DT Jones, 2002) and default parameters, we also mask (5) coiled coils and (6) all windows of size 12 that contain only three distinct amino acids. Masking can be controlled with `--mask`.
+Target sequences low-complexity regions are masked during the prefilter stage. Regions satisfying one of the following criteria are masked out: (1) all 6-mers are under a bit score of 8.75 after amino acid local composition bias correction, (2) four consecutive identical residues, (3) four consecutive 2-mers with at most one mismatch between them, (4) four consecutive 3-mers at most two mismatches. Using GPLv2-licensed code from pfilt ("Getting the most from PSI-BLAST", DT Jones, 2002) and default parameters, we also mask (5) coiled coils and (6) all windows of size 12 that contain only three distinct amino acids. Masking can be controlled with `--mask`.
 
 ### How to search nucleotides against a protein database
 
