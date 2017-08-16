@@ -1,4 +1,4 @@
-MMseqs2 User Guide
+# MMseqs2 User Guide
 ==================
 <!--- TOC START -->
 Table of Contents
