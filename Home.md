@@ -238,9 +238,9 @@ To generate a TSV formatted output file from the output file, type:
 
     $ mmseqs createtsv DB DB DB_clu DB_clu.tsv
 
-You can adjust the sequence identity threshold with `–min-seq-id` and
+You can adjust the sequence identity threshold with `--min-seq-id` and
 the alignment coverage with `-c`. MMseqs2 will set the sensitivity
-parameters automatic based on target sequence identity ( `–min-seq-id`
+parameters automatic based on target sequence identity ( `--min-seq-id`
 ), if it is not already specified through the `-s` or `–k-score`
 parameters.
 
