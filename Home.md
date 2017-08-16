@@ -208,15 +208,15 @@ file (similar to running blast with the `-m 8` parameter):
 
     $ mmseqs convertalis queryDB targetDB resultDB resultDB.m8
 
-The file is formatted as a tab-separated lists with 12 columns: (1,2)
-identifiers for query and target, (3) sequence identity, (4) alignment
-length, (5) number of mismatches, (6) number of gap openings (7-8, 9-10)
-domain start and end-position in query and in target, (11) $E$-value,
+The file is formatted as a tab-separated list with 12 columns: (1,2)
+identifiers for query and target sequences/profiles, (3) sequence identity, (4) alignment
+length, (5) number of mismatches, (6) number of gap openings, (7-8, 9-10)
+domain start and end-position in query and in target, (11) E-value,
 and (12) bit score.
 
 ### Clustering
 
-Before clustering, convert your FASTA database into the ffindex format:
+Before clustering, convert your FASTA database into the MMseqs database (DB) format:
 
     $ mmseqs createdb examples/DB.fasta DB
 
@@ -259,7 +259,7 @@ Let's create an older version of the DB.fasta by trimming out some sequences:
     $ cd examples
     $ awk '/^>/{seqCount++;} {if (seqCount <= 19000) {print $0;}}' DB.fasta > DB_trimmed.fasta
 
-Now we create the ffindex sequence databases, and cluster the old (trimmed) database:
+Now we create the MMseqs sequence DBs, and cluster the old (trimmed) database:
 
     $ mmseqs createdb DB.fasta DB_new
     $ mmseqs createdb DB_trimmed.fasta DB_trimmed
@@ -291,34 +291,34 @@ requirements for large databases.
 MMseqs Database Format
 ----------------------
 
-Most MMseqs2 commands use the [ffindex](#ffindex) database format 
+Most MMseqs2 commands use the MMseqs database format 
 (https://github.com/soedinglab/ffindex_soedinglab). 
-The format was originally developed by Andreas Hauser to avoid drastically 
-slowing down the file system when millions of files would otherwise 
+The format is inspired by ffindex, which was developed by Andreas Hauser. 
+It avoids drastically slowing down the file system when millions of files would 
 need  to be written or accessed, e.g. one file per query sequence 
-in a many-to-many sequence search. 
-ffindex databases consist of two files: an *index file* 
-`<name>.index` and a *data file* `<name>`. The database file
-contains the content of the files (data records) concatenated and separated
-by \0 characters. The index file contains for each file name (the alphanumerical key) 
+in a many-to-many sequence search. MMseqs databases hide these files from
+the file system by storing them in a single data file. The *data file* `<name>`
+contains the data records, i.e. the contents of the file, concatenated and separated
+by \0 characters. A second, *index file* `<name>.index` contains for 
+each numerical identifies (corresponding to the file name) 
 the position of the corresponding data record in the data file.
 
 The MMseqs2 modules `createdb` and `createfasta` do the format
-conversion from fasta to the internal database format. `createdb`
-generates an ffindex database from a FASTA sequence database. It assigns
+conversion from fasta to the MMseqs database format. `createdb`
+generates an MMseqs database from a FASTA sequence database. It assigns
 each sequence in the FASTA file sequentially a numerical id. Sequences
 that are longer than 32768 letters are split. `createfasta` converts an
-ffindex database to a FASTA formatted text file: the headers are ffindex
-accession codes preceded by `>`, with the corresponding dataset from
-the ffindex data file following.
+MMseqs database to a FASTA formatted text file: the sequence headers contain the 
+DB identifiers preceded by `>`, and the sequence is extracted from 
+the corresponding data record of the DB's data file.
 
 However, for fast access in very large databases it is advisable 
-to use the ffindex database directly without converting it to FASTA 
+to use the MMseqs database directly without converting it to FASTA 
 format. We provide several tools at
 <http://github.com/soedinglab/ffindex_soedinglab/> 
-(query, build and apply function on each entry) to work with ffindex databases. 
+(query, build and apply function on each entry) to work with MMseqs databases. 
 The binary `ffindex_get` can be used to directly access single records stored in an
-ffindex database.
+MMseqs database.
 
 Overview of Folders in MMseqs
 -----------------------------
@@ -387,7 +387,7 @@ Utility tools for format conversions
                         or cluster DB
   convertalis       	Convert alignment DB to BLAST-tab format, SAM flat file, or to 
                         raw pairwise alignments
-  convertprofiledb  	Convert ffindex DB of HMM/HMMER3/PSSM files to MMseqs profile DB
+  convertprofiledb  	Convert MMseqs DB of HMM/HMMER3/PSSM files to MMseqs profile DB
   convert2fasta     	Convert sequence DB to FASTA format
   result2flat       	Create a FASTA-like flat file from prefilter DB, alignment DB,  
                         or cluster DB
@@ -689,7 +689,7 @@ alignment results for the database:
 
     $ mmseqs cluster inputDB resultsDB_aln resultsDB_clu
 
-Clustering results are stored in the ffindex database files
+Clustering results are stored in the MMseqs database files
 `resultsDB_clu` and `resultsDB_clu.index`.
 
 The clustering module offers the possibility to run three different
@@ -729,25 +729,25 @@ Output File Formats
 
 ### General MMseqs database format
 
-Results of MMseqs2 commands are stored in ffindex database format. 
-ffindex databases have a simple key => data_record structure, in 
+Results of MMseqs2 commands are stored in MMseqs database format. 
+MMseqs databases have a simple ID => data_record structure, in 
 which data records (corresponding to contents of files) 
-can be accessed using their unique alphanumerical 
-key strings (corresponding to the file names).
-ffindex databases consist of two files: an *index file* 
+can be accessed using their unique numerical identifiers (IDs) 
+(corresponding to the file names).
+MMseqs databases consist of two files: an *index file* 
 `<name>.index` and a *data file* `<name>`. 
 
 The data file contains the plain concatenated data records,
 separated by single \0 bytes (which in some editors are rendered as ^@), 
 thereby hiding them from the file system.
-The data records can be accessed by the alphanumerical key string
+The data records can be accessed by the numerical ID
 using the *index file*. 
 
-Each line of the *index file* contains, separated by tabs, (1) the key, (2) the offset in bytes of the data_record 
+Each line of the *index file* contains, separated by tabs, (1) the ID, (2) the offset in bytes of the data_record 
 counted from the start of the data file, and 
-(3) the size of the data record. The keys have to be sorted 
-alphanumerically in ascending order, since matching keys are found
-by binary search.
+(3) the size of the data record. The IDs have to be sorted 
+numerically in ascending order, since for accessing a data record by 
+IDs the matching IDs are found by binary search.
 
 Here is an example for a database containing four sequences:
 
@@ -760,7 +760,7 @@ The corresponding index file (file extension `.index`) could look like this.
     12  24  10
     13  34  12
 
-The index contains four keys, one for each data record: 
+The index contains four IDs, one for each data record: 
 10, 11, 12 and 13. The corresponding data records
 have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
@@ -769,7 +769,7 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 ### Prefiltering format
 
 Each data record consists of the prefilter results for one query sequence. 
-The key is the database accession code, a numerical identifier (ID) for the query that was
+The ID is the database accession code, a numerical identifier (ID) for the query that was
 sequentially assigned by `createdb`. 
 
 Each line in a data record reports on one matched database sequence and 
@@ -793,7 +793,7 @@ The first line describes a match with database sequence 2 on `diagonal` 0 with a
 ### Alignment format
 
 Each data record consists of the alignment results for one query sequence. 
-The key is again the ID for the query which was sequentially assigned by `createdb`.
+The ID if the queries was sequentially assigned by `createdb`.
 
 Each line in a data record reports on match, i.e., one database sequence
 aligned to the query. It has the following format (white space = \tab)
@@ -827,7 +827,7 @@ total length 373, the alignment string is 10M5I53M3I118M1D166M.
 ### Clustering format
 
 Each data record consists of the IDs of the members of one cluster. 
-The key is the ID of the representative sequence of that cluster,
+The ID refers to the representative sequence of that cluster,
 (usually assigned by `createdb`).
 
 Each line in a data record contains one ID of a cluster member.
@@ -1104,7 +1104,7 @@ Both measures produces very similar results.
 MMseqs checks if files are already computed in the `tmpDir` and skips already computed results. 
 To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognise the temporary files that should be deleted by their file ending `.[0-9]+`. 
 
-If the job crashed while merging files the can be merged manually using ffindex_build (https://github.com/soedinglab/ffindex_soedinglab). For example, if the merge step of the alignment fails while using 56 threads then the result could be recovered by using the following command.
+If the job crashed while merging files they can be merged manually using ffindex_build (https://github.com/soedinglab/ffindex_soedinglab). For example, if the merge step of the alignment fails while using 56 threads then the result could be recovered by using the following command.
 
     for i in $(seq 0 55); do ffindex_build -a aln{,.tmp.index} -d aln.$i  -i aln.index.$i ; done
     LC_ALL=C sort --parallel 28 -n -k 1,1 aln.tmp.index > aln.index
@@ -1195,7 +1195,7 @@ It is possible to cluster the representative sequences of an clustering run and 
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
 
 ### How to create a HHblits database
-One can turn the output of a search (or clustering) into a HH-blits database. You need to have HH-suite properly installed with MPI support. The following procedure creates a HH-blits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
+One can turn the output of a search (or clustering) into a HHblits database. You need to have HH-suite properly installed with MPI support. The following procedure creates an HHblits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
 
     mmseqs search DBquery DBtarget searchOut tmp
     mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
