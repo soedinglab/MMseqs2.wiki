@@ -5,11 +5,11 @@ Table of Contents
 -----------------
 * [Summary](#summary)
 * [Installation](#installation)
+   * [System Requirements](#system-requirements)
 * [Getting Started](#getting-started)
    * [Search](#search)
    * [Clustering](#clustering)
    * [Updating a clustered database](#updating-a-clustered-database)
-* [System Requirements](#system-requirements)
 * [MMseqs database format](#mmseqs-database-format)
 * [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
 * [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
@@ -88,6 +88,7 @@ UniProtKB database clustered down to 30% sequence similarity threshold.
 This database is available at
 [uniclust.mmseqs.com](https://uniclust.mmseqs.com).
 
+
 Installation
 ------------
 
@@ -136,6 +137,22 @@ $ brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formu
 This will also automatically install the bash completion (you might have
 to do brew install bash-completion first). The formula will also work
 for [Linuxbrew](http://linuxbrew.sh/).
+
+## System Requirements
+
+MMseqs2 runs on modern UNIX operating systems; it was tested on Linux
+and OSX. Alignment and prefiltering modules are using with SSE4.1 and
+OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
+
+MMseqs2 needs uses a lot main memory (see section memory requirements).
+We offer an option for limiting the memory usage at the cost of longer
+runtimes. The database is split into chunks and the program only holds
+one chunk in memory at any time. For clustering large databases
+containing tens of millions of sequences, you should provide enough free
+disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), we will discuss the runtime, memory
+and disc space consumption of MMseqs2 and how to reduce resource
+requirements for large databases.
+
 
 Getting Started
 ---------------
@@ -272,21 +289,6 @@ If you want to update DB_trimmed_clu with the newer version of your database DB_
 
 DB_clusterupdate contains now the fresh clustering of DB_new.
 
-System Requirements
--------------------
-
-MMseqs2 runs on modern UNIX operating systems; it was tested on Linux
-and OSX. Alignment and prefiltering modules are using with SSE4.1 and
-OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
-
-MMseqs2 needs uses a lot main memory (see section memory requirements).
-We offer an option for limiting the memory usage at the cost of longer
-runtimes. The database is split into chunks and the program only holds
-one chunk in memory at any time. For clustering large databases
-containing tens of millions of sequences, you should provide enough free
-disc space (~500 GB). In section [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), we will discuss the runtime, memory
-and disc space consumption of MMseqs2 and how to reduce resource
-requirements for large databases.
 
 MMseqs Database Format
 ----------------------
