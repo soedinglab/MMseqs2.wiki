@@ -528,15 +528,12 @@ clustering:
 
 #### Cascaded Clustering
 
-We introduced an extremely fast redundancy filtering preprocessing step
-that can cluster sequences of identical length and overlap. It reduces
-each sequence to a -letter alphabet, computes a CRC32 hash value for the
-full-length sequences, and places sequences with identical hash code
-that satisfy the sequence identity threshold into the same cluster.
+The cascaded clustering workflow first runs `linclust`, our linear-time clustering module, that can produce clusterings down to 50% sequence identity in very short time.
 
-Afterwards we begin with three the cascaded clustering steps: In the
+To achieve lower sequence identities and/or to further improve the resulting clusters,
+we continue with three cascaded clustering steps: In the
 first step of the cascaded clustering the prefiltering runs with a low
-sensitivity of 1 and a very high results significance threshold in order
+sensitivity of 1 and a very high result significance threshold, in order
 to accelerate the calculation and search only for hits with a very high
 sequence identity. Then alignments are calculated and the database is
 clustered. The second step takes the representative sequences of the
