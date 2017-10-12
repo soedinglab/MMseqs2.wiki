@@ -1094,14 +1094,17 @@ The target coverage would be 6/6=100%
 The target coverage would be 6/10=60%
 
 ### How is MMseqs computing the sequence identity
-There are two ways MMseqs can compute the sequence identity. 
+There are two ways MMseqs can compute the sequence identity, both of which produce similar results: 
 
-  (1) the default is based on the local alignment score divided by the maximum length of the two aligned sequence segments;  (see Figure 2 supplement "kClust: fast and sensitive clustering of large protein sequence databases”)
+ (1) When using `--alignment-mode 3` mmseqs2 will compute the fraction of identical residues in the alignment divided by the number of aligned columns including columns containing a gap in either sequence. 
 
-  (2) the fraction of identical residues in the alignment relative to the number of aligned columns including gaps. This option is only activated while using `--alignment-mode 3`.
+ (2) By default, the sequence identity is estimated from the score per column, i.e., the local alignment bit score divided by the maximum length of the two aligned sequence segments. The estimate uses the linear regression function (shown in red below) between the sequence identity computed as in (1) and the score per column in the scatter plot:
 
-Both measures produces very similar results.
+![Relationship between score per column and sequence identity](http://url_for_suppl_fig2_of-kclust-paper.html)
 
+The score per column is a better measure of the degree of similarity than the actual sequence identity, because it also takes the degree of similarity between aligned amino acids and the number and length of gaps into account. 
+
+ 
 ### How to restart a search or clustering workflow
 MMseqs checks if files are already computed in the `tmpDir` and skips already computed results. 
 To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognise the temporary files that should be deleted by their file ending `.[0-9]+`. 
