@@ -664,7 +664,7 @@ In the alignment module, you can also specify either identical or
 different query and target databases. If you want to do a clustering in
 the next step, the query and target databases need to be identical:
 
-    $ mmseqs algin inputDB inputDB resultDB_pref resultDB_aln 
+    $ mmseqs align inputDB inputDB resultDB_pref resultDB_aln 
 
 Alignment results are stored in the database files `resultDB_aln` and
 `resultDB_aln.index`.
