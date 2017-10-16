@@ -1100,7 +1100,7 @@ There are two ways MMseqs can compute the sequence identity, both of which produ
 
  (2) By default, the sequence identity is estimated from the score per column, i.e., the local alignment bit score divided by the maximum length of the two aligned sequence segments. The estimate uses the linear regression function (shown in red below) between the sequence identity computed as in (1) and the score per column in the scatter plot:
 
-![Relationship between score per column and sequence identity](http://url_for_suppl_fig2_of-kclust-paper.html)
+![Relationship between score per column and sequence identity](images/kclust-supp-fig2-spc-vs-seqid.jpg)
 
 The score per column is a better measure of the degree of similarity than the actual sequence identity, because it also takes the degree of similarity between aligned amino acids and the number and length of gaps into account. 
 
