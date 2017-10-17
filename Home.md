@@ -47,6 +47,7 @@ Table of Contents
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
 * [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
+* [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
 * [Developers Guide](#developers-guide)
    * [Regression test](#regression-test)
    * [Sanitizers](#sanitizers)
@@ -1288,6 +1289,17 @@ new sequences from the current version of the same database.
 
 Substitution matrices for different sequence diversities in the required
 format can be found in the MMseqs2 `data` folder.
+
+External libraries used in MMseqs2
+-------------
+We would also like to thank the developers of the open source librarys used in MMseqs2:
+
+*  [Striped Smith-Waterman Library](https://github.com/mengyao/Complete-Striped-Smith-Waterman-Library)
+*  [ALP Library](https://www.ncbi.nlm.nih.gov/CBBresearch/Spouge/html_ncbi/html/bib/alp_lib_v1_93.html)
+*  [TANTAN](http://cbrc3.cbrc.jp/tantan/)
+*  [Open MP Template Library](http://freecode.com/projects/omptl)
+*  [kseq](https://github.com/attractivechaos/klib/blob/master/kseq.h)
+*  [iota](https://github.com/miloyip/itoa-benchmark)
 
 Developers Guide
 -------------
