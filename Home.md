@@ -606,9 +606,9 @@ If you want to *cluster* a database, or do an all-against-all search,
 the same database will be used on both the query and target side. the
 following program call does an all-against-all prefiltering:
 
-    $ mmseqs prefilter inputDB inputDB resultDB_pref
+    $ mmseqs prefilter sequenceDB sequenceDB resultDB_pref
 
-`inputDB` is the base name of the mmseqs databases produced from the
+`sequenceDB` is the base name of the mmseqs databases produced from the
 FASTA sequence databases by `mmseqs createdb`, the prefiltering results
 are stored in the mmseqs database files `resultDB_pref`
 and`prefilterDB.index`.
@@ -665,7 +665,7 @@ In the alignment module, you can also specify either identical or
 different query and target databases. If you want to do a clustering in
 the next step, the query and target databases need to be identical:
 
-    $ mmseqs align inputDB inputDB resultDB_pref resultDB_aln 
+    $ mmseqs align sequenceDB sequenceDB resultDB_pref resultDB_aln 
 
 Alignment results are stored in the database files `resultDB_aln` and
 `resultDB_aln.index`.
@@ -690,7 +690,7 @@ e-value of the alignment.
 For calling the stand alone clustering, you need the input sequence database and a
 result database:
 
-    $ mmseqs cluster inputDB resultsDB_aln resultsDB_clu
+    $ mmseqs cluster sequenceDB resultsDB_aln resultsDB_clu
 
 Clustering results are stored in the MMseqs database files
 `resultsDB_clu` and `resultsDB_clu.index`.
