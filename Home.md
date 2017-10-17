@@ -22,7 +22,7 @@ Table of Contents
 * [Description of Core Modules](#description-of-core-modules)
    * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
    * [Local alignment of prefiltering sequences using mmseqs align](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
-   * [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster)
+   * [Clustering sequence database using mmseqs clust](#clustering-sequence-database-using-mmseqs-clust)
 * [File Formats](#output-file-formats)
    * [General MMseqs database format](#general-mmseqs-database-format)
    * [Prefiltering format](#prefiltering)
@@ -685,10 +685,10 @@ multiple data) instructions. Eventually, the alignment module calculates
 alignment statistics such as sequence identity, alignment coverage and
 e-value of the alignment.
 
-### Clustering sequence database using `mmseqs cluster`
+### Clustering sequence database using `mmseqs clust`
 
-For the clustering, you need the input sequence database and the
-alignment results for the database:
+For calling the stand alone clustering, you need the input sequence database and a
+result database:
 
     $ mmseqs cluster inputDB resultsDB_aln resultsDB_clu
 
@@ -716,16 +716,6 @@ This algorithm uses the transitivity of the relations to form larger
 clusters with more remote homologies. This algorithm adds all proteins
 to a cluster, that are reachable in a breadth first search starting at
 the representative with the most connections.
-
-Note that we *always* recommend to use the cascaded clustering workflow
-instead of the clustering module for larger databases, since the maximum
-cluster size is limited to a quite low value otherwise (between 50 and
-300 for large databases containing millions of sequences, depending on
-the database size). The reasons are the limited result list length in
-the prefiltering and alignment modules (the maximum list length
-determines the maximum cluster size in the simple clustering workflow)
-and the high memory consumption of the clustering for large databases
-with many alignment results per query.
 
 Output File Formats
 -------------------
@@ -1257,7 +1247,7 @@ Calculates the clustering of the sequences in the input database.
 
 The database is clustered incrementally in three steps and improves the
 sensitivity of the clustering greatly compared to the general workflow.
-For detailed explanation, see the section [Clustering sequence database using mmseqs cluster](#clustering-sequence-database-using-mmseqs-cluster).
+For detailed explanation, see the section [Clustering sequence database using mmseqs clust](#clustering-sequence-database-using-mmseqs-clust).
 
 `-s [float] Target sensitivity in the range [2:9] (default=4).`
 
