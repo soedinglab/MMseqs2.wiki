@@ -645,8 +645,10 @@ can again be identical. In this case, the prefiltering program call is:
 
     $ mmseqs prefilter queryDB targetDB resultDB_pref 
 
-MMseqs2 can handle profiles or protein sequences as input for the
+MMseqs2 can handle profiles (`--query-profile`) or protein sequences as input for the
 `queryDB`.
+
+![Prefilter](images/mmseqs2-prefilter.png)
 
 The prefilter k-mer match stage is key to the high speed and
 sensitivity. It detects consecutive similar-k-mer matches that occur
