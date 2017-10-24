@@ -557,9 +557,12 @@ Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
-Greedy Set cover (`--cluster-mode 0`) transforms the alignment results into an undirected graph. In this graph notation the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if `--min-seq-id`, `-c` and `-e` are fulfilled.
+All clustering modes transforms the alignment results into an undirected graph. In this graph notation the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
+
+Greedy Set cover (`--cluster-mode 0`) is an approximative algorithm for the NP-complete optimization problem called set cover. 
 ![Set Cover clustering](images/cluster-mode-setcover.png)
 Greedy set cover removes the node with most connections and all connected nodes. These form a cluster and the procedure repeats until all nodes are in a cluster.
+The greedy set cover is followed by a reassignment step. Cluster member are assigned to another cluster centroid if their  alignment score was higher. 
 
 Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologes.
 ![Connected component clustering](images/cluster-mode-connectedcomp.png)
