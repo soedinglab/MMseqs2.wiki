@@ -62,7 +62,7 @@ cluster huge sequence sets. MMseqs2 is open source GPL-licensed software
 implemented in C++ for Linux and Mac OS. The software is designed to run
 on multiple cores and servers and exhibits very good scalability.
 MMseqs2 reaches the same sensitivity as BLAST magnitude faster and which
-can also perform profile searches like PSI-BLAST but also 270x faster.
+can also perform profile searches like PSI-BLAST but also 400 times faster.
 
 At the core of MMseqs2 are two modules for the comparison of two
 sequence sets with each other - the prefiltering and the alignment
