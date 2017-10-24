@@ -333,17 +333,17 @@ Overview of Folders in MMseqs
 -   `bin`: `mmseqs`
 
 -   `data`: BLOSUM matrices and the workflow scripts (`blastp.sh`,
-    `blastpgp.sh`, `cascaded_clustering.sh`, `clustering.sh`)
+    `blastpgp.sh`, `cascaded_clustering.sh`, `linclust.sh`, `searchtargetprofile.sh`, `clustering.sh`)
 
--   `examples`: test data
+-   `examples`: test data `QUERY.fasta` and `DB.fasta`
 
 -   `util`: Contains the Bash parameter completion script.
 
 Overview of MMseqs2 Commands
 ----------------------------
 
-MMseqs2 contains three workflows that combine the three core MMseqs2
-modules (prefilter, align, and clust) and several other smaller ones.
+MMseqs2 contains four workflows that combine the five core MMseqs2
+modules (prefilter, align, kmermatcher, rescorediagonal and clust) and several other smaller ones.
 
 Workflows:
 
@@ -372,7 +372,7 @@ And the four core modules:
     sequences in the query database and all sequences in the target
     database.
 
--   `mmseqs kmermatcher:` findes exact k-mer matches between all input sequences.
+-   `mmseqs kmermatcher:` findes exact k-mer matches between all input sequences in linear time.
 
 -   `mmseqs align:` Computes Smith-Waterman alignment scores between all
     sequences in the query database and the sequences of the target
