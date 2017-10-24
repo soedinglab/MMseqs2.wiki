@@ -939,7 +939,7 @@ S = (21 * N * L) byte
 
 -   The option `-s` controls the sensitivity in the MMseqs2 prefiltering
     module. The lower the sensitivity, the faster the prefiltering
-    becomes, though at the cost of search sensitivity.
+    becomes, though at the cost of search sensitivity. See [Set sensitivity -s parameter](#set-sensitivity--s-parameter).
 
 -   The option `--max-seqs`controls the maximum number of prefiltering
     results per query sequence. For very large databases (tens of
