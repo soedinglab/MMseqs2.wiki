@@ -910,15 +910,13 @@ Therefore, the UniProtKB database version of April 2014 containing 55
 million sequences with an average length 350 needs about 71 GB of main
 memory.
 
-To limit the memory use at the cost of longer runtimes, the option
-`--max-chunk-size` allows the user to split the database into chunks of
-the given maximum size.
+MMseqs2 will automatically split the database if the compute has not enough main memory.
 
 #### Runtime
 
 The prefiltering module is the most time consuming step. It can scale
 from minutes in runtime to days by adjusting the sensitivity setting.
-Searching with 647000 protein sequences against 30 Mio Uniprot seqeunces
+Searching with 637000 protein sequences against 30 Mio Uniprot seqeunces
 took around 12 minutes on a 16 cores.
 
 #### Disc Space
@@ -950,7 +948,7 @@ S = (21 * N * L) byte
     larger values of `--max-seqs`, the size of the output can be in the
     range of several TB of disc space for databases containing tens of
     millions of sequences. Changing `--max-seqs` option has no effect on
-    the run time.
+    the run time but can degrade the sensitivity.
 
 ### Alignment Module
 
@@ -982,6 +980,9 @@ alignment module depends essentially on two parameters:
     meaningful results. Since the prefiltering results are always
     ordered by their significance, the most significant prefiltering
     results are always aligned first in the alignment module.
+
+-   The option `--max-accept` controls the maximum number of alignment
+    results per query sequence. 
 
 -   The option `--max-rejected` defines the maximum number of rejected
     sequences for a query until the calculation of alignments stops. A
