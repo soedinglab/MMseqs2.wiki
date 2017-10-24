@@ -662,9 +662,12 @@ For each similar k-mer (loop 3) we look up the list of sequences and positions w
 For each consecutive k-mer matches an ungapped alignment is computed.
 Only the maximal ungapped alignment score for each target is reported.
 
+#### How to set `-s` properly sensitivity 
 The sensitivity of the prefiltering can be set using the `-s` option.
 Internally, `-s` sets the average length of the lists of similar
 k-mers per query sequence position.
+
+![Prefilter sense](images/mmseqs2-sense.png)
 
 -   *Similar k-mers list length*: Low sensitivity yields short similar
     k-mer lists. Therefore, the speed of the prefiltering increases,
