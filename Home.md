@@ -668,10 +668,6 @@ The sensitivity of the prefiltering can be set using the `-s` option.
 Internally, `-s` sets the average length of the lists of similar
 k-mers per query sequence position.
 
-The following graphic shows the average AUC sensitivity versus speed-up factor relative to BLAST for 637,000 test searches. White numbers in plot symbols give number of search iterations
-
-![Prefilter sense](images/mmseqs2-sense.png)
-
 -   *Similar k-mers list length*: Low sensitivity yields short similar
     k-mer lists. Therefore, the speed of the prefiltering increases,
     since only short k-mer lists have to be generated and less lookups
@@ -679,6 +675,10 @@ The following graphic shows the average AUC sensitivity versus speed-up factor r
     search decreases, since only very similar k-mers are generated and
     therefore, the prefiltering can not identify sequence pairs with low
     sequence identity.
+
+The following graphic shows the average AUC sensitivity versus speed-up factor relative to BLAST for 637,000 test searches. White numbers in plot symbols give number of search iterations
+
+![Prefilter sense](images/mmseqs2-sense.png)
 
 It is furthermore possible to use change the k-mer lengths, which are
 used in the prefiltering. Longer k-mers are more sensitive, since they
