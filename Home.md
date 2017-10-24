@@ -22,7 +22,7 @@ Table of Contents
    * [Updating a Database Clustering using mmseqs clusterupdate](#updating-a-database-clustering-using-mmseqs-clusterupdate)
 * [Description of Core Modules](#description-of-core-modules)
    * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
-      * [Set sensitivity -s parameter](#set-sensitivity-s-parameter)
+      * [Set sensitivity -s parameter](#set-sensitivity--s-parameter)
    * [Local alignment of prefiltering sequences using mmseqs align](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
    * [Clustering sequence database using mmseqs clust](#clustering-sequence-database-using-mmseqs-clust)
 * [File Formats](#output-file-formats)
@@ -663,7 +663,7 @@ For each similar k-mer (loop 3) we look up the list of sequences and positions w
 For each consecutive k-mer matches an ungapped alignment is computed.
 Only the maximal ungapped alignment score for each target is reported.
 
-#### Set sensitivity -s parameter
+#### Set sensitivity `-s` parameter
 The sensitivity of the prefiltering can be set using the `-s` option.
 Internally, `-s` sets the average length of the lists of similar
 k-mers per query sequence position.
