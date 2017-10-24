@@ -558,6 +558,13 @@ to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
 
+![Set Cover clustering](images/cluster-mode-setcover.png)
+
+![Connected component clustering](images/cluster-mode-connectedcomp.png)
+
+Greedy incremental (`--cluster-mode 2`) works analogous to CD-HIT clustering algorithm. 
+![Greedy incremental clustering](images/cluster-mode-greedyincremental.png)
+Greedy incremental clustering takes the longest sequence (indicated by the size of the node) and puts all connected sequences in that cluster, then repeatedly the longest sequence of the remaining set forms the next cluster.
 
 
 ### Linear time clustering using `mmseqs linclust`
