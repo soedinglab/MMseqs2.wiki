@@ -532,6 +532,8 @@ clustering:
 
 The cascaded clustering workflow first runs `linclust`, our linear-time clustering module, that can produce clusterings down to 50% sequence identity in very short time.
 
+![Cascaded clustering](images/cluster-cascaded-clustering-workflow.png)
+
 To achieve lower sequence identities and/or to further improve the resulting clusters,
 we continue with three cascaded clustering steps: In the
 first step of the cascaded clustering the prefiltering runs with a low
