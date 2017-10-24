@@ -62,7 +62,7 @@ cluster huge sequence sets. MMseqs2 is open source GPL-licensed software
 implemented in C++ for Linux and Mac OS. The software is designed to run
 on multiple cores and servers and exhibits very good scalability.
 MMseqs2 reaches the same sensitivity as BLAST magnitude faster and which
-can also perform profile searches like PSI-BLAST but also 270x faster.
+can also perform profile searches like PSI-BLAST but also 400 times faster.
 
 At the core of MMseqs2 are two modules for the comparison of two
 sequence sets with each other - the prefiltering and the alignment
@@ -557,7 +557,20 @@ Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
+All clustering modes transforms the alignment results into an undirected graph. In this graph notation the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
 
+Greedy Set cover (`--cluster-mode 0`) is an approximative algorithm for the NP-complete optimization problem called set cover. 
+![Set Cover clustering](images/cluster-mode-setcover.png)
+Greedy set cover removes the node with most connections and all connected nodes. These form a cluster and the procedure repeats until all nodes are in a cluster.
+The greedy set cover is followed by a reassignment step. Cluster member are assigned to another cluster centroid if their  alignment score was higher. 
+
+Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologes.
+![Connected component clustering](images/cluster-mode-connectedcomp.png)
+In connected component clustering starting at the mostly connected vertex, all vertices that are reachable in a breadth-first search are members of the cluster.
+
+Greedy incremental (`--cluster-mode 2`) works analogous to CD-HIT clustering algorithm. 
+![Greedy incremental clustering](images/cluster-mode-greedyincremental.png)
+Greedy incremental clustering takes the longest sequence (indicated by the size of the node) and puts all connected sequences in that cluster, then repeatedly the longest sequence of the remaining set forms the next cluster.
 
 
 ### Linear time clustering using `mmseqs linclust`
