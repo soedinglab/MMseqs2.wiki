@@ -676,7 +676,9 @@ k-mers per query sequence position.
     therefore, the prefiltering can not identify sequence pairs with low
     sequence identity.
 
-The following graphic shows the average AUC sensitivity versus speed-up factor relative to BLAST for 637,000 test searches. White numbers in plot symbols give number of search iterations
+It is possible to speed best hits searches by stepwise increasing `-s`. MMseqs2 includes a workflow for this purpose. [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
+
+The following graphic shows the average AUC sensitivity versus speed-up factor relative to BLAST for 637,000 test searches. White numbers in plot symbols give number of search iterations.
 
 ![Prefilter sense](images/mmseqs2-sense.png)
 
