@@ -663,7 +663,7 @@ For each similar k-mer (loop 3) we look up the list of sequences and positions w
 For each consecutive k-mer matches an ungapped alignment is computed.
 Only the maximal ungapped alignment score for each target is reported.
 
-#### Set sensitivity -s paramete
+#### Set sensitivity -s parameter
 The sensitivity of the prefiltering can be set using the `-s` option.
 Internally, `-s` sets the average length of the lists of similar
 k-mers per query sequence position.
