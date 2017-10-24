@@ -557,10 +557,13 @@ Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
-
+Greedy Set cover (`--cluster-mode 0`) transforms the alignment results into an undirected graph. In this graph notation the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if `--min-seq-id`, `-c` and `-e` are fulfilled.
 ![Set Cover clustering](images/cluster-mode-setcover.png)
+Greedy set cover removes the node with most connections and all connected nodes. These form a cluster and the procedure repeats until all nodes are in a cluster.
 
+Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologes.
 ![Connected component clustering](images/cluster-mode-connectedcomp.png)
+In connected component clustering starting at the mostly connected vertex, all vertices that are reachable in a breadth-first search are members of the cluster.
 
 Greedy incremental (`--cluster-mode 2`) works analogous to CD-HIT clustering algorithm. 
 ![Greedy incremental clustering](images/cluster-mode-greedyincremental.png)
