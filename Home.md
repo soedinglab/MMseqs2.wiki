@@ -17,6 +17,7 @@ Table of Contents
    * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
    * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
       * [Cascaded Clustering](#cascaded-clustering)
+      * [Clustering Modes](#clustering-modes)
    * [Linear time clustering using mmseqs _linclust_](#linear-time-clustering-using-mmseqs-linclust)
    * [Updating a Database Clustering using mmseqs clusterupdate](#updating-a-database-clustering-using-mmseqs-clusterupdate)
 * [Description of Core Modules](#description-of-core-modules)
@@ -554,6 +555,10 @@ possible with the simple clustering workflow because of the limited
 maximum number of sequences passing the prefiltering and the alignment.
 Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
+
+#### Clustering modes
+
+
 
 ### Linear time clustering using `mmseqs linclust`
 Linclust can cluster sequences down to 50% pairwise sequence similarity and its runtime scales linearly with the input set size.
