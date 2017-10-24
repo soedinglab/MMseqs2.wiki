@@ -651,17 +651,13 @@ MMseqs2 can handle profiles (`--query-profile`) or protein sequences as input fo
 ![Prefilter](images/mmseqs2-prefilter.png)
 
 The prefilter k-mer match stage is key to the high speed and
-sensitivity. It detects consecutive similar-k-mer matches that occur
-on the same diagonal (positional offset) between query and target
-sequence. First we pre-computed a index table for the target database
-which contains for each possible k-mer the list of the target
-sequences and positions where the k-mer occurs. Query
-sequences/profiles are processed one by one. For each overlapping,
-spaced query k-mer, a list of all similar k-mers is generated. The
-similarity threshold determines the list length and sets the trade-off
-between speed and sensitivity. For each similar k-mer we look up the
-list of sequences and positions where it occurs. As last step we detect
-consecutive double matches on the same diagonals.
+sensitivity.It detects consecutive short words ("k-mer") match on the same diagonal. The diagonal of a k-mer match is the difference between the positions of the two similar ''k''-mer in the query and in the target sequence.
+
+The pre-computed index table for the target database (blue frame) contains for each possible ''k''-mer the list of the target sequences and positions where the k-mer occurs (green frame). 
+
+Query sequences/profiles are processed one by one (loop 1). For each overlapping, spaced query k-mer (loop 2), a list of all similar k-mer is generated (orange frame). The similarity threshold determines the list length and sets the trade-off between speed and sensitivity. The similiar k-mer list lenght can be controlled with `-s`.
+
+For each similar k-mer (loop 3) we look up the list of sequences and positions where it occurs (green frame). In loop 4 we detect consecutive double matches on the same diagonals (magenta and black frames).
 
 For each consecutive k-mer matches an ungapped alignment is computed.
 Only the maximal ungapped alignment score for each target is reported.
