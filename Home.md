@@ -333,17 +333,17 @@ Overview of Folders in MMseqs
 -   `bin`: `mmseqs`
 
 -   `data`: BLOSUM matrices and the workflow scripts (`blastp.sh`,
-    `blastpgp.sh`, `cascaded_clustering.sh`, `clustering.sh`)
+    `blastpgp.sh`, `cascaded_clustering.sh`, `linclust.sh`, `searchtargetprofile.sh`, `clustering.sh`)
 
--   `examples`: test data
+-   `examples`: test data `QUERY.fasta` and `DB.fasta`
 
 -   `util`: Contains the Bash parameter completion script.
 
 Overview of MMseqs2 Commands
 ----------------------------
 
-MMseqs2 contains three workflows that combine the three core MMseqs2
-modules (prefilter, align, and clust) and several other smaller ones.
+MMseqs2 contains four workflows that combine the five core MMseqs2
+modules (prefilter, align, kmermatcher, rescorediagonal and clust) and several other smaller ones.
 
 Workflows:
 
@@ -358,16 +358,21 @@ Workflows:
     E-value, min. coverage,...), and runs mmseqs clust to group similar
     sequences together into clusters.
 
+-   `mmseqs linclust`: Clusters sequences by similarity in linear time. 
+    It clusteres magnitudes faster than `mmseqs cluster` but is less sensitive.
+
 -   `mmseqs clusterupdate`: MMseqs2 incrementally updates a clustering,
     given an existing clustering of a sequence database and a new
     version of this sequence database (with new sequences being added
     and others having been deleted).
 
-And the three core modules:
+And the four core modules:
 
 -   `mmseqs prefilter:` Computes k-mer similarity scores between all
     sequences in the query database and all sequences in the target
     database.
+
+-   `mmseqs kmermatcher:` findes exact k-mer matches between all input sequences in linear time.
 
 -   `mmseqs align:` Computes Smith-Waterman alignment scores between all
     sequences in the query database and the sequences of the target
@@ -387,6 +392,7 @@ Main tools  (for non-experts)
   search            	Search with query sequence or profile DB (iteratively) through 
                         target sequence DB
   cluster           	Compute clustering of a sequence DB (quadratic time)
+  linclust           	Compute clustering of a sequence DB *in linear time*
   createindex       	Precompute index table of sequence DB for faster searches
 
 Utility tools for format conversions
@@ -412,7 +418,7 @@ Core tools (for advanced users)
                         (e.g. prefilter DB, cluster DB)
   clust             	Cluster sequence DB from alignment DB (e.g. created by searching 
                         a DB against itself)
-  clustlinear       	Cluster sequences of >50% sequence identity *in linear time*
+  kmermatcher       	Cluster sequences of >50% sequence identity *in linear time*
   clusthash         	Cluster same-length sequences with >90% sequence id 
                         *in linear time*
 
@@ -532,6 +538,8 @@ clustering:
 
 The cascaded clustering workflow first runs `linclust`, our linear-time clustering module, that can produce clusterings down to 50% sequence identity in very short time.
 
+![Cascaded clustering](images/cluster-cascaded-clustering-workflow.png)
+
 To achieve lower sequence identities and/or to further improve the resulting clusters,
 we continue with three cascaded clustering steps: In the
 first step of the cascaded clustering the prefiltering runs with a low
@@ -637,8 +645,10 @@ can again be identical. In this case, the prefiltering program call is:
 
     $ mmseqs prefilter queryDB targetDB resultDB_pref 
 
-MMseqs2 can handle profiles or protein sequences as input for the
+MMseqs2 can handle profiles (`--query-profile`) or protein sequences as input for the
 `queryDB`.
+
+![Prefilter](images/mmseqs2-prefilter.png)
 
 The prefilter k-mer match stage is key to the high speed and
 sensitivity. It detects consecutive similar-k-mer matches that occur
