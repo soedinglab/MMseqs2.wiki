@@ -358,16 +358,21 @@ Workflows:
     E-value, min. coverage,...), and runs mmseqs clust to group similar
     sequences together into clusters.
 
+-   `mmseqs linclust`: Clusters sequences by similarity in linear time. 
+    It clusteres magnitudes faster than `mmseqs cluster` but is less sensitive.
+
 -   `mmseqs clusterupdate`: MMseqs2 incrementally updates a clustering,
     given an existing clustering of a sequence database and a new
     version of this sequence database (with new sequences being added
     and others having been deleted).
 
-And the three core modules:
+And the four core modules:
 
 -   `mmseqs prefilter:` Computes k-mer similarity scores between all
     sequences in the query database and all sequences in the target
     database.
+
+-   `mmseqs kmermatcher:` findes exact k-mer matches between all input sequences.
 
 -   `mmseqs align:` Computes Smith-Waterman alignment scores between all
     sequences in the query database and the sequences of the target
@@ -387,6 +392,7 @@ Main tools  (for non-experts)
   search            	Search with query sequence or profile DB (iteratively) through 
                         target sequence DB
   cluster           	Compute clustering of a sequence DB (quadratic time)
+  linclust           	Compute clustering of a sequence DB *in linear time*
   createindex       	Precompute index table of sequence DB for faster searches
 
 Utility tools for format conversions
@@ -412,7 +418,7 @@ Core tools (for advanced users)
                         (e.g. prefilter DB, cluster DB)
   clust             	Cluster sequence DB from alignment DB (e.g. created by searching 
                         a DB against itself)
-  clustlinear       	Cluster sequences of >50% sequence identity *in linear time*
+  kmermatcher       	Cluster sequences of >50% sequence identity *in linear time*
   clusthash         	Cluster same-length sequences with >90% sequence id 
                         *in linear time*
 
