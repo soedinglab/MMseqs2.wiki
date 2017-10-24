@@ -569,16 +569,22 @@ to cluster larger databases and to obtain maximum sensitivity.
 All clustering modes transforms the alignment results into an undirected graph. In this graph notation the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
 
 Greedy Set cover (`--cluster-mode 0`) is an approximative algorithm for the NP-complete optimization problem called set cover. 
+
 ![Set Cover clustering](images/cluster-mode-setcover.png)
+
 Greedy set cover removes the node with most connections and all connected nodes. These form a cluster and the procedure repeats until all nodes are in a cluster.
 The greedy set cover is followed by a reassignment step. Cluster member are assigned to another cluster centroid if their  alignment score was higher. 
 
 Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologes.
+
 ![Connected component clustering](images/cluster-mode-connectedcomp.png)
+
 In connected component clustering starting at the mostly connected vertex, all vertices that are reachable in a breadth-first search are members of the cluster.
 
 Greedy incremental (`--cluster-mode 2`) works analogous to CD-HIT clustering algorithm. 
+
 ![Greedy incremental clustering](images/cluster-mode-greedyincremental.png)
+
 Greedy incremental clustering takes the longest sequence (indicated by the size of the node) and puts all connected sequences in that cluster, then repeatedly the longest sequence of the remaining set forms the next cluster.
 
 
