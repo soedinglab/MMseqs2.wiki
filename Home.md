@@ -1329,6 +1329,7 @@ We would also like to thank the developers of the open source librarys used in M
 *  [Open MP Template Library](http://freecode.com/projects/omptl)
 *  [kseq](https://github.com/attractivechaos/klib/blob/master/kseq.h)
 *  [iota](https://github.com/miloyip/itoa-benchmark)
+*  [blast2lca](https://github.com/emepyc/Blast2lca)
 
 Developers Guide
 -------------
