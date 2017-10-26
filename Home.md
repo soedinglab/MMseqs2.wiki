@@ -1146,17 +1146,14 @@ If the job crashed while merging files they can be merged manually using ffindex
 
 ### How to find the best hit the fastest way
 MMseqs2 can apply an iterative approach to speed up best-hit-searches. It will start searching with the lowest sensitivity defined with `--start-sens` and search until the target sensitivity `-s` is reached.
-The step size can be defined with `--sens-step-size`. 
-```
-S_next_it = S_prev_it + S_step_size
-```
- 
+The amount of steps to reach `-s` can be defined with `--sens-steps`. 
+
 Queries are only used again in the next iteration, if no match could be found that fulfilled the acceptance criteria in the previous iteration.
  
 For example, the following search performs three search steps with sensitivity `-s` 1, 4 and 7.
  
 ```
-mmseqs search qDB tDB rDB tmp --start-sens 1 --sens-step-size 3 -s 7 --max-accept 1
+mmseqs search qDB tDB rDB tmp --start-sens 1 --sens-steps 3 -s 7 --max-accept 1
 ```
  
 Using this iterative approach can speed up best-hit-searches 4-10 times. 
