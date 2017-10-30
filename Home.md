@@ -384,7 +384,7 @@ And the four core modules:
     database based on Smith Waterman alignment scores of the sequence
     pairs computed by `mmseqs align`.
 
-For a complete list of all available commands, execute `mmseqs` without arguments.
+MMseqs2 has more then 30 modules in total. We provide modules for clustering, searching, alignments, taxonomy, and data transformation. For a complete list of all available modules, execute `mmseqs` without arguments.
 
 Description of Workflows
 ------------------------
