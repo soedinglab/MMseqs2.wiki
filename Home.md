@@ -369,95 +369,22 @@ Workflows:
 
 And the four core modules:
 
--   `mmseqs prefilter:` Computes k-mer similarity scores between all
+-   `mmseqs prefilter`: Computes k-mer similarity scores between all
     sequences in the query database and all sequences in the target
     database.
 
--   `mmseqs kmermatcher:` findes exact k-mer matches between all input sequences in linear time.
+-   `mmseqs kmermatcher`: finds exact k-mer matches between all input sequences in linear time.
 
--   `mmseqs align:` Computes Smith-Waterman alignment scores between all
+-   `mmseqs align`: Computes Smith-Waterman alignment scores between all
     sequences in the query database and the sequences of the target
     database whose prefiltering scores computed by `mmseqs prefilter`
     pass a minimum threshold.
 
--   `mmseqs clust:` Computes a similarity clustering of a sequence
+-   `mmseqs clust`: Computes a similarity clustering of a sequence
     database based on Smith Waterman alignment scores of the sequence
     pairs computed by `mmseqs align`.
 
-Complete list of all tools
-
-```
-Main tools  (for non-experts)
-  createdb          	Convert protein sequence set in a FASTA file to MMseqs’ sequence 
-                        DB format
-  search            	Search with query sequence or profile DB (iteratively) through 
-                        target sequence DB
-  cluster           	Compute clustering of a sequence DB (quadratic time)
-  linclust           	Compute clustering of a sequence DB *in linear time*
-  createindex       	Precompute index table of sequence DB for faster searches
-
-Utility tools for format conversions
-  createtsv         	Create tab-separated flat file from prefilter DB, alignment DB, 
-                        or cluster DB
-  convertalis       	Convert alignment DB to BLAST-tab format, SAM flat file, or to 
-                        raw pairwise alignments
-  convertprofiledb  	Convert MMseqs DB of HMM/HMMER3/PSSM files to MMseqs profile DB
-  convert2fasta     	Convert sequence DB to FASTA format
-  result2flat       	Create a FASTA-like flat file from prefilter DB, alignment DB,  
-                        or cluster DB
-
-Utility tools for clustering
-  clusterupdate     	Update clustering of old sequence DB to clustering of new DB
-  createseqfiledb   	Create DB of unaligned FASTA files (1 per cluster) from 
-                        sequence DB and cluster DB
-  mergeclusters     	Merge multiple cluster DBs into single cluster DB
-
-Core tools (for advanced users)
-  prefilter         	Search with query sequence DB or profile DB through target DB 
-                        (k-mer matching + ungapped alignment)
-  align             	Compute Smith-Waterman alignments for previous results 
-                        (e.g. prefilter DB, cluster DB)
-  clust             	Cluster sequence DB from alignment DB (e.g. created by searching 
-                        a DB against itself)
-  kmermatcher       	Cluster sequences of >50% sequence identity *in linear time*
-  clusthash         	Cluster same-length sequences with >90% sequence id 
-                        *in linear time*
-
-Utility tools to manipulate DBs
-  extractorfs       	Extract open reading frames from all 6 frames of a nucleotide 
-                        sequence DB
-  translatenucs     	Translate nucleotide sequence DB into protein sequence DB
-  swapresults       	Reformat prefilter, alignment, or cluster DB as if target DB 
-                        had been searched through query DB
-  mergedbs          	Merge multiple DBs into a single DB, based on IDs of entries
-  splitdb           	Split an mmseqs DB into multiple DBs
-  subtractdbs       	Generate DB with entries of first DB not occurring in second DB
-  filterdb          	Filter a DB by conditioning (regex, numerical, ...) on one of 
-                        its whitespace-separated columns
-  createsubdb       	Create a subset of a DB from a file of IDs of entries
-  result2profile    	Compute profile and consensus DB from a prefilter, alignment 
-                        or cluster DB
-  result2msa        	Generate MSAs for queries by locally aligning their matched 
-                        targets in a prefilter, alignment, or cluster DB file
-  result2stats      	Compute statistics for each entry in a sequence, prefilter, 
-                        alignment or cluster DB
-
-Special-purpose utilities
-  diffseqdbs        	Find IDs of sequences kept, added and removed between two 
-                        versions of sequence DB
-  concatdbs         	Concatenate two DBs, giving new IDs to entries from 2nd DB
-  summarizetabs     	Extract annotations from HHblits BAST-tab-formatted results
-  gff2db            	Turn a gff3 (generic feature format) file into a gff3 DB
-  maskbygff         	X out sequence regions in sequence DB by features in gff3 file
-  prefixid          	For each entry in a DB prepend entry ID to the entry itself
-  convertkb         	Convert UniProt knowledge flat file into knowledge DB for
-                        the selected column types
-  summarizeheaders  	Return a new summarized header DB from the UniProt headers 
-                        of a cluster DB
-  extractalignedregion	Extract aligned sequence region
-  extractdomains    	Extract highest scoring alignment region for each sequence 
-                        from BLAST-tab file
-```
+For a complete list of all available commands, execute `mmseqs` without arguments.
 
 Description of Workflows
 ------------------------
