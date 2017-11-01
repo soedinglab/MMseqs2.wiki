@@ -29,7 +29,7 @@ Table of Contents
    * [General MMseqs database format](#general-mmseqs-database-format)
    * [Prefiltering format](#prefiltering)
    * [Alignment format](#alignment)
-   * [Clustering format](#clustering-1)
+   * [Clustering format](#clustering-format)
 * [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
    * [Prefiltering module](#prefiltering-module)
    * [Alignment Module](#alignment-module)
@@ -179,7 +179,7 @@ to test the search workflow:
     $ mmseqs createdb examples/QUERY.fasta queryDB
     $ mmseqs createdb examples/DB.fasta targetDB
 
-These calls should generates five database files each, e.g. `queryDB`,
+These calls should generates five files each, e.g. `queryDB`,
 `queryDB_h` and its corresponding index file `queryDB.index`,
 `queryDB_h.index` and `queryDB.lookup` from the FASTA `QUERY.fasta`
 input sequences.
@@ -237,6 +237,8 @@ length, (5) number of mismatches, (6) number of gap openings, (7-8, 9-10)
 domain start and end-position in query and in target, (11) E-value,
 and (12) bit score.
 
+Read more about searching [here](#batch-sequence-searching-using-mmseqs-search).
+
 ### Clustering
 
 Before clustering, convert your FASTA database into the MMseqs database (DB) format:
@@ -272,6 +274,29 @@ result2flat can produce a result.
 
     $ mmseqs createseqfiledb DB DB_clu DB_clu_seq
     $ mmseqs result2flat DB DB DB_clu_seq DB_clu_seq.fasta
+    
+Read more about clustering [here](#clustering-databases-using-mmseqs-cluster).
+
+### Linclust
+Linclust is a clustering in linear time.  It is magnitudes faster but a bit less sensitive than [clustering](#clustering). 
+
+Before clustering, convert your FASTA database into the MMseqs database (DB) format:
+
+    $ mmseqs createdb examples/DB.fasta DB
+
+Then, generate a directory for tmp files:
+
+    $ mkdir tmp
+    
+To run linclust the clustering of your database `DB` by executing the following
+command. The result database follows the same format as the [clustering format](#clustering-format):
+
+    $ mmseqs linclust DB DB_clu tmp
+    
+To extract the representative sequences from the clustering result call:    
+    
+    mmseqs result2repseq DB DB_clu DB_clu_rep
+    mmseqs result2flat DB DB DB_clu_rep DB_clu_rep.fasta  --use-fasta-header
 
 ### Updating a clustered database
 
@@ -294,6 +319,8 @@ If you want to update DB_trimmed_clu with the newer version of your database DB_
     $ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_clusterupdate tmp
 
 DB_clusterupdate contains now the fresh clustering of DB_new.
+
+Read more about updating cluster [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
 
 
 MMseqs Database Format
@@ -1026,7 +1053,7 @@ This section describes common questions.
 
 
 ### How to set the right alignment coverage to cluster 
-MMseqs has two modes to control the coverage. 
+MMseqs has three modes to control the coverage. 
 
  (1) With `--cov-mode 0 -c [0.0,1.0]` only sequences are clustered that have a sequence length overlap greater than X% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80% (`-c 0.8`).
 
@@ -1053,6 +1080,22 @@ The target coverage would be 6/6=100%
      t: MAVGTACRPA
 
 The target coverage would be 6/10=60%
+
+
+ (3) With `--cov-mode 2 -c [0.0,1.0]` (query-cov mode) only sequences are clustered that have a sequence length overlap greater than X% of the query sequence. The query cov mode can be used while searching e.g. to assure a certain level of coverage.
+
+For example:
+
+     q: MAVGTACRPA
+     t: -AVGTAC---
+
+The query coverage would be 6/10=60%
+
+     q: -AVGTAC---
+     t: MAVGTACRPA
+
+The query coverage would be 6/6=100%
+
 
 ### How is MMseqs computing the sequence identity
 There are two ways MMseqs can compute the sequence identity, both of which produce similar results: 
