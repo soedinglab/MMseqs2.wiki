@@ -391,6 +391,8 @@ Description of Workflows
 
 ### Batch Sequence Searching using `mmseqs search`
 
+![Search workflow](images/search-workflow.png)
+
 For searching a database, query and target database have to be converted
 by `createdb` in order to use them in MMseqs. The search can be executed
 by typing:
