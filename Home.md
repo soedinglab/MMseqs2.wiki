@@ -530,6 +530,8 @@ The output format of linclust is the same format as in `mmseqs cluster`. See sec
 
 ### Updating a Database Clustering using `mmseqs clusterupdate`
 
+![Update clustering](images/cluster-updating-workflow.png)
+
 To run the updating, you need the old and the new version of your
 sequence database in sequence db format, the clustering of the old database
 version and a directory for the temporary files:
