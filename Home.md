@@ -612,10 +612,10 @@ wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/comple
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
 cat uniprot_sprot.dat.gz uniprot_trembl.dat.gz > uniprot_sprot_trembl.dat.gz
 
-# Annotate the Uniclust30 database with NCBI taxa
+# Annotate the target database with NCBI taxa
 mmseqs convertkb uniprot_sprot_trembl.dat.gz targetDB.mapping --kb-columns OX --mapping-file targetDB.lookup
 
-# Cleanup the result and turn it into a tsv
+# Cleanup the result and turn it as a tsv
 mmseqs prefixid targetDB.mapping_OX targetDB.mapping_OX_pref
 tr -d '\000' < targetDB.mapping_OX_pref > targetDB.tsv_tmp
 awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetDB.tsv
