@@ -814,7 +814,6 @@ the total length 373, the target start and end position is 20,367 of the
 total length 373, the alignment string is 10M5I53M3I118M1D166M.
 
 ### Clustering format
-
 Each data record consists of the IDs of the members of one cluster. 
 The ID refers to the representative sequence of that cluster,
 (usually assigned by `createdb`).
@@ -830,6 +829,44 @@ Here is an example of a cluster record with 3 cluster members:
 
 The 2 is the ID of the representatives sequence while 5 and 3 are further cluster members.
 
+The internal format can be converted to a flat tsv file: 
+
+    $ mmseqs createtsv sequenceDB sequenceDB resultsDB_clu resultsDB_clu.tsv
+
+The `resultsDB_clu.tsv` file follows the following format:
+    
+    #cluster-representative 	cluster-member
+    ID1	ID1
+    ID1	ID25
+    ID1	ID32
+    ID1	ID10
+    ID4	ID4
+    ID4	ID534
+
+All members of the clustering are listed line by line. The first column always contains the representative sequence, the second contains the cluster member.
+For the example the cluster with the representative sequence ID1 contains four members it self and ID25, ID32, ID10.
+ID are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
+
+
+### Identifier parsing 
+MMseqs2 parses identifier from the fasta header when transforming a result DB into a flat file by using e.g. `createtsv`, `convertalis`, ...). 
+We support following fasta header types:
+
+        Uniclust, 
+        Swiss-Prot, 
+        Trembl, 
+        GenBank, 
+        NCBI Reference Sequence, 
+        Brookhaven Protein Data Bank, 
+        GenInfo Backbone Id, 
+        Local Sequence identifier, 
+        NBRF PIR, 
+        Protein Research Foundation, 
+        General database identifier, 
+        Patents, 
+        NCBI GI
+
+If none of the header supported could be detected than we extract everything from header start (excluding >) until the first whitespace.  
 
 Optimizing Sensitivity and Consumption of Resources
 ---------------------------------------------------
