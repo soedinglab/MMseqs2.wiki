@@ -582,7 +582,7 @@ to any existing cluster will be representatives of new clusters.
 
 By identifying homologs through searches with reference databases with taxonomy annotations, MMseqs2 can compute the lowest common ancestor of these homologs. This lowest common ancestor is a robust taxonomic label for unknown sequences.
 
-MMseqs2 implements the 2bLCA protocol with `--lca-mode 2` (default) for chosing a robust LCA.
+MMseqs2 implements the 2bLCA protocol with `--lca-mode 2` (default) for choosing a robust LCA.
 
 ![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
 
@@ -601,8 +601,7 @@ tar xzvf taxdump.tar.gz
 cd ..
 ```
 
-The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier.
-The `convertkb` module can generate this mapping for UniProt based databases, such as the Uniclust:
+The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier. The `convertkb` module can generate this mapping for UniProt based databases, such as the Uniclust:
 
 ```
 # Turn the target sequences into a MMseqs2 database
@@ -624,7 +623,7 @@ awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetD
 
 #### Classification
 
-Once the prerequisites are generated the taxonomy classification can be executed like this:
+Once the prerequisites are generated, the taxonomy classification can be executed:
 
 ```
 mmseqs taxonomy queryDB targetDB targetDB.tsv ncbi-taxdump queryLcaDB tmp
@@ -633,7 +632,7 @@ mmseqs createtsv queryDB queryLcaDB queryLca.tsv
 
 Each line of the result file `queryLca.tsv` will have the format `Query-Identifier\tNCBI-TaxID-of-LCA`.
 
-It is further possible to pass a colon (`:`) separted string of taxonomic ranks to `--lca-ranks`. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the third column of the result file. 
+It is further possible to pass a colon (`:`) separated string of taxonomic ranks to `--lca-ranks`. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the third column of the result file. 
 
 Description of Core Modules
 ---------------------------
