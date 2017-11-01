@@ -20,6 +20,7 @@ Table of Contents
       * [Clustering Modes](#clustering-modes)
    * [Linear time clustering using mmseqs _linclust_](#linear-time-clustering-using-mmseqs-linclust)
    * [Updating a Database Clustering using mmseqs clusterupdate](#updating-a-database-clustering-using-mmseqs-clusterupdate)
+   * [Taxonomy assignment using mmseqs _taxonomy_](#taxonomy-assignment-using-mmseqs-taxonomy)
 * [Description of Core Modules](#description-of-core-modules)
    * [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
       * [Set sensitivity -s parameter](#set-sensitivity--s-parameter)
@@ -76,7 +77,7 @@ for the ungapped alignment score in the first module. Both modules are
 parallelized to use all cores of a computer to full capacity. Due to its
 unparalleled combination of speed and sensitivity, searches of all
 predicted ORFs in large metagenomics data sets through the entire
-UniProtKB or NCBI-NR databases are feasible. This could allow for
+UniProtKB or NCBI-NR databases are feasible. This allows for
 assigning to functional clusters and taxonomic clades many reads that
 are too diverged to be mappable by current software.
 
@@ -370,7 +371,7 @@ Overview of Folders in MMseqs
 Overview of MMseqs2 Commands
 ----------------------------
 
-MMseqs2 contains four workflows that combine the five core MMseqs2
+MMseqs2 contains five workflows that combine the core MMseqs2
 modules (prefilter, align, kmermatcher, rescorediagonal and clust) and several other smaller ones.
 
 Workflows:
@@ -393,6 +394,8 @@ Workflows:
     given an existing clustering of a sequence database and a new
     version of this sequence database (with new sequences being added
     and others having been deleted).
+
+-   `mmseqs taxonomy` Taxonomy assignment computing the lowest common ancestor of homologs.
 
 And the four core modules:
 
@@ -574,6 +577,63 @@ clustering, and the newer version of the sequence database. Then it adds
 the new sequences to the clustering and removes the sequences that were
 removed from the newer database. Sequences which are not similar enough
 to any existing cluster will be representatives of new clusters.
+
+### Taxonomy assignment using `mmseqs taxonomy`
+
+By identifying homologs through searches with reference databases with taxonomy annotations, MMseqs2 can compute the lowest common ancestor of these homologs. This lowest common ancestor is a robust taxonomic label for unknown sequences.
+
+MMseqs2 implements the 2bLCA protocol with `--lca-mode 2` (default) for chosing a robust LCA.
+
+![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
+
+The second search can be disabled with `--lca-mode 1`. The LCA will then be then only computed through the usual search workflow parameters (`--max-accept, -e, etc.`).
+
+The LCA implementation is based on the one from [blast2lca](https://github.com/emepyc/Blast2lca). It implements the LCA computation efficiently through _Range Minimum Queries_ through an dynamic programming approach. 
+
+#### Prerequisites
+
+The taxonomy workflow requires the NCBI taxonomy [taxdump.tar.gz](ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz). Provide the path to the extraction location for the ` <i:NcbiTaxdmpDir>` parameter:
+
+```
+mkdir ncbi-taxdump && cd ncbi-taxdump
+wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
+tar xzvf taxdump.tar.gz
+cd ..
+```
+
+The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier.
+The `convertkb` module can generate this mapping for UniProt based databases, such as the Uniclust:
+
+```
+# Turn the target sequences into a MMseqs2 database
+mmseqs createdb target.fasta targetDB
+
+# Download the latest UniProt Knowledge Base:
+wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz
+wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
+cat uniprot_sprot.dat.gz uniprot_trembl.dat.gz > uniprot_sprot_trembl.dat.gz
+
+# Annotate the Uniclust30 database with NCBI taxa
+mmseqs convertkb uniprot_sprot_trembl.dat.gz targetDB.mapping --kb-columns OX --mapping-file targetDB.lookup
+
+# Cleanup the result and turn it into a tsv
+mmseqs prefixid targetDB.mapping_OX targetDB.mapping_OX_pref
+tr -d '\000' < targetDB.mapping_OX_pref > targetDB.tsv_tmp
+awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetDB.tsv
+``` 
+
+#### Classification
+
+Once the prerequisites are generated the taxonomy classification can be executed like this:
+
+```
+mmseqs taxonomy queryDB targetDB targetDB.tsv ncbi-taxdump queryLcaDB tmp
+mmseqs createtsv queryDB queryLcaDB queryLca.tsv
+```
+
+Each line of the result file `queryLca.tsv` will have the format `Query-Identifier\tNCBI-TaxID-of-LCA`.
+
+It is further possible to pass a colon (`:`) separted string of taxonomic ranks to `--lca-ranks`. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the third column of the result file. 
 
 Description of Core Modules
 ---------------------------
