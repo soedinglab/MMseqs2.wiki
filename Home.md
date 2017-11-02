@@ -568,7 +568,7 @@ tar xzvf taxdump.tar.gz
 cd ..
 ```
 
-The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier. The `convertkb` module can generate this mapping for UniProt based databases, such as the Uniclust:
+The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier. The `convertkb` module can generate this mapping for any database with UniProt accessions, such as the Uniclust, UniRef, and the UniProt itself:
 
 ```
 # Turn the target sequences into a MMseqs2 database
