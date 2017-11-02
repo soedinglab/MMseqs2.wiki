@@ -362,7 +362,7 @@ Workflows:
     version of this sequence database (with new sequences being added
     and others having been deleted).
 
--   `mmseqs taxonomy` Taxonomy assignment computing the lowest common ancestor of homologs.
+-   `mmseqs taxonomy` Taxonomy assignment by computing the lowest common ancestor of homologs.
 
 And the four core modules:
 
@@ -547,19 +547,19 @@ to any existing cluster will be representatives of new clusters.
 
 ### Taxonomy assignment using `mmseqs taxonomy`
 
-By identifying homologs through searches with reference databases with taxonomy annotations, MMseqs2 can compute the lowest common ancestor of these homologs. This lowest common ancestor is a robust taxonomic label for unknown sequences.
+By identifying homologs through searches with taxonomy annotated reference databases, MMseqs2 can compute the lowest common ancestor. This lowest common ancestor is a robust taxonomic label for unknown sequences.
 
-MMseqs2 implements the 2bLCA protocol with `--lca-mode 2` (default) for choosing a robust LCA.
+MMseqs2 implements the 2bLCA protocol [(Hingamp et. al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) with `--lca-mode 2` (default) for choosing a robust LCA.
 
 ![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
 
-The second search can be disabled with `--lca-mode 1`. The LCA will then be only computed through the usual search workflow parameters (`--max-accept, -e, etc.`).
+The second search can be disabled with `--lca-mode 1`. The LCA will then be only computed through the usual search workflow parameters (`--max-accept`, `-e`, etc.).
 
-The LCA implementation is based on the one from [blast2lca](https://github.com/emepyc/Blast2lca). It implements the LCA computation efficiently through _Range Minimum Queries_ through an dynamic programming approach. 
+The LCA implementation is based on the Go implementation of [blast2lca](https://github.com/emepyc/Blast2lca) software on GitHub. It implements the LCA computation efficiently through _Range Minimum Queries_ through an dynamic programming approach. 
 
 #### Prerequisites
 
-The taxonomy workflow requires the NCBI taxonomy [taxdump.tar.gz](ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz). Provide the path to the extraction location for the ` <i:NcbiTaxdmpDir>` parameter:
+The taxonomy workflow requires the NCBI taxonomy [taxdump.tar.gz](ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz). It is available on the NCBI FTP server:
 
 ```
 mkdir ncbi-taxdump && cd ncbi-taxdump
@@ -568,25 +568,33 @@ tar xzvf taxdump.tar.gz
 cd ..
 ```
 
+Provide the path to the extraction location in the `mmseqs taxonomy` call as the ` <i:NcbiTaxdmpDir>` parameter.
+
 The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier. The `convertkb` module can generate this mapping for any database with UniProt accessions, such as the Uniclust, UniRef, and the UniProt itself:
 
 ```
-# Turn the target sequences into a MMseqs2 database
+# Turn the target sequences into a MMseqs2 database (this also creates targetDB.lookup)
+# Skip this step if you already created a database
 mmseqs createdb target.fasta targetDB
 
-# Download the latest UniProt Knowledge Base:
+# Download the latest UniProt Knowledgebase:
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
 cat uniprot_sprot.dat.gz uniprot_trembl.dat.gz > uniprot_sprot_trembl.dat.gz
 
-# Annotate the target database with NCBI taxa
+# Generate annotation mapping DB (target DB IDs to NCBI taxa, line type OX)
 mmseqs convertkb uniprot_sprot_trembl.dat.gz targetDB.mapping --kb-columns OX --mapping-file targetDB.lookup
 
-# Cleanup the result and turn it as a tsv
+# Reformat targetDB.mapping_OX DB into tsv file
 mmseqs prefixid targetDB.mapping_OX targetDB.mapping_OX_pref
 tr -d '\000' < targetDB.mapping_OX_pref > targetDB.tsv_tmp
+
+# Cleanup: taxon format:  "NCBI_TaxID=418404 {ECO:0000313|EMBL:AHX25609.1};"
+# Only the numerical identifier "418404" is required.
 awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetDB.tsv
 ``` 
+
+The `convertkb` module extracts either all or the chosen UniProt Knowledgebase line types into separate databases, which are indexed by their UniProt accession. By providing a tab separated mapping file between target database identifiers and UniProt accessions, a database of UniProt Knowledgebase entries, indexed by their target database identifiers, can be created. This database is then transformed into a tsv file. 
 
 #### Classification
 
@@ -597,9 +605,9 @@ mmseqs taxonomy queryDB targetDB targetDB.tsv ncbi-taxdump queryLcaDB tmp
 mmseqs createtsv queryDB queryLcaDB queryLca.tsv
 ```
 
-Each line of the result file `queryLca.tsv` will have the format `Query-Identifier\tNCBI-TaxID-of-LCA`.
+Each line of the result file `queryLca.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
 
-It is further possible to pass a colon (`:`) separated string of taxonomic ranks to `--lca-ranks`. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the third column of the result file. 
+The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
 Description of Core Modules
 ---------------------------
