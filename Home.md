@@ -10,7 +10,6 @@ Table of Contents
    * [Search](#search)
    * [Clustering](#clustering)
    * [Updating a clustered database](#updating-a-clustered-database)
-* [MMseqs database format](#mmseqs-database-format)
 * [Overview of Folders in MMseqs](#overview-of-folders-in-mmseqs)
 * [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
 * [Description of Workflows](#description-of-workflows)
@@ -27,9 +26,9 @@ Table of Contents
    * [Local alignment of prefiltering sequences using mmseqs align](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
    * [Clustering sequence database using mmseqs clust](#clustering-sequence-database-using-mmseqs-clust)
 * [File Formats](#output-file-formats)
-   * [General MMseqs database format](#general-mmseqs-database-format)
-   * [Prefiltering format](#prefiltering)
-   * [Alignment format](#alignment)
+   * [MMseqs database format](#mmseqs-database-format)
+   * [Prefiltering format](#prefiltering-format)
+   * [Alignment format](#alignment-format)
    * [Clustering format](#clustering-format)
 * [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
    * [Prefiltering module](#prefiltering-module)
@@ -323,38 +322,6 @@ DB_clusterupdate contains now the fresh clustering of DB_new.
 
 Read more about updating cluster [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
 
-
-MMseqs Database Format
-----------------------
-
-Most MMseqs2 commands use the MMseqs database format 
-(https://github.com/soedinglab/ffindex_soedinglab). 
-The format is inspired by ffindex, which was developed by Andreas Hauser. 
-It avoids drastically slowing down the file system when millions of files would 
-need  to be written or accessed, e.g. one file per query sequence 
-in a many-to-many sequence search. MMseqs databases hide these files from
-the file system by storing them in a single data file. The *data file* `<name>`
-contains the data records, i.e. the contents of the file, concatenated and separated
-by \0 characters. A second, *index file* `<name>.index` contains for 
-each numerical identifies (corresponding to the file name) 
-the position of the corresponding data record in the data file.
-
-The MMseqs2 modules `createdb` and `createfasta` do the format
-conversion from fasta to the MMseqs database format. `createdb`
-generates an MMseqs database from a FASTA sequence database. It assigns
-each sequence in the FASTA file sequentially a numerical id. Sequences
-that are longer than 32768 letters are split. `createfasta` converts an
-MMseqs database to a FASTA formatted text file: the sequence headers contain the 
-DB identifiers preceded by `>`, and the sequence is extracted from 
-the corresponding data record of the DB's data file.
-
-However, for fast access in very large databases it is advisable 
-to use the MMseqs database directly without converting it to FASTA 
-format. We provide several tools at
-<http://github.com/soedinglab/ffindex_soedinglab/> 
-(query, build and apply function on each entry) to work with MMseqs databases. 
-The binary `ffindex_get` can be used to directly access single records stored in an
-MMseqs database.
 
 Overview of Folders in MMseqs
 -----------------------------
@@ -775,21 +742,19 @@ the representative with the most connections.
 Output File Formats
 -------------------
 
-### General MMseqs database format
+### MMseqs Database Format
 
-Results of MMseqs2 commands are stored in MMseqs database format. 
-MMseqs databases have a simple ID => data_record structure, in 
-which data records (corresponding to contents of files) 
-can be accessed using their unique numerical identifiers (IDs) 
-(corresponding to the file names).
-MMseqs databases consist of two files: an *index file* 
-`<name>.index` and a *data file* `<name>`. 
-
-The data file contains the plain concatenated data records,
-separated by single \0 bytes (which in some editors are rendered as ^@), 
-thereby hiding them from the file system.
-The data records can be accessed by the numerical ID
-using the *index file*. 
+Most MMseqs2 commands use the MMseqs database format 
+(https://github.com/soedinglab/ffindex_soedinglab). 
+The format is inspired by ffindex, which was developed by Andreas Hauser. 
+It avoids drastically slowing down the file system when millions of files would 
+need  to be written or accessed, e.g. one file per query sequence 
+in a many-to-many sequence search. MMseqs databases hide these files from
+the file system by storing them in a single data file. The *data file* `<name>`
+contains the data records, i.e. the contents of the file, concatenated and separated
+by \0 characters. A second, *index file* `<name>.index` contains for 
+each numerical identifies (corresponding to the file name) 
+the position of the corresponding data record in the data file.
 
 Each line of the *index file* contains, separated by tabs, (1) the ID, (2) the offset in bytes of the data_record 
 counted from the start of the data file, and 
@@ -813,6 +778,23 @@ The index contains four IDs, one for each data record:
 have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
 
+
+The MMseqs2 modules `createdb` and `createfasta` do the format
+conversion from fasta to the MMseqs database format. `createdb`
+generates an MMseqs database from a FASTA sequence database. It assigns
+each sequence in the FASTA file sequentially a numerical id. Sequences
+that are longer than 32768 letters are split. `createfasta` converts an
+MMseqs database to a FASTA formatted text file: the sequence headers contain the 
+DB identifiers preceded by `>`, and the sequence is extracted from 
+the corresponding data record of the DB's data file.
+
+However, for fast access in very large databases it is advisable 
+to use the MMseqs database directly without converting it to FASTA 
+format. We provide several tools at
+<http://github.com/soedinglab/ffindex_soedinglab/> 
+(query, build and apply function on each entry) to work with MMseqs databases. 
+The binary `ffindex_get` can be used to directly access single records stored in an
+MMseqs database.
 
 ### Prefiltering format
 
