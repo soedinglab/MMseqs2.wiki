@@ -553,7 +553,7 @@ MMseqs2 implements the 2bLCA protocol with `--lca-mode 2` (default) for choosing
 
 ![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
 
-The second search can be disabled with `--lca-mode 1`. The LCA will then be then only computed through the usual search workflow parameters (`--max-accept, -e, etc.`).
+The second search can be disabled with `--lca-mode 1`. The LCA will then be only computed through the usual search workflow parameters (`--max-accept, -e, etc.`).
 
 The LCA implementation is based on the one from [blast2lca](https://github.com/emepyc/Blast2lca). It implements the LCA computation efficiently through _Range Minimum Queries_ through an dynamic programming approach. 
 
