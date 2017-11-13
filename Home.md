@@ -46,6 +46,7 @@ Table of Contents
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
+   * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
 * [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
@@ -1273,6 +1274,14 @@ The `-a` parameter computes the whole backtrace. `--alignment-mode 3`
 could be used instead if the backtrace is not needed. This would save
 disk space. The backtrace is however computed anyway (for the
 calculation of the sequence identities) and then discarded.
+
+
+### How to run external tools for each database entry
+The tool `ffindex_apply_mpi` ([ffindex_soedinglab](https://github.com/soedinglab/ffindex_soedinglab)) can be used to call an extermal tool for each entry of a mmseqs database. It works like map from map/reduce. It calls for every index entry a process. The process reads the data from stdin and stdouts the result. The result of the process will be written as respective entry into an output database. The tool supports OMP and MPI to spread out the job over several compute nodes.
+
+Just write a program which takes the a fasta input from stdin and prints out the representive sequence as stdout. You can call `ffindex_apply_mpi` like this:
+
+`ffindex_apply_mpi -d repSeq -i repSeq.index clu_createseqfiledb clu_createseqfiledb.index -- yourProgram`
 
 ### How to manually cascade cluster
 It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
