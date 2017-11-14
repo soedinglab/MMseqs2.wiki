@@ -4,8 +4,8 @@ MMseqs2 User Guide
 Table of Contents
 -----------------
 * [Summary](#summary)
+* [System Requirements](#system-requirements)
 * [Installation](#installation)
-   * [System Requirements](#system-requirements)
 * [Getting Started](#getting-started)
    * [Search](#search)
    * [Clustering](#clustering)
@@ -60,8 +60,7 @@ Summary
 -------
 MMseqs2 (Many-against-Many searching) is a software suite to search and
 cluster huge sequence sets. MMseqs2 is open source GPL-licensed software
-implemented in C++ for Linux and Mac OS. The software is designed to run
-on multiple cores and servers and exhibits very good scalability.
+implemented in C++ for Linux, Mac OS and Windows. The software is designed to run on multiple cores and servers and exhibits very good scalability.
 MMseqs2 reaches the same sensitivity as BLAST magnitude faster and which
 can also perform profile searches like PSI-BLAST but also 400 times faster.
 
@@ -92,59 +91,13 @@ This database is available at
 [uniclust.mmseqs.com](https://uniclust.mmseqs.com).
 
 
-Installation
-------------
+System Requirements
+-------------------
 
-There are two ways of installing MMseqs: by compiling it or by using a
-statically pre-compiled binary.
+MMseqs2 runs on modern UNIX operating systems and is tested on Linux
+and OSX. Additionally we are providing a preview version for Windows.
 
-### Static version
-
-The following command will download the latest MMseqs2 release and extract it.
-
-    $ wget https://mmseqs.com/latest/mmseqs.tar.gz
-    $ tar xzvf mmseqs.tar.gz
-
-### Compile
-
-Compiling MMseqs2 from source has the advantage that it will be
-optimized to the specific system, which might improve its performance.
-To compile mmseqs `git`, `g++` (4.6 or higher) and `cmake` (3.0 or
-higher) are needed. Afterwards, the MMseqs2 binary will be located in in
-`build/bin/`.
-
-    $ git clone https://github.com/soedinglab/MMseqs2.git
-    $ cd mmseqs
-    $ mkdir build
-    $ cd build
-    $ cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
-    $ make 
-    $ make install 
-
-MMseqs2 comes with a bash command and parameter auto-completion, which
-can usually activated by pressing the tab key. The bash completion for
-subcommands and parameters can be installed by sourcing the
-`util/bash-completion.sh` file in your `$HOME/.bash_profile`:
-
-`source path/to/mmseqs/util/bash-completion.sh`
-
-#### Homebrew (Linux/MacOS)
-
-If you are using Mac OS you can install MMseqs through [Homebrew](http://brew.sh/) by
-executing the following:
-
-```
-$ brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs.rb --HEAD
-```
-
-This will also automatically install the bash completion (you might have
-to do brew install bash-completion first). The formula will also work
-for [Linuxbrew](http://linuxbrew.sh/).
-
-## System Requirements
-
-MMseqs2 should run on modern UNIX operating systems and is tested on Linux
-and OSX. Alignment and prefiltering modules are using with SSE4.1 and
+The alignment and prefiltering modules are using with SSE4.1 (or optionally AVX2) and
 OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
 
 When searching large databases, MMseqs2 may need a lot main memory 
@@ -159,6 +112,136 @@ we will discuss the runtime, memory
 and disc space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
+### Check system requirements
+
+To check if MMseqs2 supports your system execute the following commands, depending on your operating system:
+#### Linux
+```
+[[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
+cat /proc/cpuinfo | grep -c sse4_1 > /dev/null && echo "SSE4.1 Supported" || echo "SSE4.1 Unsupported"
+cat /proc/cpuinfo | grep -c avx2 > /dev/null && echo "AVX2 Supported" || echo "AVX2 Unsupported"
+```
+
+#### MacOS
+```
+[[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
+sysctl -a | grep machdep.cpu.features | grep -c SSE4.1 > /dev/null && echo "SSE4.1 Supported" || echo "SSE4.1 Unsupported"
+sysctl -a | grep machdep.cpu.leaf7_features | grep -c AVX2 > /dev/null && echo "AVX2 Supported" || echo "AVX2 Unsupported"
+```
+
+#### Windows
+The `mmseqs.bat` script will print a message if its run on an unsupported system. On a supported system it will execute the correct MMseqs2 version and forward all parameters.
+
+Installation
+------------
+MMseqs2 can be installed by downloading a statically compiled version, compiling the from source, using [Homebrew](https://github.com/Homebrew/brew) or [Docker](https://github.com/moby/moby).
+
+
+### Install static Linux version
+The following command will download the lastest MMseqs2 version, extract it and set the `PATH` variable. 
+
+#### Linux
+If your computer supports AVX2 use:
+```
+wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz 
+tar xvzf mmseqs-static_avx2.tar.gz
+export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
+
+If your computer supports SSE4.1 use:
+```
+wget https://mmseqs.com/latest/mmseqs-static_sse41.tar.gz 
+tar xvzf mmseqs-static_sse41.tar.gz
+export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
+
+#### Mac
+If your computer supports AVX2 use:
+```
+wget https://mmseqs.com/latest/mmseqs-osx-static_avx2.tar.gz
+tar xvzf mmseqs-osx-static_avx2.tar.gz
+export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
+
+If your computer supports SSE4.1 use:
+```
+wget https://mmseqs.com/latest/mmseqs-osx-static_sse41.tar.gz
+tar xvzf mmseqs-osx-static_sse41.tar.gz
+export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
+
+#### Windows (preview)
+
+The latest version is always available on:
+```
+https://mmseqs.com/latest/mmseqs-win64.zip
+```
+
+Download and unzip it at an convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please always keep the `mmseqs.bat` script one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
+
+The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
+
+### Compile from source
+Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.6 or higher) and `cmake` (3.0 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
+
+```
+git clone https://github.com/soedinglab/MMseqs2.git
+cd MMseqs2
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+make
+make install 
+export PATH=$(pwd)/bin/:$PATH
+```
+
+:exclamation: On MacOS, please install the `gcc@7 zlib bzip2 vim cmake` packages from Homebrew, if you want to compile MMseqs2. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
+
+```
+CXX="$(brew --prefix)/bin/g++-7" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+```
+
+#### Windows
+The windows build process is more involved due to MMseqs2's dependency on an installed shell. We use the Cygwin environment and Busybox to provide all necessary dependencies and bundle them all together. If you want to compile MMseqs2 on your own, install the following packages from Cygwin:
+
+```
+bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
+```
+
+Afterwards, use a workflow similar to the `util/build_windows.sh` script to build MMseqs2 on Windows.
+
+### Install with Homebrew
+You can install MMseqs2 for Mac OS through [Homebrew](https://github.com/Homebrew/brew) by executing the following:
+
+```
+brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs.rb --HEAD
+```
+
+This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). This will also work for [Linuxbrew](https://github.com/Linuxbrew/brew).
+
+### Use the Docker image
+You can pull the official docker image by running:
+
+```
+docker pull soedinglab/mmseqs2
+```
+
+If you want to build the docker image from the git repository, execute:
+
+```
+git clone https://github.com/soedinglab/MMseqs2.git
+cd MMseqs2
+docker build -t mmseqs2 .
+```
+
+### Use the BASH command completion 
+MMseqs comes with a bash command and parameter auto completion by pressing tab. The bash completion for subcommands and parameters can be installed by adding the following lines to your $HOME/.bash_profile:
+
+```
+if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
+    source /Path to MMseqs2/util/bash-completion.sh
+fi
+```
 
 Getting Started
 ---------------
