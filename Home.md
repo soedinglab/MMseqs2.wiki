@@ -728,7 +728,7 @@ can again be identical. In this case, the prefiltering program call is:
 
     $ mmseqs prefilter queryDB targetDB resultDB_pref 
 
-MMseqs2 can handle profiles (`--query-profile`) or protein sequences as input for the
+MMseqs2 can handle profiles or protein sequences as input for the
 `queryDB`.
 
 ![Prefilter](images/mmseqs2-prefilter.png)
