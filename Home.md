@@ -286,7 +286,7 @@ For the next step, an index file of the the `targetDB` is computed for a
 fast read in. It is recommend to compute the index if the `targetDB` is
 reused for several searches.
 
-    $ mmseqs createindex targetDB
+    $ mmseqs createindex targetDB tmp
 
 This call will create a `targetDB.sk7` file. In this file extension the
 letter `s` indicates the use of spaced k-mers and the `k7` shows the
