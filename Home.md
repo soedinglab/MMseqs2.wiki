@@ -14,6 +14,7 @@ Table of Contents
 * [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
 * [Description of Workflows](#description-of-workflows)
    * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
+   * [Translated Sequence Searching](#translated-sequence-searching) 
    * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
       * [Cascaded Clustering](#cascaded-clustering)
       * [Clustering Modes](#clustering-modes)
@@ -42,7 +43,6 @@ Table of Contents
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
-   * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
    * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
@@ -513,6 +513,33 @@ a factor of seven.
 The underlying algorithm is explained in more detail in section
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the full parameter list can be found in
 section [Search Workflow](#search-workflow).
+
+### Translated Sequence Searching 
+The search workflow can handle nucleotide as query or target database. It will trigger a BLASTX or TBLASTN search respectively. The search detect the open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
+
+To perform a search a BLASTX or TBLASTN create your database by using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
+         
+    mmseqs createdb ecoli.fna ecoli_genome
+    mmseqs createdb ecoli.faa ecoli_proteins
+
+A BLASTX like search ca be triggered using the nucleotide database on the query database side.
+
+    mmseqs search ecoli_genome ecoli_proteins outDB tmp
+
+A TBLASTN like search ca be triggered using the nucleotide database on the target database side.
+
+    mmseqs search ecoli_proteins ecoli_genome outDB tmp
+
+It is not out of the box possible to have nucleotide databases on both sides of the search workflow. The following workflow can be used to perform such a TBLASTX search:
+
+    mmseqs extractorfs genome genome_orfs --longest-orf --min-length 30 --max-length 48000
+    mmseqs translatenucs genome_orfs genome_orfs_aa
+    mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
+    mmseqs offsetalignment genome_orfs ecoli_genome alnDB alnOffsetedDB
+
+All open reading frames (ORFs) from each six frame can be
+extracted by using `extractorf`. This ORFs are translated into proteins
+by `translatenucleotide`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
 
 ### Clustering Databases using `mmseqs cluster`
 
@@ -1308,21 +1335,6 @@ MMseqs uses reduces low complexity effects on the query and target database.
 Query sequences are handled by an amino acid local compositional bias correction. In prefilter and alignment stages we apply a correction to substitution matrix scores assigning lower scores to the matches of amino acids that are overrepresented in the local sequence neighborhood. To switch the compositional bias correction on and off use `--comp-bias-corr`. 
 
 Target sequences low-complexity regions are masked during the prefilter stage. We use TANTAN with a threshold of 90% probability for low complexity. Masking can be controlled with `--mask`.
-
-### How to search nucleotides against a protein database
-
-To search with nucleotide sequences against a protein database the
-following protocol can be used.
-
-    mmseqs createdb nucl.fasta nucldb
-    mmseqs extractorfs nucldb nucldb_orf --longest-orf --min-length 30 --max-length 48000
-    mmseqs translatenucs  nucldb_orf nucldb_orf_aa
-    mmseqs search nucldb_orf_aa targetDB resultDB tmp 
-
-First you convert your DNA fasta file to a mmseqs database with
-`createdb`. All open reading frames (ORFs) from each six frame can be
-extraced by using `extractorf`. This ORFs can be converted into proteins
-by `translatenucleotide`.
 
 ### How to extract representative sequence from clustering
 
