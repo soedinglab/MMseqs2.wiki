@@ -524,18 +524,19 @@ To perform a search a BLASTX or TBLASTN create your database by using `createdb`
 
 A BLASTX like search ca be triggered using the nucleotide database on the query database side.
 
-    mmseqs search ecoli_genome ecoli_proteins outDB tmp
+    mmseqs search ecoli_genome ecoli_proteins alnDB tmp
 
 A TBLASTN like search ca be triggered using the nucleotide database on the target database side.
 
-    mmseqs search ecoli_proteins ecoli_genome outDB tmp
+    mmseqs search ecoli_proteins ecoli_genome alnDB tmp
 
-It is not out of the box possible to have nucleotide databases on both sides of the search workflow. The following workflow can be used to perform such a TBLASTX search:
+It is not possible to use nucleotide databases on query and target sides (TBLASTX) of the search workflow. The following workflow can be used to perform a TBLASTX search:
 
     mmseqs extractorfs genome genome_orfs --longest-orf --min-length 30 --max-length 48000
     mmseqs translatenucs genome_orfs genome_orfs_aa
+    mmseqs translatenucs ecoli_genome ecoli_genome_aa 
     mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
-    mmseqs offsetalignment genome_orfs ecoli_genome alnDB alnOffsetedDB
+    mmseqs offsetalignment genome_orfs ecoli_genome_aa alnDB alnOffsetedDB
 
 All open reading frames (ORFs) from each six frame can be
 extracted by using `extractorf`. This ORFs are translated into proteins
