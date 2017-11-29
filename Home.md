@@ -519,7 +519,7 @@ The search workflow can handle nucleotide as query or target database. It will t
 
 To perform a search a BLASTX or TBLASTN create your database by using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
          
-    mmseqs createdb ecoli.fna ecoli_genome
+    mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
     mmseqs createdb ecoli.faa ecoli_proteins
 
 A BLASTX like search ca be triggered using the nucleotide database on the query database side.
