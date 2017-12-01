@@ -1373,11 +1373,15 @@ calculation of the sequence identities) and then discarded.
 
 
 ### How to run external tools for each database entry
-The tool `ffindex_apply_mpi` ([ffindex_soedinglab](https://github.com/soedinglab/ffindex_soedinglab)) can be used to call an extermal tool for each entry of a mmseqs database. It works like map from map/reduce. It calls for every index entry a process. The process reads the data from stdin and stdouts the result. The result of the process will be written as respective entry into an output database. The tool supports OMP and MPI to spread out the job over several compute nodes.
+The`apply` module can be used to call an external tool for each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from stdin and its stdout is written to a new entry in the result database. The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
 
-Just write a program which takes the a fasta input from stdin and prints out the representive sequence as stdout. You can call `ffindex_apply_mpi` like this:
+Example: An awk script which takes an alignment result entry from stdin and prints out all lines with an e-value <0.001 to stdout (Hint: the `filterdb` module can also solve this problem, but with less overhead):
 
-`ffindex_apply_mpi -d repSeq -i repSeq.index clu_createseqfiledb clu_createseqfiledb.index -- yourProgram`
+```
+mmseqs apply resultDB filteredResultDB -- awk '$4 < 0.001 { print; }'
+```
+
+The `apply` module exports the `MMSEQS_ENTRY_NAME` environment variable into the called processes. It contains the current database key.
 
 ### How to manually cascade cluster
 It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
