@@ -43,7 +43,7 @@ Table of Contents
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
-   * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
+   * [How to extract representative sequences from a clustering](#how-to-extract-representative-sequences-from-a-clustering)
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
@@ -1337,10 +1337,9 @@ Query sequences are handled by an amino acid local compositional bias correction
 
 Target sequences low-complexity regions are masked during the prefilter stage. We use TANTAN with a threshold of 90% probability for low complexity. Masking can be controlled with `--mask`.
 
-### How to extract representative sequence from clustering
+### How to extract representative sequences from a clustering
 
-To extract the representative of a clustering the following commands can
-be used.
+To extract the representative of a clustering use the following commands:
 
     mmseqs result2repseq sequenceDB clu clu_rep
     mmseqs result2flat sequenceDB sequenceDB clu_rep clu_rep.fasta --use-fasta-header
