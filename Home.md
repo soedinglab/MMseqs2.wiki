@@ -14,6 +14,7 @@ Table of Contents
 * [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
 * [Description of Workflows](#description-of-workflows)
    * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
+   * [Translated Sequence Searching](#translated-sequence-searching) 
    * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
       * [Cascaded Clustering](#cascaded-clustering)
       * [Clustering Modes](#clustering-modes)
@@ -42,8 +43,7 @@ Table of Contents
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
-   * [How to search nucleotides against a protein database](#how-to-search-nucleotides-against-a-protein-database)
-   * [How to extract representative sequence from clustering](#how-to-extract-representative-sequence-from-clustering)
+   * [How to extract representative sequences from a clustering](#how-to-extract-representative-sequences-from-a-clustering)
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
@@ -215,7 +215,7 @@ Afterwards, use a workflow similar to the `util/build_windows.sh` script to buil
 You can install MMseqs2 for Mac OS through [Homebrew](https://github.com/Homebrew/brew) by executing the following:
 
 ```
-brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs.rb --HEAD
+brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
 ```
 
 This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). This will also work for [Linuxbrew](https://github.com/Linuxbrew/brew).
@@ -286,7 +286,7 @@ For the next step, an index file of the the `targetDB` is computed for a
 fast read in. It is recommend to compute the index if the `targetDB` is
 reused for several searches.
 
-    $ mmseqs createindex targetDB
+    $ mmseqs createindex targetDB tmp
 
 This call will create a `targetDB.sk7` file. In this file extension the
 letter `s` indicates the use of spaced k-mers and the `k7` shows the
@@ -514,6 +514,34 @@ The underlying algorithm is explained in more detail in section
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the full parameter list can be found in
 section [Search Workflow](#search-workflow).
 
+### Translated Sequence Searching 
+The search workflow can handle nucleotide as query or target database. It will trigger a BLASTX or TBLASTN search respectively. The search detect the open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
+
+To perform a search a BLASTX or TBLASTN create your database by using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
+         
+    mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
+    mmseqs createdb ecoli.faa ecoli_proteins
+
+A BLASTX like search ca be triggered using the nucleotide database on the query database side.
+
+    mmseqs search ecoli_genome ecoli_proteins alnDB tmp
+
+A TBLASTN like search ca be triggered using the nucleotide database on the target database side.
+
+    mmseqs search ecoli_proteins ecoli_genome alnDB tmp
+
+It is not possible to use nucleotide databases on query and target sides (TBLASTX) of the search workflow. The following workflow can be used to perform a TBLASTX search:
+
+    mmseqs extractorfs genome genome_orfs --longest-orf --min-length 30 --max-length 48000
+    mmseqs translatenucs genome_orfs genome_orfs_aa
+    mmseqs translatenucs ecoli_genome ecoli_genome_aa 
+    mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
+    mmseqs offsetalignment genome_orfs ecoli_genome_aa alnDB alnOffsetedDB
+
+All open reading frames (ORFs) from each six frame can be
+extracted by using `extractorf`. This ORFs are translated into proteins
+by `translatenucleotide`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
+
 ### Clustering Databases using `mmseqs cluster`
 
 To cluster a database, MMseqs2 needs a sequence database converted with
@@ -728,7 +756,7 @@ can again be identical. In this case, the prefiltering program call is:
 
     $ mmseqs prefilter queryDB targetDB resultDB_pref 
 
-MMseqs2 can handle profiles (`--query-profile`) or protein sequences as input for the
+MMseqs2 can handle profiles or protein sequences as input for the
 `queryDB`.
 
 ![Prefilter](images/mmseqs2-prefilter.png)
@@ -1309,25 +1337,9 @@ Query sequences are handled by an amino acid local compositional bias correction
 
 Target sequences low-complexity regions are masked during the prefilter stage. We use TANTAN with a threshold of 90% probability for low complexity. Masking can be controlled with `--mask`.
 
-### How to search nucleotides against a protein database
+### How to extract representative sequences from a clustering
 
-To search with nucleotide sequences against a protein database the
-following protocol can be used.
-
-    mmseqs createdb nucl.fasta nucldb
-    mmseqs extractorfs nucldb nucldb_orf --longest-orf --min-length 30 --max-length 48000
-    mmseqs translatenucs  nucldb_orf nucldb_orf_aa
-    mmseqs search nucldb_orf_aa targetDB resultDB tmp 
-
-First you convert your DNA fasta file to a mmseqs database with
-`createdb`. All open reading frames (ORFs) from each six frame can be
-extraced by using `extractorf`. This ORFs can be converted into proteins
-by `translatenucleotide`.
-
-### How to extract representative sequence from clustering
-
-To extract the representative of a clustering the following commands can
-be used.
+To extract the representative of a clustering use the following commands:
 
     mmseqs result2repseq sequenceDB clu clu_rep
     mmseqs result2flat sequenceDB sequenceDB clu_rep clu_rep.fasta --use-fasta-header
@@ -1360,11 +1372,15 @@ calculation of the sequence identities) and then discarded.
 
 
 ### How to run external tools for each database entry
-The tool `ffindex_apply_mpi` ([ffindex_soedinglab](https://github.com/soedinglab/ffindex_soedinglab)) can be used to call an extermal tool for each entry of a mmseqs database. It works like map from map/reduce. It calls for every index entry a process. The process reads the data from stdin and stdouts the result. The result of the process will be written as respective entry into an output database. The tool supports OMP and MPI to spread out the job over several compute nodes.
+The`apply` module can be used to call an external tool for each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from stdin and its stdout is written to a new entry in the result database. The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
 
-Just write a program which takes the a fasta input from stdin and prints out the representive sequence as stdout. You can call `ffindex_apply_mpi` like this:
+Example: An awk script which takes an alignment result entry from stdin and prints out all lines with an e-value <0.001 to stdout (Hint: the `filterdb` module can also solve this problem, but with less overhead):
 
-`ffindex_apply_mpi -d repSeq -i repSeq.index clu_createseqfiledb clu_createseqfiledb.index -- yourProgram`
+```
+mmseqs apply resultDB filteredResultDB -- awk '$4 < 0.001 { print; }'
+```
+
+The `apply` module exports the `MMSEQS_ENTRY_NAME` environment variable into the called processes. It contains the current database key.
 
 ### How to manually cascade cluster
 It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
