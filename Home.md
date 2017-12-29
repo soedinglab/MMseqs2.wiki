@@ -1066,7 +1066,7 @@ Therefore, the UniProtKB database version of April 2014 containing 55
 million sequences with an average length 350 needs about 71 GB of main
 memory.
 
-MMseqs2 will automatically split the database if the compute has not enough main memory.
+MMseqs2 will automatically split the target database if the computer has not enough main memory.
 
 #### Runtime
 
