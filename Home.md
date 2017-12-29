@@ -71,7 +71,7 @@ modules. The first, prefiltering module computes the similarities
 between all sequences in one query database with all sequences a target
 database based on a very fast and sensitive k-mer matching stage
 followed by an ungapped alignment. The alignment module implements an
-vectorized Smith-Waterman-alignment of all sequences that pass a cut-off
+vectorized Smith-Waterman alignment of all sequences that pass a cut-off
 for the ungapped alignment score in the first module. Both modules are
 parallelized to use all cores of a computer to full capacity. Due to its
 unparalleled combination of speed and sensitivity, searches of all
@@ -96,7 +96,7 @@ System Requirements
 -------------------
 
 MMseqs2 runs on modern UNIX operating systems and is tested on Linux
-and OSX. Additionally we are providing a preview version for Windows.
+and OSX. Additionally, we are providing a preview version for Windows.
 
 The alignment and prefiltering modules are using with SSE4.1 (or optionally AVX2) and
 OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
@@ -131,7 +131,7 @@ sysctl -a | grep machdep.cpu.leaf7_features | grep -c AVX2 > /dev/null && echo "
 ```
 
 #### Windows
-The `mmseqs.bat` script will print a message if its run on an unsupported system. On a supported system it will execute the correct MMseqs2 version and forward all parameters.
+The `mmseqs.bat` script will print a message if its run on an unsupported system. On a supported system, it will execute the correct MMseqs2 version and forward all parameters.
 
 Installation
 ------------
@@ -178,7 +178,7 @@ The latest version is always available on:
 https://mmseqs.com/latest/mmseqs-win64.zip
 ```
 
-Download and unzip it at an convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please always keep the `mmseqs.bat` script one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
+Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please always keep the `mmseqs.bat` script one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
 
 The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
 
@@ -282,7 +282,7 @@ steps. The default value is to split sequences after 32000 residues. The
 identifiers of the new entries are suffixed with `_0` to `_(n-1)` for
 `N` splits.
 
-For the next step, an index file of the the `targetDB` is computed for a
+For the next step, an index file of the `targetDB` is computed for a
 fast read in. It is recommend to compute the index if the `targetDB` is
 reused for several searches.
 
@@ -293,7 +293,7 @@ letter `s` indicates the use of spaced k-mers and the `k7` shows the
 k-mer size of 7.
 
 Then generate a directory for temporary files. MMseqs2 can produce a
-high IO on the file system. It is recommend to create this temporary
+high IO on the file system. It is recommended to create this temporary
 folder on a local drive.
 
     $ mkdir tmp
@@ -307,7 +307,7 @@ run the search, type:
 
     $ mmseqs search queryDB targetDB resultDB tmp
 
-Search as standard does not compute the score only. If you need the
+Search as standard does compute the score only. If you need the
 alignment information add the option “-a”.
 
 Then, convert the result database into a BLAST tab formatted
@@ -348,7 +348,7 @@ To generate a TSV formatted output file from the output file, type:
     $ mmseqs createtsv DB DB DB_clu DB_clu.tsv
 
 You can adjust the sequence identity threshold with `--min-seq-id` and
-the alignment coverage with `-c`. MMseqs2 will set the sensitivity
+the alignment coverage with `-c` and `--cov-mode`. MMseqs2 will set the sensitivity
 parameters automatic based on target sequence identity ( `--min-seq-id`
 ), if it is not already specified through the `-s` or `--k-score`
 parameters.
@@ -384,14 +384,14 @@ To extract the representative sequences from the clustering result call:
 
 ### Updating a clustered database
 
-Having a big database of sequences that you already clustered, you may want to cluster a newer version of your sequence database without re-clustering everything from scratch. Here is an example of how to proceed:
+It is possible to update previous clustered databases without re-clustering everything from scratch. Here is an example of how to proceed:
 
 Let's create an older version of the DB.fasta by trimming out some sequences:
 
     $ cd examples
     $ awk '/^>/{seqCount++;} {if (seqCount <= 19000) {print $0;}}' DB.fasta > DB_trimmed.fasta
 
-Now we create the MMseqs sequence DBs, and cluster the old (trimmed) database:
+Now we create the sequence DBs, and cluster the old (trimmed) database:
 
     $ mmseqs createdb DB.fasta DB_new
     $ mmseqs createdb DB_trimmed.fasta DB_trimmed
@@ -465,7 +465,7 @@ And the four core modules:
     database based on Smith Waterman alignment scores of the sequence
     pairs computed by `mmseqs align`.
 
-MMseqs2 has more then 30 modules in total. We provide modules for clustering, searching, alignments, taxonomy, and data transformation. For a complete list of all available modules, execute `mmseqs` without arguments.
+MMseqs2 has more than 30 modules in total. We provide modules for clustering, searching, alignments, taxonomy, and data transformation. For a complete list of all available modules, execute `mmseqs` without arguments.
 
 Description of Workflows
 ------------------------
@@ -511,12 +511,12 @@ will compute an index on the fly which reduces the IO volume by roughly
 a factor of seven.
 
 The underlying algorithm is explained in more detail in section
-[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the full parameter list can be found in
+[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the important parameter list can be found in
 section [Search Workflow](#search-workflow).
 
 ### Translated Sequence Searching 
-The search workflow can handle nucleotide as query or target database. It will trigger a BLASTX or TBLASTN search respectively. The search detect the open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
-
+The search workflow can handle nucleotide as query or target database. It will trigger a BLASTX or TBLASTN search respectively. The search detects the open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
+	
 To perform a search a BLASTX or TBLASTN create your database by using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
          
     mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
@@ -538,7 +538,7 @@ It is not possible to use nucleotide databases on query and target sides (TBLAST
     mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
     mmseqs offsetalignment genome_orfs ecoli_genome_aa alnDB alnOffsetedDB
 
-All open reading frames (ORFs) from each six frame can be
+All open reading frames (ORFs) from each six frames can be
 extracted by using `extractorf`. This ORFs are translated into proteins
 by `translatenucleotide`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
 
@@ -554,7 +554,7 @@ and cascaded clustering with:
 
     $ mmseqs cluster inDB outDB tmp --cascaded
 
-The sensitivity of the clustering can be adjust with the `-s` option.
+The sensitivity of the clustering can be adjusted with the `-s` option.
 MMseqs2 will automatically adjust the sensitivity based on the
 `--min-seq-id` parameter, if neither `--cascaded` nor `-s` are provided.
 
@@ -565,17 +565,16 @@ clustering modules into either a simple clustering or a cascaded
 clustering of a sequence database. There are two ways to execute the
 clustering:
 
--   The *Simple clustering* runs the linclust, prefiltering, alignment and
+-   The *Simple clustering* runs the hashclust and prefiltering, alignment and
     clustering modules with predefined parameters with a single
     iteration.
 
 -   *Cascaded clustering* clusters the sequence database using the
-    as first step linclust and then prefiltering, alignment and clustering modules incrementally in
-    three steps.
+    as first step linclust and then prefiltering, alignment and clustering modules incrementally in three steps.
 
 #### Cascaded Clustering
 
-The cascaded clustering workflow first runs `linclust`, our linear-time clustering module, that can produce clusterings down to 50% sequence identity in very short time.
+The cascaded clustering workflow first runs `linclust`, our linear-time clustering module, that can produce clustering’s down to 50% sequence identity in very short time.
 
 ![Cascaded clustering](images/cluster-cascaded-clustering-workflow.png)
 
@@ -604,16 +603,16 @@ Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
-All clustering modes transforms the alignment results into an undirected graph. In this graph notation the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
+All clustering modes transforms the alignment results into an undirected graph. In this graph notation, the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
 
-Greedy Set cover (`--cluster-mode 0`) is an approximative algorithm for the NP-complete optimization problem called set cover. 
+Greedy Set cover (`--cluster-mode 0`) algorithm is an approximation for the NP-complete optimization problem called set cover. 
 
 ![Set Cover clustering](images/cluster-mode-setcover.png)
 
-Greedy set cover removes the node with most connections and all connected nodes. These form a cluster and the procedure repeats until all nodes are in a cluster.
-The greedy set cover is followed by a reassignment step. Cluster member are assigned to another cluster centroid if their  alignment score was higher. 
+Greedy set cover removes the node with most connections and all connected nodes. These forms a cluster and the procedure repeats until all nodes are in a cluster.
+The greedy set cover is followed by a reassignment step. Cluster member are assigned to another cluster centroid if their alignment score was higher. 
 
-Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologes.
+Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologs.
 
 ![Connected component clustering](images/cluster-mode-connectedcomp.png)
 
@@ -737,7 +736,7 @@ clustering.
 
 The prefiltering module computes an ungapped alignment score for all
 consecutive k-mer matches between all query sequences and all database
-sequences and returns the highest score per sequence sequence pairs.
+sequences and returns the highest score per sequence.
 
 If you want to *cluster* a database, or do an all-against-all search,
 the same database will be used on both the query and target side. the
@@ -762,7 +761,7 @@ MMseqs2 can handle profiles or protein sequences as input for the
 ![Prefilter](images/mmseqs2-prefilter.png)
 
 The prefilter k-mer match stage is key to the high speed and
-sensitivity.It detects consecutive short words ("k-mer") match on the same diagonal. The diagonal of a k-mer match is the difference between the positions of the two similar ''k''-mer in the query and in the target sequence.
+sensitivity. It detects consecutive short words ("k-mer") match on the same diagonal. The diagonal of a k-mer match is the difference between the positions of the two similar ''k''-mer in the query and in the target sequence.
 
 The pre-computed index table for the target database (blue frame) contains for each possible ''k''-mer the list of the target sequences and positions where the k-mer occurs (green frame). 
 
@@ -829,7 +828,7 @@ e-value of the alignment.
 
 ### Clustering sequence database using `mmseqs clust`
 
-For calling the stand alone clustering, you need the input sequence database and a
+For calling the stand-alone clustering, you need the input sequence database and a
 result database:
 
     $ mmseqs cluster sequenceDB resultsDB_aln resultsDB_clu
@@ -868,7 +867,7 @@ Most MMseqs2 commands use the MMseqs database format
 (https://github.com/soedinglab/ffindex_soedinglab). 
 The format is inspired by ffindex, which was developed by Andreas Hauser. 
 It avoids drastically slowing down the file system when millions of files would 
-need  to be written or accessed, e.g. one file per query sequence 
+need to be written or accessed, e.g. one file per query sequence 
 in a many-to-many sequence search. MMseqs databases hide these files from
 the file system by storing them in a single data file. The *data file* `<name>`
 contains the data records, i.e. the contents of the file, concatenated and separated
