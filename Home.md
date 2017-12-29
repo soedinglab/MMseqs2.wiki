@@ -1055,11 +1055,11 @@ with an average length `L`, the memory consumption of the index lists is
 with the size of the sequence database. In addition, the index table
 stores the pointer array and two auxiliary arrays with the memory
 consumption of `a^k*8` byte, where `a` is the size of the amino
-acid alphabet (usually 21 including the unknown amino acid X) and k is
+acid alphabet (does not include the unknown amino acid X) and k is
 the k-mer size. The overall memory consumption of the index table is
 
 ```
-M = (7 * N * L + 8 a^k) byte
+M = (7 * N * L + 8 20^k) byte
 ```
 
 Therefore, the UniProtKB database version of April 2014 containing 55
