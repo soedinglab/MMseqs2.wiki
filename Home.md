@@ -631,6 +631,7 @@ Linclust can cluster sequences down to 50% pairwise sequence similarity and its 
 ![Linclust algorithm](images/linclust-algorithm.png)
 
 Linear-time clustering algorithm.  Steps 1 and 2 find exact k-mer matches between the N input sequences that are extended in step 3 and 4. 
+
 (1) Linclust selects in each sequence the `m` (default: 20) k-mers with the lowest hash function values, as this tends to select the same k-mers across homologous sequences. It uses a reduced alphabet of 13 letters for the k-mers and sets k=10 for sequence identity thresholds below 90% and k=14 above. It generates a table in which each of the mN lines consists of the $k$-mer, the sequence identifier, and the position of the $k$-mer in the sequence.   
 
 (2) Linclust sorts the table by $k$-mer in quasi-linear time, which identifies groups of sequences sharing the same k-mer (large shaded boxes). For each k-mer group, it selects the longest sequence as centre. It thereby tends to select the same sequences as centre among groups sharing sequences. 
