@@ -643,16 +643,16 @@ Linear-time clustering algorithm.  Steps 1 and 2 find exact k-mer matches betwee
 
 (5) The greedy incremental algorithm finds a clustering such that each input sequence has an edge to its cluster's representative sequence. Note that the number of sequence pairs compared in steps 3 and 4 is less than mN, resulting in a linear time complexity.
 
-Linclust is composed of five stages: 1.) Finding exact k-mer matches with `kmermatcher`, 2.) Hamming distance pre-clustering with `rescorediagonal` and `clust`, 3.) Ungapped alignment filtering with `rescorediagonal`, 4.) Local gapped sequence alignment with `align` and 5.) Clustering using greedy set cover with .     
+#### Run Linclust 
 Linclust needs a sequence database created by `createdb` and an empty directory for temporary files. Then, you can run
 the clustering with the following command:
 
     $ mmseqs linclust inDB outDB tmp
 
 Increasing the k-mers selected per sequence increases the sensitivity of linclust at a moderate loss of speed. 
-Use the paramter `--kmer-per-seq` to increase the number of k-mers selected per sequence. The default is 20 k-mers per sequence. 
+Use the paramter `--kmer-per-seq` to set the number of k-mers selected per sequence. More k-mers per sequences results in a higher sensitivity.
 
-The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering](#clustering-1).
+The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering Format](#clustering-format).
 
 ### Updating a Database Clustering using `mmseqs clusterupdate`
 
