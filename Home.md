@@ -43,7 +43,6 @@ Table of Contents
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
    * [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
    * [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
-   * [How to extract representative sequences from a clustering](#how-to-extract-representative-sequences-from-a-clustering)
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
@@ -1048,11 +1047,23 @@ The resulting format will look like
     >ID4
     MCAT...Q
     >ID534
-    MCAR...E
+    MCAR...Q
 
 A new cluster is marked by two identical name lines of the representative sequence, where the first line stands for the cluster and the second is the name line of the first cluster sequence. It is followed by the fasta formatted sequences of all its members.
 
+#### Extract representative sequence
 
+To extract the representative of a clustering use the following commands:
+
+    mmseqs result2repseq DB clu clu_rep
+    mmseqs result2flat DB DB clu_rep clu_rep.fasta --use-fasta-header
+
+The resulting format will contain all representative sequences 
+
+    >ID1
+    MAGA....R
+    >ID4
+    MCAT...Q
 
 ### Identifier parsing 
 MMseqs2 parses identifier from the fasta header when transforming a result DB into a flat file by using e.g. `createtsv`, `convertalis`, ...). 
@@ -1381,13 +1392,6 @@ MMseqs uses reduces low complexity effects on the query and target database.
 Query sequences are handled by an amino acid local compositional bias correction. In prefilter and alignment stages we apply a correction to substitution matrix scores assigning lower scores to the matches of amino acids that are overrepresented in the local sequence neighborhood. To switch the compositional bias correction on and off use `--comp-bias-corr`. 
 
 Target sequences low-complexity regions are masked during the prefilter stage. We use TANTAN with a threshold of 90% probability for low complexity. Masking can be controlled with `--mask`.
-
-### How to extract representative sequences from a clustering
-
-To extract the representative of a clustering use the following commands:
-
-    mmseqs result2repseq sequenceDB clu clu_rep
-    mmseqs result2flat sequenceDB sequenceDB clu_rep clu_rep.fasta --use-fasta-header
 
 ### How to redundancy filter sequences with identical length and 100% length overlap.
 
