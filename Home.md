@@ -990,6 +990,8 @@ the total length 373, the target start and end position is 20,367 of the
 total length 373, the alignment string is 10M5I53M3I118M1D166M.
 
 ### Clustering format
+
+#### Internal cluster format
 Each data record consists of the IDs of the members of one cluster. 
 The ID refers to the representative sequence of that cluster,
 (usually assigned by `createdb`).
@@ -1004,6 +1006,8 @@ Here is an example of a cluster record with 3 cluster members:
     3
 
 The 2 is the ID of the representatives sequence while 5 and 3 are further cluster members.
+
+#### Cluster TSV format
 
 The internal format can be converted to a flat tsv file: 
 
@@ -1022,6 +1026,32 @@ The `resultsDB_clu.tsv` file follows the following format:
 All members of the clustering are listed line by line. The first column always contains the representative sequence, the second contains the cluster member.
 For the example the cluster with the representative sequence ID1 contains four members it self and ID25, ID32, ID10.
 ID are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
+
+#### Cluster Fasta like format
+The internal format can be converted to a fasta a like format: 
+
+    mmseqs createseqfiledb DB clu clu_seq 
+    mmseqs result2flat DB DB clu_seq clu_seq.fasta
+
+The resulting format will look like 
+
+    >ID1	
+    >ID1
+    MAGA....R
+    >ID25
+    MVGA....R    
+    >ID32
+    MVGA....R
+    >ID10
+    MVGV....R
+    >ID4	
+    >ID4
+    MCAT...Q
+    >ID534
+    MCAR...E
+
+A new cluster is marked by two identical name lines of the representative sequence, where the first line stands for the cluster and the second is the name line of the first cluster sequence. It is followed by the fasta formatted sequences of all its members.
+
 
 
 ### Identifier parsing 
