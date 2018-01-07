@@ -1032,7 +1032,7 @@ The internal format can be converted to a fasta a like format:
     mmseqs createseqfiledb DB clu clu_seq 
     mmseqs result2flat DB DB clu_seq clu_seq.fasta
 
-The resulting format will look like 
+The resulting fasta a like format file will look like this: 
 
     >ID1	
     >ID1
@@ -1058,7 +1058,7 @@ To extract the representative of a clustering use the following commands:
     mmseqs result2repseq DB clu clu_rep
     mmseqs result2flat DB DB clu_rep clu_rep.fasta --use-fasta-header
 
-The resulting format will contain all representative sequences 
+The resulting fasta will contain all representative sequences: 
 
     >ID1
     MAGA....R
