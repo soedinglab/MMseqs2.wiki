@@ -627,6 +627,9 @@ Greedy incremental clustering takes the longest sequence (indicated by the size 
 
 ### Linear time clustering using `mmseqs linclust`
 Linclust can cluster sequences down to 50% pairwise sequence similarity and its runtime scales linearly with the input set size.
+
+![Linclust algorithm](images/linclust-algorithm.png)
+
 Linclust is composed of five stages: 1.) Finding exact k-mer matches with `kmermatcher`, 2.) Hamming distance pre-clustering with `rescorediagonal` and `clust`, 3.) Ungapped alignment filtering with `rescorediagonal`, 4.) Local gapped sequence alignment with `align` and 5.) Clustering using greedy set cover with `clust`.     
 Linclust needs a sequence database created by `createdb` and an empty directory for temporary files. Then, you can run
 the clustering with the following command:
