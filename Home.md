@@ -630,7 +630,19 @@ Linclust can cluster sequences down to 50% pairwise sequence similarity and its 
 
 ![Linclust algorithm](images/linclust-algorithm.png)
 
-Linclust is composed of five stages: 1.) Finding exact k-mer matches with `kmermatcher`, 2.) Hamming distance pre-clustering with `rescorediagonal` and `clust`, 3.) Ungapped alignment filtering with `rescorediagonal`, 4.) Local gapped sequence alignment with `align` and 5.) Clustering using greedy set cover with `clust`.     
+Linear-time clustering algorithm.  Steps 1 and 2 find exact k-mer matches between the N input sequences that are extended in step 3 and 4. 
+(1) Linclust selects in each sequence the `m` (default: 20) k-mers with the lowest hash function values, as this tends to select the same k-mers across homologous sequences. It uses a reduced alphabet of 13 letters for the k-mers and sets k=10 for sequence identity thresholds below 90% and k=14 above. It generates a table in which each of the mN lines consists of the $k$-mer, the sequence identifier, and the position of the $k$-mer in the sequence.   
+
+(2) Linclust sorts the table by $k$-mer in quasi-linear time, which identifies groups of sequences sharing the same k-mer (large shaded boxes). For each k-mer group, it selects the longest sequence as centre. It thereby tends to select the same sequences as centre among groups sharing sequences. 
+
+(3) It merges k-mer groups with the same centre sequence together:
+ red + cyan and orange + blue and compares each group member to the centre sequence in two steps: by global Hamming distance and by gapless local alignment extending the k-mer match. 
+
+(4) Sequences above a score cut-off in step 3 are aligned to their centre sequence using gapped local sequence alignment. Sequence pairs that satisfy the clustering criteria (e.g. on the E-value, sequence similarity, and sequence coverage) are linked by an edge. 
+
+(5) The greedy incremental algorithm finds a clustering such that each input sequence has an edge to its cluster's representative sequence. Note that the number of sequence pairs compared in steps 3 and 4 is less than mN, resulting in a linear time complexity.
+
+Linclust is composed of five stages: 1.) Finding exact k-mer matches with `kmermatcher`, 2.) Hamming distance pre-clustering with `rescorediagonal` and `clust`, 3.) Ungapped alignment filtering with `rescorediagonal`, 4.) Local gapped sequence alignment with `align` and 5.) Clustering using greedy set cover with .     
 Linclust needs a sequence database created by `createdb` and an empty directory for temporary files. Then, you can run
 the clustering with the following command:
 
