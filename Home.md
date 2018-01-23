@@ -1277,11 +1277,15 @@ modes are available. In the first, MMseqs2 can split the target sequence
 set into approximately equal-sized chunks, and each server searches all
 queries against its chunk. Alternatively, the query sequence set is
 split into equal-sized chunks and each server searches its query chunk
-against the entire target set. Splitting the target database is less
-time-efficient due to the slow, IO-limited merging of results. But it
-reduces the memory required on each server to
-`(7 * N * L * #chunks + 21^k * 8) byte` and allows
-users to search through huge databases on servers with moderate memory
+against the entire target set. The number of chunks is controlled 
+through the `--split` parameter. Splitting the target database is less time-efficient due to the slow,
+IO-limited merging of results, but it reduces the memory required on each server to:
+
+```
+((7 * N * L) / #chunks + 21^k * 8) byte
+```
+
+Thus, it allows users to search through huge databases on servers with moderate memory
 sizes. If the number of chunks is larger than the number of servers,
 chunks will be distributed among servers and processed sequentially. By
 default, MMseqs2 automatically decides which mode to pick based on the
