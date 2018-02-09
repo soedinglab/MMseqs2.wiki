@@ -310,7 +310,7 @@ Search as standard does compute the score only. If you need the
 alignment information add the option “-a”.
 
 Then, convert the result database into a BLAST tab formatted
-file (similar to running blast with the `-m 8` parameter):
+file (option `-m 8` in legacy blast, `-outfmt 6` in blast+):
 
     $ mmseqs convertalis queryDB targetDB resultDB resultDB.m8
 
