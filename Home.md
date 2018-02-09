@@ -703,6 +703,13 @@ The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` w
 # Skip this step if you already created a database
 mmseqs createdb target.fasta targetDB
 
+# The targetDB.lookup file should be in the following format:
+# numeric-db-id tab-character UniProt-Accession (e.g. Q6GZX4)
+
+# UniRef has a prefixed accession (e.g. UniRef100_Q6GZX4)
+# Remove this prefix first:
+# sed -i 's|UniRef100_||g' targetDB.lookup
+
 # Download the latest UniProt Knowledgebase:
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
