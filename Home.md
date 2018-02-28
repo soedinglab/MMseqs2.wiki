@@ -964,7 +964,7 @@ The first line describes a match with database sequence 2 on `diagonal` 0 with a
 ### Alignment format
 
 Each data record consists of the alignment results for one query sequence. 
-The ID if the queries was sequentially assigned by `createdb`.
+The ID of the queries was sequentially assigned by `createdb`.
 
 Each line in a data record reports on match, i.e., one database sequence
 aligned to the query. It has the following format (white space = \tab)
