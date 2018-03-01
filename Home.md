@@ -545,17 +545,13 @@ by `translatenucleotide`. The tool `offsetalignment` will offset the alignment p
 
 To cluster a database, MMseqs2 needs a sequence database converted with
 `createdb` and an empty directory for temporary files. Then, you can run
-the clustering with:
+the cascaded clustering with:
 
     $ mmseqs cluster inDB outDB tmp
 
-and cascaded clustering with:
-
-    $ mmseqs cluster inDB outDB tmp --cascaded
-
 The sensitivity of the clustering can be adjusted with the `-s` option.
 MMseqs2 will automatically adjust the sensitivity based on the
-`--min-seq-id` parameter, if neither `--cascaded` nor `-s` are provided.
+`--min-seq-id` parameter, if `-s` is not provided.
 
     $ mmseqs cluster inDB outDB tmp 
 
@@ -1227,9 +1223,8 @@ M = (6 * N * r) byte
 ```
 
 To prevent excessive memory usage for the clustering of large databases,
-you should use cascaded clustering (`--cascaded` option) which
-accumulates sequences per cluster incrementally, therefore avoiding
-excessive memory use.
+MMseqs2 uses a cascaded clustering by default, which
+accumulates sequences per cluster incrementally.
 
 If you run the clustering module separately, you can tune the following
 parameters:
@@ -1496,11 +1491,15 @@ Calculates the clustering of the sequences in the input database.
 
 **Options:**
 
-`--cascaded Start the cascaded instead of simple clustering workflow.`
+`--single-step-clustering Starts the single-step instead of the cascaded clustering workflow.`
 
-The database is clustered incrementally in three steps and improves the
-sensitivity of the clustering greatly compared to the general workflow.
-For detailed explanation, see the section [Clustering sequence database using mmseqs clust](#clustering-sequence-database-using-mmseqs-clust).
+The database can be clustered in a single step instead of with a cascaded workflow.
+This increases runtime and memory requirements substantially and decreases sensitivity, but guarantees, that all
+cluster members strictly fulfill the selection criteria,
+such as sequence identity or coverage. After merging of clusters in the
+cascaded clustering, the e.g. sequence identity of the representative
+with the members of the to be merged cluster, might fall under the given
+sequence identity threshold.
 
 `-s [float] Target sensitivity in the range [2:9] (default=4).`
 
