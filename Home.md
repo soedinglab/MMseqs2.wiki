@@ -211,8 +211,13 @@ bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
 Afterwards, use a workflow similar to the `util/build_windows.sh` script to build MMseqs2 on Windows.
 
 ### Install with Homebrew
-You can install MMseqs2 for Mac OS through [Homebrew](https://github.com/Homebrew/brew) by executing the following:
+You can install the latest stable version of MMseqs2 for Mac OS through [Homebrew](https://github.com/Homebrew/brew) by executing the following:
 
+```
+brew install mmseqs2
+```
+
+MMseqs2 built from the latest git commit, can be installed with the following command:
 ```
 brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
 ```
