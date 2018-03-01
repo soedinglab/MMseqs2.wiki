@@ -287,9 +287,9 @@ reused for several searches.
 
     $ mmseqs createindex targetDB tmp
 
-This call will create a `targetDB.sk7` file. In this file extension the
-letter `s` indicates the use of spaced k-mers and the `k7` shows the
-k-mer size of 7.
+This call will create a `targetDB.sk6` file. In this file extension the
+letter `s` indicates the use of spaced k-mers and the `k6` shows the
+k-mer size of 6.
 
 Then generate a directory for temporary files. MMseqs2 can produce a
 high IO on the file system. It is recommended to create this temporary
@@ -310,7 +310,7 @@ Search as standard does compute the score only. If you need the
 alignment information add the option “-a”.
 
 Then, convert the result database into a BLAST tab formatted
-file (similar to running blast with the `-m 8` parameter):
+file (option `-m 8` in legacy blast, `-outfmt 6` in blast+):
 
     $ mmseqs convertalis queryDB targetDB resultDB resultDB.m8
 
@@ -699,6 +699,13 @@ The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` w
 # Skip this step if you already created a database
 mmseqs createdb target.fasta targetDB
 
+# The targetDB.lookup file should be in the following format:
+# numeric-db-id tab-character UniProt-Accession (e.g. Q6GZX4)
+
+# UniRef has a prefixed accession (e.g. UniRef100_Q6GZX4)
+# Remove this prefix first:
+# sed -i 's|UniRef100_||g' targetDB.lookup
+
 # Download the latest UniProt Knowledgebase:
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
@@ -953,7 +960,7 @@ The first line describes a match with database sequence 2 on `diagonal` 0 with a
 ### Alignment format
 
 Each data record consists of the alignment results for one query sequence. 
-The ID if the queries was sequentially assigned by `createdb`.
+The ID of the queries was sequentially assigned by `createdb`.
 
 Each line in a data record reports on match, i.e., one database sequence
 aligned to the query. It has the following format (white space = \tab)
@@ -1272,11 +1279,15 @@ modes are available. In the first, MMseqs2 can split the target sequence
 set into approximately equal-sized chunks, and each server searches all
 queries against its chunk. Alternatively, the query sequence set is
 split into equal-sized chunks and each server searches its query chunk
-against the entire target set. Splitting the target database is less
-time-efficient due to the slow, IO-limited merging of results. But it
-reduces the memory required on each server to
-`(7 * N * L * #chunks + 21^k * 8) byte` and allows
-users to search through huge databases on servers with moderate memory
+against the entire target set. The number of chunks is controlled 
+through the `--split` parameter. Splitting the target database is less time-efficient due to the slow,
+IO-limited merging of results, but it reduces the memory required on each server to:
+
+```
+((7 * N * L) / #chunks + 21^k * 8) byte
+```
+
+Thus, it allows users to search through huge databases on servers with moderate memory
 sizes. If the number of chunks is larger than the number of servers,
 chunks will be distributed among servers and processed sequentially. By
 default, MMseqs2 automatically decides which mode to pick based on the
