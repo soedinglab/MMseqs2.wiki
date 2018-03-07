@@ -47,7 +47,7 @@ Table of Contents
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
-   * [How to cluster using profile information](#how-to-cluster-using-profile-information)
+   * [How to cluster using profiles](#how-to-cluster-using-profiles)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
 * [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
 * [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
@@ -1461,7 +1461,7 @@ It is possible to cluster the representative sequences of an clustering run and 
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
 
-### How to cluster using profile information
+### How to cluster using profiles
 
 The following workflow is a profile consensus clustering.
 
