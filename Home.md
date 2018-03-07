@@ -1392,10 +1392,16 @@ Queries are only used again in the next iteration, if no match could be found th
 For example, the following search performs three search steps with sensitivity `-s` 1, 4 and 7.
  
 ```
-mmseqs search qDB tDB rDB tmp --start-sens 1 --sens-steps 3 -s 7 --max-accept 1
+mmseqs search qDB tDB rDB tmp --start-sens 1 --sens-steps 3 -s 7
 ```
  
 Using this iterative approach can speed up best-hit-searches 4-10 times. 
+
+There is a chance that the best hit is not found but the chances are low. Prefilter hits found at a lower sensitivity threshold, have more highly conserved k-mers in common. This effect can be reduced if a higher start sensitivity is used (--start-sens 4).
+
+If any hit is good enough add the '--max-accept 1' option to gain a further speedup.
+
+ 
 
 ### How is MMseqs handling low complexity
 MMseqs uses reduces low complexity effects on the query and target database. 
