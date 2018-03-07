@@ -47,6 +47,7 @@ Table of Contents
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
+   * [How to cluster using profile information](#how-to-cluster-using-profile-information)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
 * [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
 * [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
@@ -1456,9 +1457,23 @@ It is possible to cluster the representative sequences of an clustering run and 
     # create a subset of the sequenceDB only with representative sequences
     mmseqs createsubdb clu1 sequenceDB cluSequenceDB
     # cluster representative sequences
-    mmseqs cluster "cluSequenceDB” clu2 tmp2
+    mmseqs cluster cluSequenceDB clu2 tmp2
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
+
+### How to cluster using profile information
+
+The following workflow is a profile consensus clustering.
+
+1.) Enrich the sequences: 
+
+` mmseqs search seqDB1 seqDb2 resultDB1 tmp `
+ `mmseqs result2profile seqDB1 seqDb2 resultDB1 profileDB1`
+
+2.) Cluster profiles by searching the profiles against its consensus sequences
+
+` mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches  # Add your cluster criteria here`
+ `mmseqs clust profileDB1 resultDB2 profileDB1_clu`
 
 ### How to create a HHblits database
 One can turn the output of a search (or clustering) into a HHblits database. You need to have HH-suite properly installed with MPI support. The following procedure creates an HHblits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
