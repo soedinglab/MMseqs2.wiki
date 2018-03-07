@@ -1467,13 +1467,18 @@ The following workflow is a profile consensus clustering.
 
 1.) Enrich the sequences: 
 
-` mmseqs search seqDB1 seqDb2 resultDB1 tmp `
- `mmseqs result2profile seqDB1 seqDb2 resultDB1 profileDB1`
+    # enrich your database to cluster (seqDB1) by searching it against a database seqDb2
+    mmseqs search seqDB1 seqDB2 resultDB1 tmp
+    # turn seqDB1 into profiles
+    mmseqs result2profile seqDB1 seqDB2 resultDB1 profileDB1
 
 2.) Cluster profiles by searching the profiles against its consensus sequences
 
-` mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches  # Add your cluster criteria here`
- `mmseqs clust profileDB1 resultDB2 profileDB1_clu`
+    # search with profiles against consensus sequences of seqDB1
+    mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches  # Add your cluster criteria here
+    # cluster the results 
+    mmseqs clust profileDB1 resultDB2 profileDB1_clu`
+
 
 ### How to create a HHblits database
 One can turn the output of a search (or clustering) into a HHblits database. You need to have HH-suite properly installed with MPI support. The following procedure creates an HHblits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
