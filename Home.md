@@ -15,7 +15,8 @@ Table of Contents
 * [Description of Workflows](#description-of-workflows)
    * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
    * [Translated Sequence Searching](#translated-sequence-searching) 
-   * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
+   * [Clustering Databases using mmseqs cluster or mmseqs linclust](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
+      * [Clustering Criteria](#clustering-criteria)
       * [Cascaded Clustering](#cascaded-clustering)
       * [Clustering Modes](#clustering-modes)
    * [Linear time clustering using mmseqs _linclust_](#linear-time-clustering-using-mmseqs-linclust)
@@ -548,7 +549,7 @@ All open reading frames (ORFs) from each six frames can be
 extracted by using `extractorf`. This ORFs are translated into proteins
 by `translatenucleotide`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
 
-### Clustering Databases using `mmseqs cluster`
+### Clustering Databases using `mmseqs cluster` or `mmseqs linclust`
 
 To cluster a database, MMseqs2 needs a sequence database converted with
 `createdb` and an empty directory for temporary files. Then, you can run
@@ -560,19 +561,25 @@ The sensitivity of the clustering can be adjusted with the `-s` option.
 MMseqs2 will automatically adjust the sensitivity based on the
 `--min-seq-id` parameter, if `-s` is not provided.
 
-    $ mmseqs cluster inDB outDB tmp 
+Linclust can be used by calling `linclust`. The sensitivity can be adjusted by `--kmer-per-seq` (default 20).  
 
-The clustering workflow combines the prefiltering, alignment and
+    $ mmseqs linclust inDB outDB tmp 
+
+The clustering workflow `cluster` combines the prefiltering, alignment and
 clustering modules into either a simple clustering or a cascaded
 clustering of a sequence database. There are two ways to execute the
 clustering:
 
--   The *Simple clustering* runs the hashclust and prefiltering, alignment and
+-   The *Simple clustering* `--single-step-clustering` runs the hashclust and prefiltering, alignment and
     clustering modules with predefined parameters with a single
     iteration.
 
 -   *Cascaded clustering* clusters the sequence database using the
     as first step linclust and then prefiltering, alignment and clustering modules incrementally in three steps.
+
+#### Clustering criteria 
+
+MMseqs2/Linclust and Linclust has three main criteria to link two sequences by an edge: (1) a maximum E-value threshold (option `-e` [0,∞[) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library [28]; (2) a minimum coverage (option `-c` [0,1], which is defined by the number of aligned residue pairs divided by either the minimum of the length of query/centre and target/non-centre sequences (default mode, --cov-mode 0), or by the length of the target/non-centre sequence (`--cov-mode` 1), or by the length of the query/centre (`--cov-mode` 2); (3) a minimum sequence identity (`--min-seq-id` [0,1]) with option `--alignment-mode 3` defined as the number of identical aligned residues divided by the number of aligned columns including internal gap columns, or, by default, defined by a highly correlated measure, the equivalent similarity score of the local alignment (including gap penalties) divided by the maximum of the lengths of the two locally aligned sequence segments. The score per residue equivalent to a certain sequence identity is obtained by a linear regression using thousands of local alignments as training set.
 
 #### Cascaded Clustering
 
