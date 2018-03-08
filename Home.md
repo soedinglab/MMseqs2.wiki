@@ -49,6 +49,7 @@ Table of Contents
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
    * [How to cluster using profiles](#how-to-cluster-using-profiles)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
+   * [How to create a target-profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
 * [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
 * [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
 * [Developers Guide](#developers-guide)
