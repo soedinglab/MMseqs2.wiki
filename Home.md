@@ -582,7 +582,7 @@ clustering:
 MMseqs2/Linclust and Linclust has three main criteria to link two sequences by an edge: 
 
 
-(1) a maximum E-value threshold (option `-e [0,∞[`) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library [28]; 
+(1) a maximum E-value threshold (option `-e [0,∞[`) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library; 
 
 (2) a minimum coverage (option `-c [0,1]`, which is defined by the number of aligned residue pairs divided by either the minimum of the length of query/centre and target/non-centre sequences (default mode, `--cov-mode 0`), or by the length of the target/non-centre sequence (`--cov-mode 1`), or by the length of the query/centre (`--cov-mode 2`); 
 
