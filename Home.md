@@ -529,11 +529,11 @@ To perform a search a BLASTX or TBLASTN create your database by using `createdb`
     mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
     mmseqs createdb ecoli.faa ecoli_proteins
 
-A BLASTX like search ca be triggered using the nucleotide database on the query database side.
+A BLASTX like search can be triggered using the nucleotide database on the query database side.
 
     mmseqs search ecoli_genome ecoli_proteins alnDB tmp
 
-A TBLASTN like search ca be triggered using the nucleotide database on the target database side.
+A TBLASTN like search can be triggered using the nucleotide database on the target database side.
 
     mmseqs search ecoli_proteins ecoli_genome alnDB tmp
 
