@@ -584,7 +584,7 @@ MMseqs2/Linclust and Linclust has three main criteria to link two sequences by a
 
 (1) a maximum E-value threshold (option `-e [0,∞[`) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library; 
 
-(2) a minimum coverage (option `-c [0,1]`, which is defined by the number of aligned residue pairs divided by the query/centre and target/non-centre sequences `min(alnRes/qLen, alnRes/tLen)` (default mode, `--cov-mode 0`), or by the length of the target/non-centre sequence `alnRes/tLen` (`--cov-mode 1`), or by the length of the query/centre `alnRes/qLen` (`--cov-mode 2`); 
+(2) a minimum coverage (option `-c [0,1]`,  which is defined by the number of aligned residue pairs divided by either the maximum of the length of query/centre and target/non-centre sequences `alnRes/max(qLen,tLen)` (default mode, `--cov-mode 0`), or by the length of the target/non-centre sequence `alnRes/tLen` (`--cov-mode 1`), or by the length of the query/centre `alnRes/qLen` (`--cov-mode 2`); 
 
 (3) a minimum sequence identity (`--min-seq-id` [0,1]) with option `--alignment-mode 3` defined as the number of identical aligned residues divided by the number of aligned columns including internal gap columns, or, by default, defined by a highly correlated measure, the equivalent similarity score of the local alignment (including gap penalties) divided by the maximum of the lengths of the two locally aligned sequence segments. The score per residue equivalent to a certain sequence identity is obtained by a linear regression using thousands of local alignments as training set.
 
