@@ -15,7 +15,8 @@ Table of Contents
 * [Description of Workflows](#description-of-workflows)
    * [Batch Sequence Searching using mmseqs search](#batch-sequence-searching-using-mmseqs-search)
    * [Translated Sequence Searching](#translated-sequence-searching) 
-   * [Clustering Databases using mmseqs cluster](#clustering-databases-using-mmseqs-cluster)
+   * [Clustering Databases using mmseqs cluster or mmseqs linclust](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
+      * [Clustering Criteria](#clustering-criteria)
       * [Cascaded Clustering](#cascaded-clustering)
       * [Clustering Modes](#clustering-modes)
    * [Linear time clustering using mmseqs _linclust_](#linear-time-clustering-using-mmseqs-linclust)
@@ -47,7 +48,9 @@ Table of Contents
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
+   * [How to cluster using profiles](#how-to-cluster-using-profiles)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
+   * [How to create a target-profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
 * [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
 * [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
 * [Developers Guide](#developers-guide)
@@ -526,11 +529,11 @@ To perform a search a BLASTX or TBLASTN create your database by using `createdb`
     mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
     mmseqs createdb ecoli.faa ecoli_proteins
 
-A BLASTX like search ca be triggered using the nucleotide database on the query database side.
+A BLASTX like search can be triggered using the nucleotide database on the query database side.
 
     mmseqs search ecoli_genome ecoli_proteins alnDB tmp
 
-A TBLASTN like search ca be triggered using the nucleotide database on the target database side.
+A TBLASTN like search can be triggered using the nucleotide database on the target database side.
 
     mmseqs search ecoli_proteins ecoli_genome alnDB tmp
 
@@ -546,7 +549,7 @@ All open reading frames (ORFs) from each six frames can be
 extracted by using `extractorf`. This ORFs are translated into proteins
 by `translatenucleotide`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
 
-### Clustering Databases using `mmseqs cluster`
+### Clustering Databases using `mmseqs cluster` or `mmseqs linclust`
 
 To cluster a database, MMseqs2 needs a sequence database converted with
 `createdb` and an empty directory for temporary files. Then, you can run
@@ -558,19 +561,32 @@ The sensitivity of the clustering can be adjusted with the `-s` option.
 MMseqs2 will automatically adjust the sensitivity based on the
 `--min-seq-id` parameter, if `-s` is not provided.
 
-    $ mmseqs cluster inDB outDB tmp 
+Linclust can be used by calling `linclust`. The sensitivity can be adjusted by `--kmer-per-seq` (default 20).  
 
-The clustering workflow combines the prefiltering, alignment and
+    $ mmseqs linclust inDB outDB tmp 
+
+The clustering workflow `cluster` combines the prefiltering, alignment and
 clustering modules into either a simple clustering or a cascaded
 clustering of a sequence database. There are two ways to execute the
 clustering:
 
--   The *Simple clustering* runs the hashclust and prefiltering, alignment and
+-   The *Simple clustering* `--single-step-clustering` runs the hashclust and prefiltering, alignment and
     clustering modules with predefined parameters with a single
     iteration.
 
 -   *Cascaded clustering* clusters the sequence database using the
     as first step linclust and then prefiltering, alignment and clustering modules incrementally in three steps.
+
+#### Clustering criteria 
+
+MMseqs2/Linclust and Linclust has three main criteria to link two sequences by an edge: 
+
+
+(1) a maximum E-value threshold (option `-e [0,∞[`) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library; 
+
+(2) a minimum coverage (option `-c [0,1]`,  which is defined by the number of aligned residue pairs divided by either the maximum of the length of query/centre and target/non-centre sequences `alnRes/max(qLen,tLen)` (default mode, `--cov-mode 0`), or by the length of the target/non-centre sequence `alnRes/tLen` (`--cov-mode 1`), or by the length of the query/centre `alnRes/qLen` (`--cov-mode 2`); 
+
+(3) a minimum sequence identity (`--min-seq-id` [0,1]) with option `--alignment-mode 3` defined as the number of identical aligned residues divided by the number of aligned columns including internal gap columns, or, by default, defined by a highly correlated measure, the equivalent similarity score of the local alignment (including gap penalties) divided by the maximum of the lengths of the two locally aligned sequence segments. The score per residue equivalent to a certain sequence identity is obtained by a linear regression using thousands of local alignments as training set.
 
 #### Cascaded Clustering
 
@@ -1318,9 +1334,9 @@ This section describes common questions.
 
 
 ### How to set the right alignment coverage to cluster 
-MMseqs has three modes to control the coverage. 
+MMseqs has three modes to control the sequence length overlap "coverage": (1) bidirectional, (2) target coverage and (3) query coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
 
- (1) With `--cov-mode 0 -c [0.0,1.0]` only sequences are clustered that have a sequence length overlap greater than X% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80% (`-c 0.8`).
+ (1) With `--cov-mode 0 -c [0.0,1.0]` only sequences are clustered that have a sequence length overlap greater than X% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80% (`-c 0.8`). Default `--cluster-mode` is the greedy set cover.
 
 For example:
 
@@ -1332,7 +1348,7 @@ The coverage of would be 6/10=60%
      t: MAVGTACRPA
 The coverage of would be 6/10=60%
 
- (2) With `--cov-mode 1 -c [0.0,1.0]` (target-cov mode) only sequences are clustered that have a sequence length overlap greater than X% of the target sequence. The target cov mode can be used to cluster protein fragments. To suppress fragments from becoming representative sequences, it is recommended to use `--cluster-mode 2` in conjunction with `--cov-mode 1`.
+ (2) With `--cov-mode 1 -c [0.0,1.0]` (target-cov mode) only sequences are clustered that have a sequence length overlap greater than X% of the target sequence. The target cov mode can be used to cluster protein fragments. To suppress fragments from becoming representative sequences, it is recommended to use `--cluster-mode 2` in conjunction with `--cov-mode 1`. Default `--cluster-mode` is the greedy incremental clustering (by length).
 
 For example:
 
@@ -1392,10 +1408,16 @@ Queries are only used again in the next iteration, if no match could be found th
 For example, the following search performs three search steps with sensitivity `-s` 1, 4 and 7.
  
 ```
-mmseqs search qDB tDB rDB tmp --start-sens 1 --sens-steps 3 -s 7 --max-accept 1
+mmseqs search qDB tDB rDB tmp --start-sens 1 --sens-steps 3 -s 7
 ```
  
 Using this iterative approach can speed up best-hit-searches 4-10 times. 
+
+There is a chance that the best hit is not found but the chances are low. Prefilter hits found at a lower sensitivity threshold, have more highly conserved k-mers in common. This effect can be reduced if a higher start sensitivity is used (--start-sens 4).
+
+If any hit is good enough add the '--max-accept 1' option to gain a further speedup.
+
+ 
 
 ### How is MMseqs handling low complexity
 MMseqs uses reduces low complexity effects on the query and target database. 
@@ -1450,9 +1472,28 @@ It is possible to cluster the representative sequences of an clustering run and 
     # create a subset of the sequenceDB only with representative sequences
     mmseqs createsubdb clu1 sequenceDB cluSequenceDB
     # cluster representative sequences
-    mmseqs cluster "cluSequenceDB” clu2 tmp2
+    mmseqs cluster cluSequenceDB clu2 tmp2
     # merge two clusterings in to one results
     mmseqs mergecluster sequenceDB final_clu clu1 clu2
+
+### How to cluster using profiles
+
+The following workflow is a profile consensus clustering.
+
+1.) Enrich the sequences: 
+
+    # enrich your database to cluster (seqDB1) by searching it against a database seqDb2
+    mmseqs search seqDB1 seqDB2 resultDB1 tmp
+    # turn seqDB1 into profiles
+    mmseqs result2profile seqDB1 seqDB2 resultDB1 profileDB1
+
+2.) Cluster profiles by searching the profiles against its consensus sequences
+
+    # search with profiles against consensus sequences of seqDB1
+    mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches  # Add your cluster criteria here
+    # cluster the results 
+    mmseqs clust profileDB1 resultDB2 profileDB1_clu`
+
 
 ### How to create a HHblits database
 One can turn the output of a search (or clustering) into a HHblits database. You need to have HH-suite properly installed with MPI support. The following procedure creates an HHblits-compatible database "searchMsa" resulting from the enrichment of sequences of "DBquery" with the sequences of "DBtarget":
