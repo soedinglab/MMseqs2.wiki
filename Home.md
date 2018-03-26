@@ -536,7 +536,7 @@ A TBLASTN like search ca be triggered using the nucleotide database on the targe
 
 It is not possible to use nucleotide databases on query and target sides (TBLASTX) of the search workflow. The following workflow can be used to perform a TBLASTX search:
 
-    mmseqs extractorfs genome genome_orfs --longest-orf --min-length 30 --max-length 48000
+    mmseqs extractorfs genome genome_orfs --min-length 30 --max-length 48000
     mmseqs translatenucs genome_orfs genome_orfs_aa
     mmseqs translatenucs ecoli_genome ecoli_genome_aa 
     mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
