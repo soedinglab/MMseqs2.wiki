@@ -1622,7 +1622,7 @@ new sequences from the current version of the same database.
 Substitution matrices for different sequence diversities in the required
 format can be found in the MMseqs2 `data` folder.
 
-External libraries used in MMseqs2
+External Libraries used in MMseqs2
 -------------
 We would also like to thank the developers of the open source librarys used in MMseqs2:
 
