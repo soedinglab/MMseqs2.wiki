@@ -38,7 +38,7 @@ Table of Contents
    * [Clustering Module](#clustering-module)
    * [Workflows](#workflows)
 * [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
-* [Common questions](#common-questions)
+* [Frequently Asked Questions](#frequently-asked-Qqestions)
    * [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
    * [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
    * [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
@@ -51,8 +51,8 @@ Table of Contents
    * [How to cluster using profiles](#how-to-cluster-using-profiles)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
    * [How to create a target-profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
-* [Important Parameters to control the workflows](#important-parameter-to-control-the-workflows)
-* [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
+* [Workflow Control Parameters](#workflow-control-parameters)
+* [External Libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
 * [Developers Guide](#developers-guide)
    * [Regression test](#regression-test)
    * [Sanitizers](#sanitizers)
@@ -1327,7 +1327,7 @@ between all nodes (e.g. NFS)
 
        RUNNER="mpirun -np 42" mmseqs cluster DB clu tmp
 
-Common questions
+Frequently Asked Questions
 ----------------
 
 This section describes common questions.
@@ -1549,7 +1549,7 @@ Search now against the created profile database:
 mmseqs search query_db pfam_profile_new result tmp -k 5 -s 7
 ```
 
-Important Parameters to control the workflows
+Workflow Control Parameters
 -----------------------
 
 ### Search Workflow
