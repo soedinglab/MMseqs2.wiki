@@ -47,6 +47,7 @@ Table of Contents
    * [How to redundancy filter sequences with identical length and 100x length overlap](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
    * [How to add sequence identities and other alignment information to a clustering result](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
    * [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
+   * [How to compute a multiple alignment for each cluster](#how-to-compute-a-multiple-alignment-for-each-cluster)
    * [How to manually cascade cluster](#how-to-manually-cascade-cluster)
    * [How to cluster using profiles](#how-to-cluster-using-profiles)
    * [How to create a HHblits database](#how-to-create-a-hhblits-database)
@@ -1444,8 +1445,9 @@ Example: cluster sequences at 90% sequence identity
 We can add sequence identities and other alignment information to the
 clustering result `outDB` by running an additional align step:
 
-    $ mmseqs align sequenceDB sequenceDB resultDB alignDB -a
-    $ mmseqs createtsv sequenceDB sequenceDB alignDB align.tsv 
+    $ mmseqs cluster sequenceDB resultDb tmp
+    $ mmseqs align sequenceDB sequenceDB resultDb alignDB -a
+    $ mmseqs convertalis sequenceDB sequenceDB alignDB align.m8 
 
 The `-a` parameter computes the whole backtrace. `--alignment-mode 3`
 could be used instead if the backtrace is not needed. This would save
@@ -1463,6 +1465,20 @@ mmseqs apply resultDB filteredResultDB -- awk '$4 < 0.001 { print; }'
 ```
 
 The `apply` module exports the `MMSEQS_ENTRY_NAME` environment variable into the called processes. It contains the current database key.
+
+### How to compute a multiple alignment for each cluster
+There are two ways to produce MSAs from a clustering 
+
+(1) MMseqs2 `mmseqs result2msa` can produce a MSA using a centre star alignment without insertions in the query.
+
+    mmseqs cluster DB DB_clu tmp
+    mmseqs result2msa DB DB DB_clu DB_clu_msa
+
+(2) It is possible to call an external multiple aligner by using `mmseqs apply` tool. The multiple aligner need the capability to read stdin and write the result to stdout.
+
+    mmseqs cluster DB DB_clu tmp
+    mmseqs createseqfiledb DB DB_clu DB_clu_seq
+    mmseqs apply DB_clu_seq DB_clu_seq_msa -- clustalo -i -  --threads=1
 
 ### How to manually cascade cluster
 It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
