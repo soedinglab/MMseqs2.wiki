@@ -1548,8 +1548,22 @@ zcat Pfam-A.full.gz | tr '[a-z]' '[A-Z]' | awk -v db=pfam_msa \
 ```
 
 Create a profile database in MMseqs2 format.
-Since pfam has no representative sequence use gap-rule for match mode, that will filter out columns with more than 50% gaps (of weighted sequences):
 
+To turn an MSA into a sequence profile, mmseqs2 needs to decide for each column whether it will be represented by a column in the sequence profile or not. The sensitivity of searches with the sequence profiles can depend critically on which columns are represented. By default, mmseqs2 uses the 
+
+```-- match-mode 0 setting``` (profile column assignment by first sequence in MSA), 
+
+which means match states are assigned by the first (master) sequence in the MSA: All columns where this master sequence has a residue will be turned into profile columns, all others will be ignored and the residues in them will be modelled as insertions relative to the sequence profile. 
+
+This is risky for large Pfam MSAs in which the first sequence might be not very representative of the entire family. A better choice for Pfam is therefore
+
+```-- match-mode 1``` (profile column assignment by gap fraction)
+
+which turns all columns with at least 50% residues (non-gaps) to profile columns and treats all others as insertions. The threshold ratio can be changed with the option  
+
+```--match-ratio 0.5``` (change gap fraction threshold for profile column assignment) .
+
+We compute sequence profiles from the FASTA MSAs using 
 ```
 mmseqs msa2profile pfam_msa pfam_profile --match-mode 1
 ```
