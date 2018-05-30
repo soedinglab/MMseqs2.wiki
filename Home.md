@@ -1549,9 +1549,9 @@ zcat Pfam-A.full.gz | tr '[a-z]' '[A-Z]' | awk -v db=pfam_msa \
 
 Create a profile database in MMseqs2 format.
 
-To turn an MSA into a sequence profile, mmseqs2 needs to decide for each column whether it will be represented by a column in the sequence profile or not. The sensitivity of searches with the sequence profiles can depend critically on which columns are represented. By default, mmseqs2 uses the 
+To turn an MSA into a sequence profile, mmseqs2 needs to decide for each column whether it will be represented by a column in the sequence profile or not. The sensitivity of searches with the sequence profiles can depend critically on which columns are represented. By default, mmseqs2 uses the setting
 
-```-- match-mode 0 setting``` (profile column assignment by first sequence in MSA), 
+```-- match-mode 0``` (profile column assignment by first sequence in MSA), 
 
 which means match states are assigned by the first (master) sequence in the MSA: All columns where this master sequence has a residue will be turned into profile columns, all others will be ignored and the residues in them will be modelled as insertions relative to the sequence profile. 
 
