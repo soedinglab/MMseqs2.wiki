@@ -324,7 +324,7 @@ identifiers.
 
 `createdb` splits long sequences into multiple separate entries
 automatically. This avoids excessive resource requirements for later
-steps. The default value is to split sequences after 32000 residues. The
+steps. The default value is to split sequences after 65535 residues. The
 identifiers of the new entries are suffixed with `_0` to `_(n-1)` for
 `N` splits.
 
