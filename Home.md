@@ -87,6 +87,7 @@ Table of Contents
         - [How to cluster using profiles](#how-to-cluster-using-profiles)
         - [How to create a HHblits database](#how-to-create-a-hhblits-database)
         - [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
+        - [How to cluster a graph given as tsv or m8 file](#how-to-cluster-a-graph-given-as-tsv-or-m8-file)
     - [Workflow Control Parameters](#workflow-control-parameters)
         - [Search Workflow](#search-workflow)
         - [Clustering Workflow](#clustering-workflow)
@@ -1614,6 +1615,26 @@ Search now against the created profile database:
 ```
 mmseqs search query_db pfam_profile_new result tmp -k 5 -s 7
 ```
+
+### How to cluster a graph given as tsv or m8 file
+
+MMseqs2 needs two things to cluster an external graph (1) a sequence database and an (2) result file. 
+
+As a first step create your sequence database by calling `creatdb` on your input fasta file. 
+
+    mmseqs createdb sequence.fasta sequence
+    
+It is possible to transform an external TSV in m8 format (BLAST tab) into an result file database using `tsv2db`. The m8 or tsv file must contains a self hit "ID1 ID1 …." for each entry in the sequence.fasta. Also we need to overwrite the identifier (first and second column) with numerical identifier for the sequence database before calling `tsv2db`.
+
+    awk 'NR == FNR {  f[$2] = $1;  next} { line = f[$1]"\t"f[$2]; for(i = 3; i <= NF; i++){ line=line"\t"$i } print line }' sequence.lookup result.m8 > result.m8.newid
+    mmseqs tsv2db result.m8.newid result
+
+Now we should be able to use the internal clustering (greedy incremental, connected component, set cover) algorithm of MMseqs2 
+
+    mmseqs clust sequence result clu
+
+
+
 
 Workflow Control Parameters
 -----------------------
