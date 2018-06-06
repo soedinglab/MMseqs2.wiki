@@ -1578,11 +1578,9 @@ wget http://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.full.gz
 ```
 
 Convert stockholm MSAs to a FASTA formated MSA database.
-The pfam documentation says that the sequences in the pfam will not wrap around, thus this example awk script does not wrapping stockholm entries. You can adjust the `-v db=pfam_msa` parameter for a different output database name:
 
 ```
-zcat Pfam-A.full.gz | tr '[a-z]' '[A-Z]' | awk -v db=pfam_msa \
-    'BEGIN { idx = 1; offset = 0; } /^#=GF/ && $2 == "AC" { key=$3; next; } /^#/ { next; } /^\/\// { cnt = 0; res=""; for (i in seq) { gsub(/\./, "-", seq[i]); if (cnt++ == 0) { res=res">"key"\n"seq[i]"\n"; } else { res=res">"i"\n"seq[i]"\n"; } } size=length(res) + 1; printf("%s\0", res) > db; print idx"\t"offset"\t"size > db".index"; idx = idx + 1; offset = offset + size; delete seq; next; } { seq[$1] = $2; }'
+mmseqs convertmsa Pfam-A.full.gz pfam_msa_db
 ```
 
 Create a profile database in MMseqs2 format.
