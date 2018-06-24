@@ -1620,7 +1620,7 @@ mmseqs search query_db pfam_profile_new result tmp -k 5 -s 7
 
 MMseqs2 needs two things to cluster an external graph (1) a sequence database and an (2) result file. 
 
-As a first step create your sequence database by calling `creatdb` on your input fasta file. 
+As a first step create your sequence database by calling `createdb` on your input fasta file. 
 
     mmseqs createdb sequence.fasta sequence
     
