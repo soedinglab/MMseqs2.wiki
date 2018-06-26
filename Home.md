@@ -4,7 +4,6 @@ MMseqs2 User Guide
 Table of Contents
 -----------------
 - [MMseqs2 User Guide](#mmseqs2-user-guide)
-    - [](#toc-start)
     - [Summary](#summary)
     - [System Requirements](#system-requirements)
         - [Check system requirements](#check-system-requirements)
