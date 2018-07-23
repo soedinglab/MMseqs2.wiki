@@ -430,27 +430,26 @@ To extract the representative sequences from the clustering result call:
 
 ### Updating a clustered database
 
-It is possible to update previous clustered databases without re-clustering everything from scratch. Here is an example of how to proceed:
+It is possible to update previous clustered databases without re-clustering everything from the scratch.
 
-Let's create an older version of the DB.fasta by trimming out some sequences:
+Let us create an older version of the `DB.fasta` (in the example folder) by removing 1000 sequences:
 
     $ cd examples
     $ awk '/^>/{seqCount++;} {if (seqCount <= 19000) {print $0;}}' DB.fasta > DB_trimmed.fasta
 
-Now we create the sequence DBs, and cluster the old (trimmed) database:
+Now we create the sequence database of this simulated old sequence and the corresponding clustering:
 
-    $ mmseqs createdb DB.fasta DB_new
     $ mmseqs createdb DB_trimmed.fasta DB_trimmed
     $ mmseqs cluster DB_trimmed DB_trimmed_clu tmp
 
-If you want to update DB_trimmed_clu with the newer version of your database DB_new
+To update the clustering `DB_trimmed_clu` with the new version of your database `DB_new`:
 
-    $ rm tmp/*
-    $ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_clusterupdate tmp
+    $ mmseqs createdb DB.fasta DB_new
+    $ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_new_updated DB_update_clu tmp
 
-DB_clusterupdate contains now the fresh clustering of DB_new.
+`DB_update_clu` contains now the freshly updated clustering of DB_new. Furthermore, the `clusterupdate` creates a new sequence database `DB_new_updated` that has consistent identifiers with the previous version. Meaning, the same sequences in both sets will have the same numeric identifier. All modules afterwards (for example `convertalis`) expect this sequence database to be passed.
 
-Read more about updating cluster [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
+Read more about the cluster updating [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
 
 
 Overview of Folders in MMseqs
@@ -717,15 +716,15 @@ To run the updating, you need the old and the new version of your
 sequence database in sequence db format, the clustering of the old database
 version and a directory for the temporary files:
 
-    $ mmseqs clusterupdate oldDB newDB oldDB_clustering outDB tmp
+    $ mmseqs clusterupdate oldDB newDB cluDB_old newDB_updated cluDB_updated tmp
 
 This workflow efficiently updates the clustering of a database by adding
 new and removing outdated sequences. It takes as input the older
-sequence database, the results obtained by this older database
-clustering, and the newer version of the sequence database. Then it adds
-the new sequences to the clustering and removes the sequences that were
-removed from the newer database. Sequences which are not similar enough
-to any existing cluster will be representatives of new clusters.
+sequence database, the corresponding clustering, and the new version of the sequence database.
+Then it adds the new sequences to the clustering and removes the sequences that were
+removed in the new database. Sequences which are not similar enough to any existing cluster will be representatives of new clusters.
+
+`clusterupdate` creates a new sequence database `newDB_updated` that has consistent identifiers with the previous sequence databases. Meaning, the same sequences in both sets will have the same numeric identifier. All modules afterwards (for example `convertalis`) expect this sequence database to be passed.
 
 ### Taxonomy assignment using `mmseqs taxonomy`
 
