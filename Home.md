@@ -31,6 +31,7 @@ Table of Contents
     - [Description of Workflows](#description-of-workflows)
         - [Batch Sequence Searching using `mmseqs search`](#batch-sequence-searching-using-mmseqs-search)
         - [Translated Sequence Searching](#translated-sequence-searching)
+        - [Mapping Very Similar Sequences using `mmseqs-map`](#mapping-very-similar-sequences-using-mmseqs-map)
         - [Clustering Databases using `mmseqs cluster` or `mmseqs linclust`](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
             - [Clustering criteria](#clustering-criteria)
             - [Cascaded Clustering](#cascaded-clustering)
@@ -560,9 +561,9 @@ The underlying algorithm is explained in more detail in section
 section [Search Workflow](#search-workflow).
 
 ### Translated Sequence Searching 
-The search workflow can handle nucleotide as query or target database. It will trigger a BLASTX or TBLASTN search respectively. The search detects the open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
+The search workflow can handle nucleotide as query or target database. It will trigger a search similar to BLASTX or TBLASTN (respectively). The search detects open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
 	
-To perform a search a BLASTX or TBLASTN create your database by using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
+To perform a search like BLASTX or TBLASTN create your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
          
     mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
     mmseqs createdb ecoli.faa ecoli_proteins
@@ -583,9 +584,22 @@ It is not possible to use nucleotide databases on query and target sides (TBLAST
     mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
     mmseqs offsetalignment genome_orfs ecoli_genome_aa alnDB alnOffsetedDB
 
-All open reading frames (ORFs) from each six frames can be
-extracted by using `extractorf`. This ORFs are translated into proteins
-by `translatenucleotide`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
+All open reading frames (ORFs) from all six frames are
+extracted with `extractorf`. These ORFs are translated into proteins
+by `translatenucs`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
+
+### Mapping Very Similar Sequences using `mmseqs-map`
+The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
+
+    $ mmseqs map queryDB targetDB resultDB tmp
+
+MMseqs2 will provide a sorted (by E-value) list of best matches in `resultDB`. The best hit can be extracted with:
+
+    $ mmseqs filterdb queryDB targetDB resultDB bestResultDB --extract-lines 1
+
+The format of `resultDB` is the same as in [alignment format](#alignment-format) of the normal `search` workflow. The mapping workflow can also be used in [iterative-best-hit mode](#how-to-find-the-best-hit-the-fastest-way), where each query that does not find any match is searched with higher sensitivity again.
+
+If either `queryDB` or `targetDB` is a nucleotide sequence database, MMseqs2 will use the [translated sequence search mode](#translated-sequence-searching) described above.
 
 ### Clustering Databases using `mmseqs cluster` or `mmseqs linclust`
 
@@ -986,11 +1000,7 @@ the corresponding data record of the DB's data file.
 
 However, for fast access in very large databases it is advisable 
 to use the MMseqs database directly without converting it to FASTA 
-format. We provide several tools at
-<http://github.com/soedinglab/ffindex_soedinglab/> 
-(query, build and apply function on each entry) to work with MMseqs databases. 
-The binary `ffindex_get` can be used to directly access single records stored in an
-MMseqs database.
+format.
 
 ### Prefiltering format
 
@@ -1086,15 +1096,15 @@ The `resultsDB_clu.tsv` file follows the following format:
 
 All members of the clustering are listed line by line. The first column always contains the representative sequence, the second contains the cluster member.
 For the example the cluster with the representative sequence ID1 contains four members it self and ID25, ID32, ID10.
-ID are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
+IDs are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
 
-#### Cluster Fasta like format
+#### Cluster FASTA-like format
 The internal format can be converted to a fasta a like format: 
 
     mmseqs createseqfiledb DB clu clu_seq 
     mmseqs result2flat DB DB clu_seq clu_seq.fasta
 
-The resulting fasta a like format file will look like this: 
+The resulting FASTA-like format file will look like this: 
 
     >ID1	
     >ID1
