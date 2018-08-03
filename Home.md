@@ -54,7 +54,7 @@ Table of Contents
         - [Clustering format](#clustering-format)
             - [Internal cluster format](#internal-cluster-format)
             - [Cluster TSV format](#cluster-tsv-format)
-            - [Cluster Fasta like format](#cluster-fasta-like-format)
+            - [Cluster FASTA-like format](#cluster-fasta-like-format)
             - [Extract representative sequence](#extract-representative-sequence)
         - [Identifier parsing](#identifier-parsing)
     - [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
