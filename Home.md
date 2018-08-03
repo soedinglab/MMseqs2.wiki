@@ -75,10 +75,10 @@ Table of Contents
     - [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
     - [Frequently Asked Questions](#frequently-asked-questions)
         - [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
-        - [How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity)
+        - [How does MMseqs2 compute the sequence identity](#how-does-mmseqs2-compute-the-sequence-identity)
         - [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
         - [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
-        - [How is MMseqs handling low complexity](#how-is-mmseqs-handling-low-complexity)
+        - [How does MMseqs2 handle low complexity](#how-does-mmseqs2-handle-low-complexity)
         - [How to redundancy filter sequences with identical length and 100% length overlap.](#how-to-redundancy-filter-sequences-with-identical-length-and-100-length-overlap)
         - [How to add sequence identities and other alignment information to a clustering result.](#how-to-add-sequence-identities-and-other-alignment-information-to-a-clustering-result)
         - [How to run external tools for each database entry](#how-to-run-external-tools-for-each-database-entry)
@@ -588,7 +588,7 @@ All open reading frames (ORFs) from all six frames are
 extracted with `extractorf`. These ORFs are translated into proteins
 by `translatenucs`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
 
-### Mapping Very Similar Sequences using `mmseqs-map`
+### Mapping Very Similar Sequences using `mmseqs map`
 The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
 
     $ mmseqs map queryDB targetDB resultDB tmp
@@ -856,7 +856,7 @@ sensitivity. It detects consecutive short words ("k-mer") match on the same diag
 
 The pre-computed index table for the target database (blue frame) contains for each possible ''k''-mer the list of the target sequences and positions where the k-mer occurs (green frame). 
 
-Query sequences/profiles are processed one by one (loop 1). For each overlapping, spaced query k-mer (loop 2), a list of all similar k-mer is generated (orange frame). The similarity threshold determines the list length and sets the trade-off between speed and sensitivity. The similiar k-mer list lenght can be controlled with `-s`.
+Query sequences/profiles are processed one by one (loop 1). For each overlapping, spaced query k-mer (loop 2), a list of all similar k-mer is generated (orange frame). The similarity threshold determines the list length and sets the trade-off between speed and sensitivity. The similar k-mer list length can be controlled with `-s`.
 
 For each similar k-mer (loop 3) we look up the list of sequences and positions where it occurs (green frame). In loop 4 we detect consecutive double matches on the same diagonals (magenta and black frames).
 
@@ -888,7 +888,7 @@ cause less chance matches. Though longer k-mers only pay off for
 larger databases, since more time is needed for the k-mer list
 generation, but less time for database matching. Therefore, the database
 matching should take most of the computation time, which is only the
-case for large databases. As default MMseqs try to compute the optimal
+case for large databases. As default MMseqs2 ties to compute the optimal
 k-mer length based on the target database size.
 
 ### Local alignment of prefiltering sequences using `mmseqs align`
@@ -952,14 +952,13 @@ the representative with the most connections.
 Output File Formats
 -------------------
 
-### MMseqs Database Format
+### MMseqs2 Database Format
 
-Most MMseqs2 commands use the MMseqs database format 
-(https://github.com/soedinglab/ffindex_soedinglab). 
-The format is inspired by ffindex, which was developed by Andreas Hauser. 
+Most MMseqs2 commands consume and produce files in the MMseqs2 database format. 
+The format is inspired by ffindex (https://github.com/soedinglab/ffindex_soedinglab), which was developed by Andreas Hauser. 
 It avoids drastically slowing down the file system when millions of files would 
 need to be written or accessed, e.g. one file per query sequence 
-in a many-to-many sequence search. MMseqs databases hide these files from
+in a many-to-many sequence search. MMseqs2 databases hide these files from
 the file system by storing them in a single data file. The *data file* `<name>`
 contains the data records, i.e. the contents of the file, concatenated and separated
 by \0 characters. A second, *index file* `<name>.index` contains for 
@@ -990,16 +989,16 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 
 
 The MMseqs2 modules `createdb` and `createfasta` do the format
-conversion from fasta to the MMseqs database format. `createdb`
-generates an MMseqs database from a FASTA sequence database. It assigns
+conversion from FASTA to the MMseqs2 database format. `createdb`
+generates an MMseqs2 database from a FASTA sequence database. It assigns
 each sequence in the FASTA file sequentially a numerical id. Sequences
 that are longer than 32768 letters are split. `createfasta` converts an
-MMseqs database to a FASTA formatted text file: the sequence headers contain the 
+MMseqs2 database to a FASTA formatted text file: the sequence headers contain the 
 DB identifiers preceded by `>`, and the sequence is extracted from 
 the corresponding data record of the DB's data file.
 
 However, for fast access in very large databases it is advisable 
-to use the MMseqs database directly without converting it to FASTA 
+to use the MMseqs2 database directly without converting it to FASTA 
 format.
 
 ### Prefiltering format
@@ -1209,10 +1208,10 @@ The prefiltering results for very large databases can grow to
 considerable sizes (in the order of TB) of the disc space if very long
 result lists are allowed and no strict ungapped score threshold is set.
 As an example, an all-against-all prefiltering run on the 25 Mio
-seqeunces with `--max-seqs` 300 yielded prefiltering list with an
+sequences with `--max-seqs` 300 yielded prefiltering list with an
 average length of 150 and an output file size of 78 GB. One entry needs
 roughly 21 byte of space. To compute the worse case hard disk space
-usage `S` use the following formular. `N` is the Database sequence size
+usage `S` use the following formula. `N` is the Database sequence size
 L is `--max-seqs`.
 
 ```
@@ -1364,7 +1363,7 @@ available memory (assume that all machines have the same amount of
 memory). Make sure that MMseqs2 was compiled with MPI by using the
 `HAVE_MPI=1` flag
 (`cmake -DHAVE_MPI=1 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=. ..`).
-Our precomplied static version of MMseqs2 can not use MPI. To search
+Our precompiled static version of MMseqs2 can not use MPI. To search
 with multiple server just call the search and add the RUNNER variable.
 The TMP folder has to be shared between all nodes (e.g. NFS)
 
@@ -1382,7 +1381,7 @@ This section describes common questions.
 
 
 ### How to set the right alignment coverage to cluster 
-MMseqs has three modes to control the sequence length overlap "coverage": (1) bidirectional, (2) target coverage and (3) query coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
+MMseqs2 has three modes to control the sequence length overlap "coverage": (1) bidirectional, (2) target coverage and (3) query coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
 
  (1) With `--cov-mode 0 -c [0.0,1.0]` only sequences are clustered that have a sequence length overlap greater than X% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80% (`-c 0.8`). Default `--cluster-mode` is the greedy set cover.
 
@@ -1411,7 +1410,7 @@ The target coverage would be 6/6=100%
 The target coverage would be 6/10=60%
 
 
- (3) With `--cov-mode 2 -c [0.0,1.0]` (query-cov mode) only sequences are clustered that have a sequence length overlap greater than X% of the query sequence. The query cov mode can be used while searching e.g. to assure a certain level of coverage.
+ (3) With `--cov-mode 2 -c [0.0,1.0]` (query-cov mode) only sequences are clustered that have a sequence length overlap greater than X% of the query sequence. The query coverage mode can be used while searching e.g. to assure a certain level of coverage.
 
 For example:
 
@@ -1426,8 +1425,8 @@ The query coverage would be 6/10=60%
 The query coverage would be 6/6=100%
 
 
-### How is MMseqs computing the sequence identity
-There are two ways MMseqs can compute the sequence identity, both of which produce similar results: 
+### How does MMseqs2 compute the sequence identity
+MMseqs2 computes the sequence identity in two different ways:
 
  (1) When using `--alignment-mode 3` mmseqs2 will compute the number of identical aligned residues divided by the number of aligned columns including columns containing a gap in either sequence.
 
@@ -1440,7 +1439,7 @@ The score per column is a better measure of the degree of similarity than the ac
  
 ### How to restart a search or clustering workflow
 MMseqs checks if files are already computed in the `tmpDir` and skips already computed results. 
-To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognise the temporary files that should be deleted by their file ending `.[0-9]+`. 
+To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognize the temporary files that should be deleted by their file ending `.[0-9]+`. 
 
 If the job crashed while merging files they can be merged manually using ffindex_build (https://github.com/soedinglab/ffindex_soedinglab). For example, if the merge step of the alignment fails while using 56 threads then the result could be recovered by using the following command.
 
@@ -1465,10 +1464,8 @@ There is a chance that the best hit is not found but the chances are low. Prefil
 
 If any hit is good enough add the '--max-accept 1' option to gain a further speedup.
 
- 
-
-### How is MMseqs handling low complexity
-MMseqs uses reduces low complexity effects on the query and target database. 
+### How does MMseqs handle low complexity
+MMseqs2 uses tantan to reduces low complexity effects on the query and target database. 
 
 Query sequences are handled by an amino acid local compositional bias correction. In prefilter and alignment stages we apply a correction to substitution matrix scores assigning lower scores to the matches of amino acids that are overrepresented in the local sequence neighborhood. To switch the compositional bias correction on and off use `--comp-bias-corr`. 
 
@@ -1586,7 +1583,7 @@ Download the latest version of the PFAM in stockholm format:
 wget http://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.full.gz
 ```
 
-Convert stockholm MSAs to a FASTA formated MSA database.
+Convert stockholm MSAs to a FASTA formatted MSA database.
 
 ```
 mmseqs convertmsa Pfam-A.full.gz pfam_msa_db
@@ -1598,7 +1595,7 @@ To turn an MSA into a sequence profile, mmseqs2 needs to decide for each column 
 
 ```--match-mode 0``` (profile column assignment by first sequence in MSA), 
 
-which means match states are assigned by the first (master) sequence in the MSA: All columns where this master sequence has a residue will be turned into profile columns, all others will be ignored and the residues in them will be modelled as insertions relative to the sequence profile. 
+which means match states are assigned by the first (master) sequence in the MSA: All columns where this master sequence has a residue will be turned into profile columns, all others will be ignored and the residues in them will be modeled as insertions relative to the sequence profile. 
 
 This is risky for large Pfam MSAs in which the first sequence might be not very representative of the entire family. A better choice for Pfam is therefore
 
@@ -1662,7 +1659,7 @@ target database.
 
 Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. 
-1.0 fastest - 8.5 sensitive. The sensitivty between 8 to 8.5 should be as sensitive as BLAST. 
+1.0 fastest - 8.5 sensitive. The sensitivity between 8 to 8.5 should be as sensitive as BLAST. 
 For detailed explanation see section
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
@@ -1693,8 +1690,8 @@ prefiltering run time. For detailed explanation see section
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `--min-seq-id [float] list matches above this sequence identity [0.0:1.0] (default=0.0).`
-Read more about how MMseqs is computing sequence identity in section 
-[How is MMseqs computing the sequence identity](#how-is-mmseqs-computing-the-sequence-identity).
+Read more about how MMseqs2 computes sequence identity in section 
+[How does MMseqs2 compute the sequence identity](#how-does-mmseqs2-compute-the-sequence-identity).
 
 `--cov-mode [int] "0: coverage of query and target, 1: coverage of target [0:1] (default=0).`
 `-c [float] "list matches above this fraction of covered residues (see cov-mode) [0.0:1.0] (default=0.8).`
