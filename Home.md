@@ -631,7 +631,7 @@ clustering:
 
 #### Clustering criteria 
 
-MMseqs2/Linclust and Linclust has three main criteria to link two sequences by an edge: 
+MMseqs2/Linclust and Linclust has three main criteria, inferred by an local alignment, to link two sequences by an edge: 
 
 
 (1) a maximum E-value threshold (option `-e [0,∞[`) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library; 
