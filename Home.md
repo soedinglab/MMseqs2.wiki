@@ -61,16 +61,16 @@ Table of Contents
         - [Prefiltering module](#prefiltering-module)
             - [Memory Consumption](#memory-consumption)
             - [Runtime](#runtime)
-            - [Disc Space](#disc-space)
-            - [Important Options for Tuning the Memory, Runtime and Disc Space Usage](#important-options-for-tuning-the-memory-runtime-and-disc-space-usage)
+            - [Disk Space](#disk-space)
+            - [Important Options for Tuning the Memory, Runtime and Disk Space Usage](#important-options-for-tuning-the-memory-runtime-and-disk-space-usage)
         - [Alignment Module](#alignment-module)
             - [Memory Consumption](#memory-consumption)
             - [Runtime](#runtime)
-            - [Disc Space](#disc-space)
+            - [Disk Space](#disk-space)
         - [Clustering Module](#clustering-module)
             - [Memory Consumption](#memory-consumption)
             - [Runtime](#runtime)
-            - [Disc Space](#disc-space)
+            - [Disk Space](#disk-space)
         - [Workflows](#workflows)
     - [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
     - [Frequently Asked Questions](#frequently-asked-questions)
@@ -149,10 +149,10 @@ We offer an option for limiting the memory usage at the cost of longer
 runtimes. The database is split into chunks and the program only holds
 one chunk in memory at any time. For clustering large databases
 containing tens of millions of sequences, you should provide enough free
-disc space (~500 GB). In section 
+disk space (~500 GB). In section 
 [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), 
 we will discuss the runtime, memory
-and disc space consumption of MMseqs2 and how to reduce resource
+and disk space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
 ### Check system requirements
@@ -346,8 +346,8 @@ folder on a local drive.
     $ mkdir tmp
 
 Please ensure that in case of large input databases `tmp` provides
-enough free space. For the disc space requirements, see the section
-[Disc Space](#disc-space).
+enough free space. For disk space requirements, see the section
+[Disk Space](#disk-space).
 
 The alignment consists of two steps the `prefilter` and `alignment`. To
 run the search, type:
@@ -381,7 +381,7 @@ Then, generate a directory for tmp files:
     $ mkdir tmp
 
 Please ensure that in case of large input databases `tmp` provides
-enough free space. For the disc space requirements, see the section
+enough free space. For the disk space requirements, see the section
 [Disk space](#disk-space).
 
 Run the clustering of your database `DB` by executing the following
@@ -1159,7 +1159,7 @@ If none of the header supported could be detected than we extract everything fro
 Optimizing Sensitivity and Consumption of Resources
 ---------------------------------------------------
 
-This section discusses how to keep the run time, memory and disc space
+This section discusses how to keep the run time, memory and disk space
 consumption of MMseqs2 at reasonable values, while obtaining results
 with the highest possible sensitivity. These considerations are relevant
 if the size of your database exceeds several millions of sequences and
@@ -1169,7 +1169,7 @@ millions of sequences.
 ### Prefiltering module
 
 The prefiltering module can use a lot of resources (memory consumption,
-total runtime and disc space), if the parameters are not set
+total runtime and disk space), if the parameters are not set
 appropriately.
 
 #### Memory Consumption
@@ -1202,10 +1202,10 @@ from minutes in runtime to days by adjusting the sensitivity setting.
 Searching with 637000 protein sequences against 30 Mio Uniprot seqeunces
 took around 12 minutes on a 16 cores.
 
-#### Disc Space
+#### Disk Space
 
 The prefiltering results for very large databases can grow to
-considerable sizes (in the order of TB) of the disc space if very long
+considerable sizes (in the order of TB) of the disk space if very long
 result lists are allowed and no strict ungapped score threshold is set.
 As an example, an all-against-all prefiltering run on the 25 Mio
 sequences with `--max-seqs` 300 yielded prefiltering list with an
@@ -1218,7 +1218,7 @@ L is `--max-seqs`.
 S = (21 * N * L) byte
 ```
 
-#### Important Options for Tuning the Memory, Runtime and Disc Space Usage
+#### Important Options for Tuning the Memory, Runtime and Disk Space Usage
 
 -   The option `-s` controls the sensitivity in the MMseqs2 prefiltering
     module. The lower the sensitivity, the faster the prefiltering
@@ -1229,7 +1229,7 @@ S = (21 * N * L) byte
     millions of sequences), it is a good advice to keep this number at
     reasonable values (i.e. the default value 300). For considerably
     larger values of `--max-seqs`, the size of the output can be in the
-    range of several TB of disc space for databases containing tens of
+    range of several TB of disk space for databases containing tens of
     millions of sequences. Changing `--max-seqs` option has no effect on
     the run time but can degrade the sensitivity.
 
@@ -1274,12 +1274,12 @@ alignment module depends essentially on two parameters:
     default, `--max-rejected` is set to `INT_MAX`, i.e. all alignments
     until `--max-seqs` alignments are calculated.
 
-#### Disc Space
+#### Disk Space
 
 Since the alignment module takes the results of the prefiltering module
 as input, the size of the prefiltering module output is the point of
 reference. If alignments are calculated and written for all the
-prefiltering results, the disc space consumption is 1.75 times higher
+prefiltering results, the disk space consumption is 1.75 times higher
 than the prefiltering output size.
 
 ### Clustering Module
@@ -1319,7 +1319,7 @@ parameters:
 Clustering is the fastest step. It needs less than an hour for the
 clustering of the whole UniProtKB.
 
-#### Disc Space
+#### Disk Space
 
 Since only one record is written per cluster, the memory usage is a
 small fraction of the memory usage in the prefiltering and alignment
