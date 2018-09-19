@@ -1093,7 +1093,7 @@ The `resultsDB_clu.tsv` file follows the following format:
     ID4	ID4
     ID4	ID534
 
-All members of the clustering are listed line by line. The first column always contains the representative sequence, the second contains the cluster member.
+All members of the clustering are listed line by line. Each cluster is a consecutive block in the file. The first column always contains the representative sequence, the second contains the cluster member.
 For the example the cluster with the representative sequence ID1 contains four members it self and ID25, ID32, ID10.
 IDs are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
 
