@@ -56,6 +56,7 @@ Table of Contents
             - [Cluster TSV format](#cluster-tsv-format)
             - [Cluster FASTA-like format](#cluster-fasta-like-format)
             - [Extract representative sequence](#extract-representative-sequence)
+        - [Profile format](#profile-format)
         - [Identifier parsing](#identifier-parsing)
     - [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
         - [Prefiltering module](#prefiltering-module)
@@ -1135,6 +1136,32 @@ The resulting fasta will contain all representative sequences:
     MAGA....R
     >ID4
     MCAT...Q
+
+### Profile format
+The MMseqs2 internal profile format contains 23 values stored per position. The first 20 values are the linear probabilities without pseudo counts in the order `ACDEFGHIKLMNPQRSTVWY`. We compress the floats using the minifloat implementation with 5 mantissa and 3 exponent bits. Value 21, 22, 23 contains the query residue, consensus residue and the Neff value respectively. 
+
+Profiles can be transformed into a Blast like PSSM format with the following command.
+
+    mmseqs profile2pssm profileDB pssmFile
+
+There are three ways to use external PSSM in MMseqs2.
+
+#### Convert an result database into a profile 
+   
+All MMseqs2 result database (like clustering, alignment, prefitler results ...) can be transformed into profiles with the `result2profile` module.
+
+     mmseqs result2profile seqDB seqDB resultDB profileDB
+
+#### Convert an external MSA into a profile 
+MMseqs2 can compute profiles from MSAs with the `msa2profile` tool. It is possible to use MSAs in FASTA, A3M and CA3M format. In default the first sequence in the MSA is chosen as the query sequence. Gap columns in the query are discarded. But it is also possible to compute a consensus query sequence from the MSA by 
+
+If you want to use the Pfam database see [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam).
+
+     mmseqs msa2profile msaDB profileDB 
+
+     mmseqs convertprofiledb ...
+
+     
 
 ### Identifier parsing 
 MMseqs2 parses identifier from the fasta header when transforming a result DB into a flat file by using e.g. `createtsv`, `convertalis`, ...). 
