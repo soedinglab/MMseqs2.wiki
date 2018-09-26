@@ -597,7 +597,7 @@ The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence 
 
 MMseqs2 will provide a sorted (by E-value) list of best matches in `resultDB`. The best hit can be extracted with:
 
-    $ mmseqs filterdb queryDB targetDB resultDB bestResultDB --extract-lines 1
+    $ mmseqs filterdb resultDB bestResultDB --extract-lines 1
 
 The format of `resultDB` is the same as in [alignment format](#alignment-format) of the normal `search` workflow. The mapping workflow can also be used in [iterative-best-hit mode](#how-to-find-the-best-hit-the-fastest-way), where each query that does not find any match is searched with higher sensitivity again.
 
