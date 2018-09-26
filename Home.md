@@ -202,15 +202,15 @@ export PATH=$(pwd)/mmseqs/bin/:$PATH
 #### Mac
 If your computer supports AVX2 use:
 ```
-wget https://mmseqs.com/latest/mmseqs-osx-static_avx2.tar.gz
-tar xvzf mmseqs-osx-static_avx2.tar.gz
+wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz
+tar xvzf mmseqs-static_avx2.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 If your computer supports SSE4.1 use:
 ```
-wget https://mmseqs.com/latest/mmseqs-osx-static_sse41.tar.gz
-tar xvzf mmseqs-osx-static_sse41.tar.gz
+wget https://mmseqs.com/latest/mmseqs-static_sse41.tar.gz
+tar xvzf mmseqs-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
