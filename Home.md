@@ -178,10 +178,11 @@ The `mmseqs.bat` script will print a message if its run on an unsupported system
 
 Installation
 ------------
-MMseqs2 can be installed by downloading a statically compiled version, compiling the from source, using [Homebrew](https://github.com/Homebrew/brew) or [Docker](https://github.com/moby/moby).
+MMseqs2 can be installed by downloading a statically compiled version, compiling the from source, using [Homebrew](https://github.com/Homebrew/brew) or using [Docker](https://github.com/moby/moby).
 
+### MMseqs2 for Linux 
 
-### Install static Linux version
+#### Installing the static Linux version
 The following command will download the lastest MMseqs2 version, extract it and sets the `PATH` variable. 
 
 If your computer supports AVX2 use:
@@ -198,21 +199,36 @@ tar xvzf mmseqs-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
+#### Installing with Linuxbrew
 Alternatively, you can use [Linuxbrew](https://github.com/Linuxbrew/brew) for installation:
 ```
 brew install mmseqs2
 ```
 
+#### Compile from source 
+Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.6 or higher) and `cmake` (3.0 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
+
+```
+git clone https://github.com/soedinglab/MMseqs2.git
+cd MMseqs2
+mkdir build
+cd build
+cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+make
+make install 
+export PATH=$(pwd)/bin/:$PATH
+```
 
 
-### Install static Max OSX version
+### MMseqs2 for Mac OSX
 
-#### Install with Homebrew
+#### Install static Max OSX version
+
 You can install the latest stable version of MMseqs2 for Mac OS with [Homebrew](https://github.com/Homebrew/brew) by executing
 ```
 brew install mmseqs2
 ```
-MMseqs2 built from the latest git commit, can be installed with the following command:
+The MMseqs2 built from the latest git commit can be installed with the following command:
 ```
 brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
 ```
@@ -233,39 +249,25 @@ tar xvzf mmseqs-osx-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-### Install static Windows version (preview)
-
-The latest version is always available on:
-```
-https://mmseqs.com/latest/mmseqs-win64.zip
-```
-
-Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please always keep the `mmseqs.bat` script one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
-
-The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
-
-### Compile from source under Linux
-Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.6 or higher) and `cmake` (3.0 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
-
-```
-git clone https://github.com/soedinglab/MMseqs2.git
-cd MMseqs2
-mkdir build
-cd build
-cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
-make
-make install 
-export PATH=$(pwd)/bin/:$PATH
-```
-
 ### Compile from source under Mac OSX
 :exclamation: Please install the `gcc@7 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
-
 ```
 CXX="$(brew --prefix)/bin/g++-7" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
-### Compile from source under Windows
+
+### MMseqs2 under Windows (preview)
+
+#### Install static Windows version
+The latest version is always available on:
+```
+https://mmseqs.com/latest/mmseqs-win64.zip
+```
+Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please always keep the `mmseqs.bat` script one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
+
+The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
+
+#### Compile from source under Windows
 The windows build process is more involved due to MMseqs2's dependency on an installed shell. We use the Cygwin environment and Busybox to provide all necessary dependencies and bundle them all together. If you want to compile MMseqs2 on your own, install the following packages from Cygwin:
 ```
 bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
