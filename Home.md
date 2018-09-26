@@ -200,19 +200,23 @@ export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 #### Mac
-If you do not have wget installed, install it with homebrew (https://brew.sh) using "brew install wget".
+You can install the newest release of mmseqs2 using homebrew (https://brew.sh) with 
+```
+brew install mmseqs2
+```
+
+Alternatively, you can install the newest commit using our statically compiled binaries. (If you do not have wget installed, install it with homebrew using "brew install wget".)
 
 If your computer supports AVX2 use:
 ```
-wget https://mmseqs.com/latest/mmseqs-static-osx_avx2.tar.gz
-tar xvzf mmseqs-static-osx_avx2.tar.gz
+wget https://mmseqs.com/latest/mmseqs-osx-static_avx2.tar.gz
+tar xvzf mmseqs-osx-static_avx2.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
-
 If your computer supports SSE4.1 use:
 ```
-wget https://mmseqs.com/latest/mmseqs-static-osx_sse41.tar.gz
-tar xvzf mmseqs-static-osx_sse41.tar.gz
+wget https://mmseqs.com/latest/mmseqs-osx-static_sse41.tar.gz
+tar xvzf mmseqs-osx-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
