@@ -182,9 +182,8 @@ MMseqs2 can be installed by downloading a statically compiled version, compiling
 
 
 ### Install static Linux version
-The following command will download the lastest MMseqs2 version, extract it and set the `PATH` variable. 
+The following command will download the lastest MMseqs2 version, extract it and sets the `PATH` variable. 
 
-#### Linux
 If your computer supports AVX2 use:
 ```
 wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz 
@@ -199,13 +198,27 @@ tar xvzf mmseqs-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-#### Mac
-You can install the newest release of mmseqs2 using homebrew (https://brew.sh) with 
+Alternatively, you can use [Linuxbrew](https://github.com/Linuxbrew/brew) for installation:
 ```
 brew install mmseqs2
 ```
 
-Alternatively, you can install the newest commit using our statically compiled binaries. (If you do not have wget installed, install it with homebrew using "brew install wget".)
+
+
+### Install static Max OSX version
+
+#### Install with Homebrew
+You can install the latest stable version of MMseqs2 for Mac OS with [Homebrew](https://github.com/Homebrew/brew) by executing
+```
+brew install mmseqs2
+```
+MMseqs2 built from the latest git commit, can be installed with the following command:
+```
+brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
+```
+This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
+
+Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have wget installed, install it with homebrew using "brew install wget".)
 
 If your computer supports AVX2 use:
 ```
@@ -220,7 +233,7 @@ tar xvzf mmseqs-osx-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-#### Windows (preview)
+### Install static Windows version (preview)
 
 The latest version is always available on:
 ```
@@ -231,7 +244,7 @@ Download and unzip it at a convenient location. Inside you will find the `mmseqs
 
 The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
 
-### Compile from source
+### Compile from source under Linux
 Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.6 or higher) and `cmake` (3.0 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
 
 ```
@@ -245,34 +258,20 @@ make install
 export PATH=$(pwd)/bin/:$PATH
 ```
 
-:exclamation: On MacOS, please install the `gcc@7 zlib bzip2 vim cmake` packages from Homebrew, if you want to compile MMseqs2. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
+### Compile from source under Mac OSX
+:exclamation: Please install the `gcc@7 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
 
 ```
 CXX="$(brew --prefix)/bin/g++-7" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
-#### Windows
+### Compile from source under Windows
 The windows build process is more involved due to MMseqs2's dependency on an installed shell. We use the Cygwin environment and Busybox to provide all necessary dependencies and bundle them all together. If you want to compile MMseqs2 on your own, install the following packages from Cygwin:
-
 ```
 bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
 ```
-
 Afterwards, use a workflow similar to the `util/build_windows.sh` script to build MMseqs2 on Windows.
 
-### Install with Homebrew
-You can install the latest stable version of MMseqs2 for Mac OS through [Homebrew](https://github.com/Homebrew/brew) by executing the following:
-
-```
-brew install mmseqs2
-```
-
-MMseqs2 built from the latest git commit, can be installed with the following command:
-```
-brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
-```
-
-This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). This will also work for [Linuxbrew](https://github.com/Linuxbrew/brew).
 
 ### Use the Docker image
 You can pull the official docker image by running:
