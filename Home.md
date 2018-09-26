@@ -200,6 +200,8 @@ export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 #### Mac
+If you do not have wget installed, install it with homebrew (https://brew.sh) using "brew install wget".
+
 If your computer supports AVX2 use:
 ```
 wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz
