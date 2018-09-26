@@ -156,25 +156,23 @@ we will discuss the runtime, memory
 and disk space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
-### Check system requirements
-
 To check if MMseqs2 supports your system execute the following commands, depending on your operating system:
-#### Linux
+#### Check system requirements under Linux
 ```
 [[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
 cat /proc/cpuinfo | grep -c sse4_1 > /dev/null && echo "SSE4.1 Supported" || echo "SSE4.1 Unsupported"
 cat /proc/cpuinfo | grep -c avx2 > /dev/null && echo "AVX2 Supported" || echo "AVX2 Unsupported"
 ```
 
-#### MacOS
+#### Check system requirements under MacOS
 ```
 [[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
 sysctl -a | grep machdep.cpu.features | grep -c SSE4.1 > /dev/null && echo "SSE4.1 Supported" || echo "SSE4.1 Unsupported"
 sysctl -a | grep machdep.cpu.leaf7_features | grep -c AVX2 > /dev/null && echo "AVX2 Supported" || echo "AVX2 Unsupported"
 ```
 
-#### Windows
-The `mmseqs.bat` script will print a message if its run on an unsupported system. On a supported system, it will execute the correct MMseqs2 version and forward all parameters.
+#### Check system requirements under Windows
+The `mmseqs.bat` script will print a message if it is run on an unsupported system. On a supported system, it will execute the correct MMseqs2 version and forward all parameters.
 
 Installation
 ------------
