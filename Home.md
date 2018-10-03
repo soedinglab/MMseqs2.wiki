@@ -1677,7 +1677,7 @@ which turns all columns with at least 50% residues (non-gaps) to profile columns
 
 We compute sequence profiles from the FASTA MSAs using 
 ```
-mmseqs msa2profile pfam_msa pfam_profile --match-mode 1
+mmseqs msa2profile pfam_msa_db pfam_profile --match-mode 1
 ```
 
 Precompute mmseqs index table (not required for a single search run).
