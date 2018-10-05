@@ -1101,7 +1101,7 @@ tframe      Target frame (-3 to +3)
 mismatch    Number of mismatches
 qcov        Fraction of query sequence covered by alignment
 tcov        Fraction of target sequence covered by alignment
-
+empty       Dash column '-'
 
 ### Clustering format
 
