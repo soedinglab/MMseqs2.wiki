@@ -51,7 +51,7 @@ Table of Contents
         - [MMseqs Database Format](#mmseqs-database-format)
         - [Prefiltering format](#prefiltering-format)
         - [Alignment format](#alignment-format)
-            - [Custom alignment format using convertalis](#custom-alignment-format-using-convertalis)
+            - [Custom alignment format with convertalis](#custom-alignment-format-with-convertalis)
         - [Clustering format](#clustering-format)
             - [Internal cluster format](#internal-cluster-format)
             - [Cluster TSV format](#cluster-tsv-format)
@@ -1064,44 +1064,48 @@ total length 373, the alignment string is 10M5I53M3I118M1D166M.
 
 #### Custom alignment format with convertalis
 
-The alignment result can be converted by the `convertalis` module.
+An alignment result database can be converted into human readable format with the `convertalis` module.
    
     mmseqs convertalis queryDB targetDB alnRes alnRes.tab 
- 
-The option `--format-output` can be used to define a custom output. 
 
-E.g. the format string `--format-output "query target evalue qaln taln"` prints the query and target identifier e-value and alignments. 
+By default (`--format-mode 0`), `alnRes.tab` will contain alignment result in a BLAST tabular result (comparable to `-m 8` `-outfmt 6`) with 12 columns: (1,2)
+identifiers for query and target sequences/profiles, (3) sequence identity, (4) alignment
+length, (5) number of mismatches, (6) number of gap openings, (7-8, 9-10)
+domain start and end-position in query and in target, (11) E-value,
+and (12) bit score.
+
+The option `--format-output` defines a custom output format. For example, the format string `--format-output "query target evalue qaln taln"` prints the query and target identifiers, e-value of the alignment and the alignments. 
 
 The following field are supported
 
-query       Query sequence identifier 
-target      Target sequence identifier
-evalue      E-value
-gapopen     Number of gap opens
-pident      Percentage of identical matches
-nident      Number of identical matches
-qstart      1-based alignment start position in query sequence
-qend        1-based alignment end position in query sequence
-qlen        Query sequence length
-tstart      1-based alignment start position in target sequence
-tend        1-based alignment end position in target sequence
-tlen        Target sequence length
-alnlen      Alignment length (number of aligned columns)
-raw         Raw alignment score
-bits        Bit score
-cigar       Alignment as string M=letter pair, D=delete (gap in query), I=insert (gap in target)
-qseq        Query sequence 
-tseq        Target sequence
-qaln        Aligned query sequence with gaps
-taln        Aligned target sequence with gaps
-qheader     Header of Query sequence
-theader     Header of Target sequence
-qframe      Query frame (-3 to +3)
-tframe      Target frame (-3 to +3)
-mismatch    Number of mismatches
-qcov        Fraction of query sequence covered by alignment
-tcov        Fraction of target sequence covered by alignment
-empty       Dash column '-'
+* **query**       Query sequence identifier 
+* **target**      Target sequence identifier
+* **evalue**      E-value
+* **gapopen**     Number of gap opens
+* **pident**      Percentage of identical matches
+* **nident**      Number of identical matches
+* **qstart**      1-indexed alignment start position in query sequence
+* **qend**        1-indexed alignment end position in query sequence
+* **qlen**        Query sequence length
+* **tstart**      1-indexed alignment start position in target sequence
+* **tend**        1-indexed alignment end position in target sequence
+* **tlen**        Target sequence length
+* **alnlen**      Alignment length (number of aligned columns)
+* **raw**         Raw alignment score
+* **bits**        Bit score
+* **cigar**       Alignment as string. Each position contains either M (match), D (deletion, gap in query), or I (Insertion, gap in target)
+* **qseq**        Query sequence 
+* **tseq**        Target sequence
+* **qaln**        Aligned query sequence with gaps
+* **taln**        Aligned target sequence with gaps
+* **qheader**     Header of Query sequence
+* **theader**     Header of Target sequence
+* **qframe**      Query frame (-3 to +3)
+* **tframe**      Target frame (-3 to +3)
+* **mismatch**    Number of mismatches
+* **qcov**        Fraction of query sequence covered by alignment
+* **tcov**        Fraction of target sequence covered by alignment
+* **empty**       Dash column '-'
 
 ### Clustering format
 
