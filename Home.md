@@ -1074,7 +1074,7 @@ length, (5) number of mismatches, (6) number of gap openings, (7-8, 9-10)
 domain start and end-position in query and in target, (11) E-value,
 and (12) bit score.
 
-The option `--format-output` defines a custom output format. For example, the format string `--format-output "query target evalue qaln taln"` prints the query and target identifiers, e-value of the alignment and the alignments. 
+The option `--format-output` defines a custom output format. For example, the format string `--format-output "query,target,evalue,qaln,taln"` prints the query and target identifiers, e-value of the alignment and the alignments. 
 
 The following field are supported
 
