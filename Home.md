@@ -1043,10 +1043,10 @@ Here, `targetID` is the database identifier of the matched sequence,
 is the sequence identity [0:1], `eVal` is the e-value of the match,
 `qStart` is the start position of the alignment in the query, 
 `qEnd` is the end position of the alignment in the query, 
-`tStart` and `tEnd` are the start and end positions in the target (i.e. the database sequence), `
+`tStart` and `tEnd` are the start and end positions in the target (i.e. the database sequence), 
 `tLen` is the target sequence length,
 the optional `alnCigar` string encodes the alignment in compressed format and is
-only included in the results if option `-a` was used in mmseqs2 search. The numbers preceding
+only included in the results if the option `-a` was used in MMseqs2 search. The numbers preceding
 the three letters M, I, and D give the number of match positions in a block aligned without gaps, 
 the number of insertions and of deletions, respectively. 
 
