@@ -757,6 +757,10 @@ The LCA implementation is based on the Go implementation of [blast2lca](https://
 
 #### Prerequisites
 
+MMseqs2 needs the NCBI taxonomy information (merged.dmp, names.dmp, nodes.dmp) and a mapping from sequences to the taxonomic identifier (targetDB_mapping).
+
+Here is an example how to build a database for the Uniprot step by step.
+
 The taxonomy workflow requires the NCBI taxonomy [taxdump.tar.gz](ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz). It is available on the NCBI FTP server:
 
 ```
@@ -778,9 +782,10 @@ mmseqs createdb target.fasta targetDB
 # The targetDB.lookup file should be in the following format:
 # numeric-db-id tab-character UniProt-Accession (e.g. Q6GZX4)
 
-# UniRef has a prefixed accession (e.g. UniRef100_Q6GZX4)
+# Any database with valid Uniprot identifier, contained in the Uniportkb, can be used (e.g. UniRef100_Q6GZX4)
 # Remove this prefix first:
-# sed -i 's|UniRef100_||g' targetDB.lookup
+# sed -i 's|UniRef100_||g' targetDB.lookup 
+# Uniclust should be support without any operation
 
 # Download the latest UniProt Knowledgebase:
 wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz
@@ -796,7 +801,12 @@ tr -d '\000' < targetDB.mapping_OX_pref > targetDB.tsv_tmp
 
 # Cleanup: taxon format:  "NCBI_TaxID=418404 {ECO:0000313|EMBL:AHX25609.1};"
 # Only the numerical identifier "418404" is required.
-awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetDB.tsv
+awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetDB_mapping
+
+# set softlinks to needed NCBI tax data
+cp ncbi-taxdump/names.dmp targetDB_names.dmp
+cp ncbi-taxdump/nodes.dmp targetDB_nodes.dmp
+cp ncbi-taxdump/merged.dmp targetDB_merged.dmp
 ``` 
 
 The `convertkb` module extracts either all or the chosen UniProt Knowledgebase line types into separate databases, which are indexed by their UniProt accession. By providing a tab separated mapping file between target database identifiers and UniProt accessions, a database of UniProt Knowledgebase entries, indexed by their target database identifiers, can be created. This database is then transformed into a tsv file. 
@@ -806,7 +816,7 @@ The `convertkb` module extracts either all or the chosen UniProt Knowledgebase l
 Once the prerequisites are generated, the taxonomy classification can be executed:
 
 ```
-mmseqs taxonomy queryDB targetDB targetDB.tsv ncbi-taxdump queryLcaDB tmp
+mmseqs taxonomy queryDB targetDB resultLcaDB tmp
 mmseqs createtsv queryDB queryLcaDB queryLca.tsv
 ```
 
