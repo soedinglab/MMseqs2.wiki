@@ -758,65 +758,81 @@ The LCA implementation is based on the Go implementation of [blast2lca](https://
 #### Prerequisites
 
 MMseqs2 needs the NCBI taxonomy information (merged.dmp, names.dmp, nodes.dmp) and a mapping from sequences to the taxonomic identifier (targetDB_mapping).
+The program will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `sequenceDB` to NCBI taxonomic identifier. 
 
-Here is an example how to build a database for the Uniprot step by step.
 
-The taxonomy workflow requires the NCBI taxonomy [taxdump.tar.gz](ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz). It is available on the NCBI FTP server:
+    $ mmseqs sequence.fasta sequenceDB
+    $ mmseqs createtaxdb sequenceDB tmp
+
+`createtaxdb` currently just supports Uniprot identifier. If sequences without Uniprot identifier are used than the mapping must be created manually. See next section.
+ 
+##### Manually Annotate a sequence database with taxonomic information
+Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
+
+As a first step turn the FAST[A/Q] file into a mmseqs sequence database using `createdb`
+```
+# Turn the sequences into a MMseqs2 database (this also creates sequenceDB.lookup)
+# Skip this step if you already created a database
+mmseqs createdb sequence.fasta sequenceDB
+```
+
+
+`createdb` produces a tab-separated sequenceDB.lookup file that contains numeric-db-id, Accession (e.g. Uniprot Accession Q6GZX4) and File. 
+
+```
+0 Q6GZX4  0
+1 Q6GZX3  0
+2 Q197F8  0
+3 P0A031  0
+4 Q197F7  0
+```
+
+As next step, we create a tab-separated mapping with every target database identifier mapped to a NCBI taxon identifier.
+The mapping file should be in the format `Accession numeric-ncbi-tax-id`.
+```
+Q6GZX4    654924
+Q6GZX3    654924
+Q197F8    345201
+Q197F7    345201
+```
+
+Here is an example how to transform an Uniprot mapping file into the tab-separated mapping file.
+
+```
+# The taxidmapping file should be in the format 
+# Accession numeric-ncbi-tax-id
+# Q6GZX4    654924
+# Q6GZX3    654924
+# Q197F8    345201
+# Q197F7    345201
+
+# e.g. download the uniprot mapping file and convert it to the taxidmapping mapping format
+URL="ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/idmapping/idmapping.dat.gz"
+wget -nv -O - "$URL" | zcat | awk '$2 == "NCBI_TaxID" {print $1"\t"$3 }' > taxidmapping
+```
+
+We need the NCBI taxonomy [taxdump.tar.gz](ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz). It is available on the NCBI FTP server:
 
 ```
 mkdir ncbi-taxdump && cd ncbi-taxdump
 wget ftp://ftp.ncbi.nih.gov/pub/taxonomy/taxdump.tar.gz
 tar xzvf taxdump.tar.gz
-cd ..
+cd -
 ```
 
-Provide the path to the extraction location in the `mmseqs taxonomy` call as the ` <i:NcbiTaxdmpDir>` parameter.
-
-The workflow further requires a tab-separated mapping `<i:targetTaxonMapping>` with every target database identifier mapped to a NCBI taxon identifier. The `convertkb` module can generate this mapping for any database with UniProt accessions, such as the Uniclust, UniRef, and the UniProt itself:
+As a final step we can now use `createtaxdb` to annotate our sequence database.
 
 ```
-# Turn the target sequences into a MMseqs2 database (this also creates targetDB.lookup)
-# Skip this step if you already created a database
-mmseqs createdb target.fasta targetDB
-
-# The targetDB.lookup file should be in the following format:
-# numeric-db-id tab-character UniProt-Accession (e.g. Q6GZX4)
-
-# Any database with valid Uniprot identifier, contained in the Uniportkb, can be used (e.g. UniRef100_Q6GZX4)
-# Remove this prefix first:
-# sed -i 's|UniRef100_||g' targetDB.lookup 
-# Uniclust should be support without any operation
-
-# Download the latest UniProt Knowledgebase:
-wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz
-wget ftp://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz
-cat uniprot_sprot.dat.gz uniprot_trembl.dat.gz > uniprot_sprot_trembl.dat.gz
-
-# Generate annotation mapping DB (target DB IDs to NCBI taxa, line type OX)
-mmseqs convertkb uniprot_sprot_trembl.dat.gz targetDB.mapping --kb-columns OX --mapping-file targetDB.lookup
-
-# Reformat targetDB.mapping_OX DB into tsv file
-mmseqs prefixid targetDB.mapping_OX targetDB.mapping_OX_pref
-tr -d '\000' < targetDB.mapping_OX_pref > targetDB.tsv_tmp
-
-# Cleanup: taxon format:  "NCBI_TaxID=418404 {ECO:0000313|EMBL:AHX25609.1};"
-# Only the numerical identifier "418404" is required.
-awk '{match($2, /=([^ ;]+)/, a); print $1"\t"a[1]; }' targetDB.tsv_tmp > targetDB_mapping
-
-# set softlinks to needed NCBI tax data
-cp ncbi-taxdump/names.dmp targetDB_names.dmp
-cp ncbi-taxdump/nodes.dmp targetDB_nodes.dmp
-cp ncbi-taxdump/merged.dmp targetDB_merged.dmp
+# now we can use createtaxdb with our own mapping.
+mmseqs createtaxdb sequenceDB taxidmapping ncbi-taxdump tmp  
 ``` 
-
-The `convertkb` module extracts either all or the chosen UniProt Knowledgebase line types into separate databases, which are indexed by their UniProt accession. By providing a tab separated mapping file between target database identifiers and UniProt accessions, a database of UniProt Knowledgebase entries, indexed by their target database identifiers, can be created. This database is then transformed into a tsv file. 
 
 #### Classification
 
 Once the prerequisites are generated, the taxonomy classification can be executed:
 
 ```
-mmseqs taxonomy queryDB targetDB resultLcaDB tmp
+mmseqs taxonomy queryDB targetDB taxonomyResult tmp
 mmseqs createtsv queryDB queryLcaDB queryLca.tsv
 ```
 
