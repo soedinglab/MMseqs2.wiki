@@ -777,7 +777,7 @@ mmseqs createdb sequence.fasta sequenceDB
 ```
 
 
-`createdb` produces a tab-separated sequenceDB.lookup file that contains numeric-db-id, Accession (e.g. Uniprot Accession Q6GZX4) and File. 
+`createdb` produces a tab-separated sequenceDB.lookup file that contains numeric-db-id, Accession (e.g. Uniprot Accession Q6GZX4) and File. IDs are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).
 
 ```
 0 Q6GZX4  0
