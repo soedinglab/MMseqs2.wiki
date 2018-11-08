@@ -541,7 +541,7 @@ as input in the next search iteration.
     $ mmseqs search queryDB targetDB outDB tmp --num-iterations 2
 
 This workflow combines the prefiltering and alignment modules into a
-fast and sensitive batch protein sequence search that compares all
+fast and sensitive batch sequence search that compares all
 sequences in the query database with all sequences in the target
 database.
 
@@ -674,7 +674,7 @@ Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
-All clustering modes transforms the alignment results into an undirected graph. In this graph notation, the verticies represents the proteins, which are connected by an edge. An edge between proteins are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
+All clustering modes transforms the alignment results into an undirected graph. In this graph notation, the verticies represents the sequences, which are connected by an edge. An edge between sequences are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
 
 Greedy Set cover (`--cluster-mode 0`) algorithm is an approximation for the NP-complete optimization problem called set cover. 
 
@@ -875,7 +875,7 @@ can again be identical. In this case, the prefiltering program call is:
 
     $ mmseqs prefilter queryDB targetDB resultDB_pref 
 
-MMseqs2 can handle profiles or protein sequences as input for the
+MMseqs2 can handle profiles or protein/nucleotide sequences as input for the
 `queryDB`.
 
 ![Prefilter](images/mmseqs2-prefilter.png)
@@ -974,7 +974,7 @@ next cluster is chosen from the remaining sequences.
 
 The third clustering algorithm is the connected component algorithm.
 This algorithm uses the transitivity of the relations to form larger
-clusters with more remote homologies. This algorithm adds all proteins
+clusters with more remote homologies. This algorithm adds all sequences
 to a cluster, that are reachable in a breadth first search starting at
 the representative with the most connections.
 
