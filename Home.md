@@ -33,9 +33,9 @@ MMseqs2 can be used by compiling from source, downloading a statically compiled 
      # latest versions
      brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
      # static build sse4.1
-     wget https://mmseqs.com/latest/mmseqs-static_sse41.tar.gz; tar -xvfz mmseqs-static_sse41.tar.gz; export PATH=$(pwd)/mmseqs2/bin/:$PATH
+     wget https://mmseqs.com/latest/mmseqs-static_sse41.tar.gz; tar xvfz mmseqs-static_sse41.tar.gz; export PATH=$(pwd)/mmseqs2/bin/:$PATH
      # static build AVX2
-     wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz; tar -xvfz mmseqs-static_avx2.tar.gz; export PATH=$(pwd)/mmseqs2/bin/:$PATH
+     wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz; tar xvfz mmseqs-static_avx2.tar.gz; export PATH=$(pwd)/mmseqs2/bin/:$PATH
 
 The AVX2 version is faster than SSE4.1, check if AVX2 is supported by executing `cat /proc/cpuinfo | grep avx2` on Linux and `sysctl -a | grep machdep.cpu.leaf7_features | grep AVX2` on MacOS).
 We also provide static binaries for MacOS and Windows at [mmseqs.com/latest](https://mmseqs.com/latest).
