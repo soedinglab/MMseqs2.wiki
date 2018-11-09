@@ -764,7 +764,22 @@ The program will download the Uniprot taxMappingFile and ncbi-taxdump and map th
     $ mmseqs sequence.fasta sequenceDB
     $ mmseqs createtaxdb sequenceDB tmp
 
-`createtaxdb` currently just supports Uniprot identifier. If sequences without Uniprot identifier are used than the mapping must be created manually. See next section.
+`createtaxdb` currently just supports Uniprot identifier. If sequences without Uniprot identifier are used than the mapping must be created manually. See next section 
+[Manually Annotate a sequence database with taxonomic information](#manually-annotate-a-sequence-database-with-taxonomic-information)
+
+#### Classification
+
+Once the prerequisites are generated, the taxonomy classification can be executed:
+
+```
+mmseqs taxonomy queryDB targetDB taxonomyResult tmp
+mmseqs createtsv queryDB queryLcaDB queryLca.tsv
+```
+
+Each line of the result file `queryLca.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
+
+The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
+
  
 ##### Manually Annotate a sequence database with taxonomic information
 Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
@@ -826,19 +841,6 @@ As a final step we can now use `createtaxdb` to annotate our sequence database.
 # now we can use createtaxdb with our own mapping.
 mmseqs createtaxdb sequenceDB taxidmapping ncbi-taxdump tmp  
 ``` 
-
-#### Classification
-
-Once the prerequisites are generated, the taxonomy classification can be executed:
-
-```
-mmseqs taxonomy queryDB targetDB taxonomyResult tmp
-mmseqs createtsv queryDB queryLcaDB queryLca.tsv
-```
-
-Each line of the result file `queryLca.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
-
-The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
 Description of Core Modules
 ---------------------------
