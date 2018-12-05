@@ -1743,11 +1743,7 @@ Now we should be able to use the internal clustering (greedy incremental, connec
     mmseqs clust sequence result clu
 
 ### What is the difference between the map and search workflow 
-The `map` and `search` workflow both call the search workflow. The only difference are the default parameters and alignment strategy `map`. `map` is used for high identities. Since mapping is a technical task and does not really need to measure homology therefore we turned of compositional bias correction, we do not mask, search with low sensitivity `-s 2` and we align only ungapped. The search uses a gapped alignment, compositional bias correction and masking. 
-
-
-
-
+The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of an technical task rather than measuring homology. Therefore we turned of compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
 
 Workflow Control Parameters
 -----------------------
