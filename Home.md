@@ -90,6 +90,7 @@ Table of Contents
         - [How to create a HHblits database](#how-to-create-a-hhblits-database)
         - [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
         - [How to cluster a graph given as tsv or m8 file](#how-to-cluster-a-graph-given-as-tsv-or-m8-file)
+        - [What is the difference between the map and search workflow](#what-is-the-difference-between-the-map-and-search-workflow)
     - [Workflow Control Parameters](#workflow-control-parameters)
         - [Search Workflow](#search-workflow)
         - [Clustering Workflow](#clustering-workflow)
@@ -1740,6 +1741,10 @@ It is possible to transform an external TSV in m8 format (BLAST tab) into an res
 Now we should be able to use the internal clustering (greedy incremental, connected component, set cover) algorithm of MMseqs2 
 
     mmseqs clust sequence result clu
+
+### What is the difference between the map and search workflow 
+The `map` and `search` workflow both call the search workflow. The only difference are the default parameters and alignment strategy `map`. `map` is used for high identities. Since mapping is a technical task and does not really need to measure homology therefore we turned of compositional bias correction, we do not mask, search with low sensitivity `-s 2` and we align only ungapped. The search uses a gapped alignment, compositional bias correction and masking. 
+
 
 
 
