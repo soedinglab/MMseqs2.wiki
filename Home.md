@@ -10,14 +10,23 @@ Table of Contents
             - [Linux](#linux)
             - [MacOS](#macos)
             - [Windows](#windows)
+
+#### Install the static Max OSX version
+#### Compile from source under Mac OSX
+### Install the Docker image
+### Set up the BASH command completion 
     - [Installation](#installation)
-        - [Install static Linux version](#install-static-linux-version)
-            - [Linux](#linux)
-            - [Mac](#mac)
-            - [Windows (preview)](#windows-preview)
-        - [Compile from source](#compile-from-source)
-            - [Windows](#windows)
-        - [Install with Homebrew](#install-with-homebrew)
+        - [Install MMseqs2 for Linux](#install-for-Linux)
+            - [Install with Linuxbrew](#install-with-linuxbrew)
+            - [Install static Linux version](#install-static-linux-version)
+            - [Compile from source ](#linux-from-source)
+        - [Install MMseqs2 for Mac OSX](#install-for-osx)
+            - [Install with homebrew](#install-with-homebrew)
+            - [Install the static Max OSX version](#install-static-osw-version)
+            - [Compile from source under Mac OSX](#osx-from-source)
+        - [Install MMseqs2 for Windows](#install-for-Windows)
+            - [Install the static Windows/cygwin version](#install-static-windows-version)
+            - [Compile from source under Windows](#windows-from-source)
         - [Use the Docker image](#use-the-docker-image)
         - [Use the BASH command completion](#use-the-bash-command-completion)
     - [Getting Started](#getting-started)
@@ -178,12 +187,32 @@ The `mmseqs.bat` script will print a message if it is run on an unsupported syst
 
 Installation
 ------------
-MMseqs2 can be installed by downloading a statically compiled version, compiling the from source, using [Homebrew](https://github.com/Homebrew/brew) or using [Docker](https://github.com/moby/moby).
+MMseqs2 can be installed for Linux, Max OSX, or Windows by\\
+(1) downloading a statically compiled version (see below),\\
+(2) compiling the from source (see below), \\
+(3) using [Homebrew](https://github.com/Homebrew/brew) (for Max OSX) or [Linuxbrew](https://github.com/Linuxbrew/brew) 
+```
+brew install mmseqs2
+```
+(4) using bioconda
+```
+conda install -c biocore mmseqs2
+```
+(5) or using [Docker](https://github.com/moby/moby).
+```
+docker pull soedinglab/mmseqs2 
+```
 
 ### Install MMseqs2 for Linux 
 
+#### Install with Linuxbrew
+You can use [Linuxbrew](https://github.com/Linuxbrew/brew) for installation:
+```
+brew install mmseqs2
+```
+
 #### Install the static Linux version
-The following command will download the lastest MMseqs2 version, extract it and sets the `PATH` variable. 
+The following commands will download the lastest MMseqs2 version, extract it and sets the `PATH` variable. 
 
 If your computer supports AVX2 use:
 ```
@@ -197,12 +226,6 @@ If your computer supports SSE4.1 use:
 wget https://mmseqs.com/latest/mmseqs-static_sse41.tar.gz 
 tar xvzf mmseqs-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
-```
-
-#### Install with Linuxbrew
-Alternatively, you can use [Linuxbrew](https://github.com/Linuxbrew/brew) for installation:
-```
-brew install mmseqs2
 ```
 
 #### Compile from source 
@@ -221,7 +244,7 @@ export PATH=$(pwd)/bin/:$PATH
 
 ### Install MMseqs2 for Mac OSX
 
-#### Install the static Max OSX version
+#### Install with homebrew
 
 You can install the latest stable version of MMseqs2 for Mac OS with [Homebrew](https://github.com/Homebrew/brew) by executing
 ```
@@ -233,6 +256,7 @@ brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula
 ```
 This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
 
+#### Download the static Mac OSX version 
 Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have wget installed, install it with homebrew using "brew install wget".)
 
 If your computer supports AVX2, use:
