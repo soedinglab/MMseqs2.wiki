@@ -182,9 +182,12 @@ The `mmseqs.bat` script will print a message if it is run on an unsupported syst
 
 Installation
 ------------
-MMseqs2 can be installed for Linux, Max OSX, or Windows by\\
-(1) downloading a statically compiled version (see below),\\
-(2) compiling the from source (see below), \\
+MMseqs2 can be installed for Linux, Max OSX, or Windows by
+
+(1) downloading a statically compiled version (see below),
+
+(2) compiling the from source (see below), 
+
 (3) using [Homebrew](https://github.com/Homebrew/brew) (for Max OSX) or [Linuxbrew](https://github.com/Linuxbrew/brew) 
 ```
 brew install mmseqs2
