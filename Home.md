@@ -11,7 +11,7 @@ Table of Contents
             - [MacOS](#macos)
             - [Windows](#windows)
     - [Installation](#installation)
-        - [Install MMseqs2 for Linux](#install-for-Linux)
+        - [Install MMseqs2 for Linux](#install-mmseqs2-for-linux)
             - [Install with Linuxbrew](#install-with-linuxbrew)
             - [Install static Linux version](#install-static-linux-version)
             - [Compile from source ](#linux-from-source)
@@ -206,7 +206,7 @@ You can use [Linuxbrew](https://github.com/Linuxbrew/brew) for installation:
 brew install mmseqs2
 ```
 
-#### Install the static Linux version
+#### Install static Linux version
 The following commands will download the lastest MMseqs2 version, extract it and sets the `PATH` variable. 
 
 If your computer supports AVX2 use:
@@ -251,7 +251,7 @@ brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula
 ```
 This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
 
-#### Download the static Mac OSX version 
+#### Install static Mac OSX version 
 Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have wget installed, install it with homebrew using "brew install wget".)
 
 If your computer supports AVX2, use:
