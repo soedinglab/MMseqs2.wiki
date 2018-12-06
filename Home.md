@@ -14,11 +14,11 @@ Table of Contents
         - [Install MMseqs2 for Linux](#install-mmseqs2-for-linux)
             - [Install with Linuxbrew](#install-with-linuxbrew)
             - [Install static Linux version](#install-static-linux-version)
-            - [Compile from source ](#linux-from-source)
+            - [Compile from source under Linux](#compile-from-source-under-linux)
         - [Install MMseqs2 for Mac OSX](#install-for-osx)
             - [Install with homebrew](#install-with-homebrew)
-            - [Install the static Max OSX version](#install-static-osw-version)
-            - [Compile from source under Mac OSX](#osx-from-source)
+            - [Install static Mac OSX version](#install-static-mac-osx-version)
+            - [Compile from source under Mac OSX](#compile-from-source-under-max-osx)
         - [Install MMseqs2 for Windows](#install-for-Windows)
             - [Install the static Windows/cygwin version](#install-static-windows-version)
             - [Compile from source under Windows](#windows-from-source)
@@ -223,7 +223,7 @@ tar xvzf mmseqs-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-#### Compile from source 
+#### Compile from source under Linux
 Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.6 or higher) and `cmake` (3.0 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
 
 ```
@@ -276,7 +276,7 @@ CXX="$(brew --prefix)/bin/g++-7" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTAL
 
 ### Install MMseqs2 under Windows (preview)
 
-#### Install the static Windows version
+#### Install static Windows version
 The latest version is always available on:
 ```
 https://mmseqs.com/latest/mmseqs-win64.zip
