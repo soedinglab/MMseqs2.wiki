@@ -274,7 +274,7 @@ CXX="$(brew --prefix)/bin/g++-7" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTAL
 ```
 
 
-### Install MMseqs2 under Windows (preview)
+### Install MMseqs2 for Windows (preview)
 
 #### Install static Windows version
 The latest version is always available on:
@@ -293,7 +293,7 @@ bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
 Afterwards, use a workflow similar to the `util/build_windows.sh` script to build MMseqs2 on Windows.
 
 
-### Install the Docker image
+### Use the Docker image
 You can pull the official docker image by running:
 ```
 docker pull soedinglab/mmseqs2
