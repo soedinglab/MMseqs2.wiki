@@ -784,7 +784,7 @@ MMseqs2 needs the NCBI taxonomy information (merged.dmp, names.dmp, nodes.dmp) a
 The program will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `sequenceDB` to NCBI taxonomic identifier. 
 
 
-    $ mmseqs sequence.fasta sequenceDB
+    $ mmseqs createdb sequence.fasta sequenceDB
     $ mmseqs createtaxdb sequenceDB tmp
 
 `createtaxdb` currently just supports Uniprot identifier. If sequences without Uniprot identifier are used than the mapping must be created manually. See next section 
@@ -796,7 +796,7 @@ Once the prerequisites are generated, the taxonomy classification can be execute
 
 ```
 mmseqs taxonomy queryDB targetDB taxonomyResult tmp
-mmseqs createtsv queryDB queryLcaDB queryLca.tsv
+mmseqs createtsv queryDB taxonomyResult taxonomyResult.tsv
 ```
 
 Each line of the result file `queryLca.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
