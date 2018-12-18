@@ -1738,6 +1738,7 @@ mmseqs msa2profile pfam_msa_db pfam_profile --match-mode 1
 
 Precompute mmseqs index table (not required for a single search run).
 Use the `--no-preload` flag later in the search, if the query database is small to medium sized. Without that the precomputed index table will be first read completely into memory (unnecessary overhead).
+
 ```
 mmseqs createindex pfam_profile tmp -k 5 -s 7
 ```
@@ -1746,6 +1747,8 @@ Search now against the created profile database:
 ```
 mmseqs search query_db pfam_profile_new result tmp -k 5 -s 7
 ```
+
+If your machine has a lot of main memory, use 6-mers for the search (and index building) by specifying `-k 6` instead of `-k 5`. 6-mers need about 5x more memory, however provides slightly better sensitivity.
 
 ### How to cluster a graph given as tsv or m8 file
 
