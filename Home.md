@@ -1748,7 +1748,7 @@ Search now against the created profile database:
 mmseqs search query_db pfam_profile_new result tmp -k 5 -s 7
 ```
 
-If your machine has a lot of main memory, use 6-mers for the search (and index building) by specifying `-k 6` instead of `-k 5`. 6-mers need about 5x more memory, however provides slightly better sensitivity.
+If your machine has a lot of main memory, use 6-mers for the search (and index building) by specifying `-k 6` instead of `-k 5`. 6-mers provide slightly better sensitivity, however need about 5x more memory (about 25GB instead of 5GB for PFAM, not including the per-thread memory).
 
 ### How to cluster a graph given as tsv or m8 file
 
