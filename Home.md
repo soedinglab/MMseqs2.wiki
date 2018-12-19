@@ -799,7 +799,7 @@ mmseqs taxonomy queryDB targetDB taxonomyResult tmp
 mmseqs createtsv queryDB taxonomyResult taxonomyResult.tsv
 ```
 
-Each line of the result file `queryLca.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
+Each line of the result file `taxonomyResult.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
 
 The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
