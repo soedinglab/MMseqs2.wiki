@@ -780,12 +780,12 @@ The LCA implementation is based on the Go implementation of [blast2lca](https://
 
 #### Prerequisites
 
-MMseqs2 needs the NCBI taxonomy information (merged.dmp, names.dmp, nodes.dmp) and a mapping from sequences to the taxonomic identifier (targetDB_mapping).
-The program will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `sequenceDB` to NCBI taxonomic identifier. 
+MMseqs2 needs the NCBI taxonomy information (merged.dmp, names.dmp, nodes.dmp) and a mapping from taxTargetDB sequences to the taxonomic identifier (targetDB_mapping).
+The program will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `targetDB` to NCBI taxonomic identifier. 
 
 
-    $ mmseqs createdb sequence.fasta sequenceDB
-    $ mmseqs createtaxdb sequenceDB tmp
+    $ mmseqs createdb target.fasta targetDB
+    $ mmseqs createtaxdb targetDB tmp
 
 `createtaxdb` currently just supports Uniprot identifier. If sequences without Uniprot identifier are used than the mapping must be created manually. See next section 
 [Manually Annotate a sequence database with taxonomic information](#manually-annotate-a-sequence-database-with-taxonomic-information)
