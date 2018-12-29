@@ -491,7 +491,7 @@ Overview of Folders in MMseqs
 
 -   `util`: Contains the Bash parameter completion script.
 
-Overview of MMseqs2 Commands
+Overview of important MMseqs2 Commands
 ----------------------------
 
 MMseqs2 contains five workflows that combine the core MMseqs2
@@ -518,7 +518,12 @@ Workflows:
     version of this sequence database (with new sequences being added
     and others having been deleted).
 
--   `mmseqs taxonomy` Taxonomy assignment by computing the lowest common ancestor of homologs.
+-   `mmseqs taxonomy` Taxonomy assignment by computing the lowest common ancestor of homologs using 2bLCA.
+
+-   `mmseqs map`: Map calls the search workflow with different default parameters and alignment strategy. 
+     Map should used for high identities searches, which is more of an technical task rather than measuring homology. 
+
+
 
 And the four core modules:
 
@@ -532,7 +537,11 @@ And the four core modules:
     sequences in the query database and the sequences of the target
     database whose prefiltering scores computed by `mmseqs prefilter`
     pass a minimum threshold.
-
+    
+-   `mmseqs rescorediagonal`: Computes 1D optimal score between all
+     sequences in the query database and the sequences of the target
+     database, which passed the prefilter `mmseqs prefilter` or  `mmseqs kmermatcher`.
+        
 -   `mmseqs clust`: Computes a similarity clustering of a sequence
     database based on Smith Waterman alignment scores of the sequence
     pairs computed by `mmseqs align`.
@@ -652,13 +661,12 @@ clustering:
     clustering modules with predefined parameters with a single
     iteration.
 
--   *Cascaded clustering* clusters the sequence database using the
+-   *Cascaded clustering* (default) clusters the sequence database using the
     as first step linclust and then prefiltering, alignment and clustering modules incrementally in three steps.
 
 #### Clustering criteria 
 
 MMseqs2/Linclust and Linclust has three main criteria, inferred by an local alignment, to link two sequences by an edge: 
-
 
 (1) a maximum E-value threshold (option `-e [0,∞[`) computed ac- cording to the gap-corrected Karlin-Altschul statistics using the ALP library; 
 
@@ -1018,7 +1026,7 @@ the file system by storing them in a single data file. The *data file* `<name>`
 contains the data records, i.e. the contents of the file, concatenated and separated
 by \0 characters. A second, *index file* `<name>.index` contains for 
 each numerical identifies (corresponding to the file name) 
-the position of the corresponding data record in the data file.
+the position of the corresponding data record in the data file. The `<name>.dbtype` contains the database type e.g. Protein, Nucleotide, ...  
 
 Each line of the *index file* contains, separated by tabs, (1) the ID, (2) the offset in bytes of the data_record 
 counted from the start of the data file, and 
@@ -1045,42 +1053,84 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 
 The MMseqs2 modules `createdb` converts from FASTA/FASTQ[.gz|.bz] to the MMseqs2 database format. `createdb`
 generates an MMseqs2 database from a FASTA sequence database. It assigns
-each sequence in the FASTA file sequentially a numerical id. Sequences
-that are longer than `--max-seq-len` (default 65535) letters are split.
-MMseqs2 sequence database can be converted back to a fasta database by `convert2fasta`. Result database can be converted to TSV by `createtsv`.
+each sequence in the file a numerical identifier and shuffles the database. Sequences that are longer than `--max-seq-len` (default 65535) letters are split.
+MMseqs2 sequence database can be converted back to a fasta database by `convert2fasta`. 
 
 However, for fast access in very large databases it is advisable 
 to use the MMseqs2 database directly without converting it to FASTA 
 format.
 
+### Sequence database format
+
+The sequence database consists of two databases the sequence data and the header. `createdb` takes an FASTA/FASTQ[.gz|.bz] as input and creates two six files.
+Each line in the sequence data file is a separate sequence followed by an null byte '\0'. E.g. the following data file has four sequences.  
+   
+    MPNGASLCVRFRAHGDAPFFSRD
+    \0MEVVERHAMFGGEMLTFTHLSASCGFAM
+    \0MSSQTVSEVVNEYVGPADGVCVAVVGAT
+    \0MAVALELISQH
+    \0
+    
+The corresponding index file (file extension `.index`)  looks like this.
+    
+     0       0        25
+     1       25       30
+     2       55       30
+     3       85       13
+     
+The header database (file ending `_h`) contains the data of `>` entries in fasta and `@` entries in fastq files.  
+    
+    tr|Q0KJ32|Q0KJ32_9ACTO Aspartate semialdehyde dehydrogenase OS=Streptomyces albulus GN=asd PE=3 SV=1
+    \0tr|F0YHT8|F0YHT8_9STRA Putative uncharacterized protein OS=Aureococcus anophagefferens GN=AURANDRAFT_31056 PE=4 SV=1
+    \0tr|C0XU54|C0XU54_9CORY Aspartate-semialdehyde dehydrogenase OS=Corynebacterium lipophiloflavum DSM 44291 GN=asd PE=3 SV=1
+    \0tr|D6KVP9|D6KVP9_SCAIO Aspartate-semialdehyde dehydrogenase OS=Scardovia inopinata F0304 GN=HMPREF9020_01065 PE=3 SV=1   
+    
+The header index has also      
+
+
+     0       0        102
+     1       102      118
+     2       220      123
+     3       343      118    
+    
 ### Prefiltering format
 
 Each data record consists of the prefilter results for one query sequence. 
 The ID is the database accession code, a numerical identifier (ID) for the query that was
-sequentially assigned by `createdb`. 
+assigned by `createdb`. 
 
 Each line in a data record reports on one matched database sequence and 
 has the following format (white space = \tab):
 
-    targetID  -log(E-value)  diagonal
+    targetID  ungappedScore  diagonal
 
 where `targetID` is the database identifier of the matched sequence,
-`-log(E-value)` is the ungapped negative logarithmic E-value of the match, and `diagonal` is the
+the ungapped score of the match, and `diagonal` is the
 diagonal i-j (i = position in query, j = position in db sequence) on which the match occurs. 
 
 Example of a database record for prefiltering: 
 
-    2       71        0
-    3       35        0
-    5       -2        8
+    0       71        0
+    2       35        0
+    3       15        8
 
 The first line describes a match with database sequence 2 on `diagonal` 0 with a `-log(e-value)` of 71 (e-value 1.46e-31).
 
+Prefilter database can be converted to TSV by `createtsv`.
 
+    mmseqs createtsv queryDB targetDB prefRes prefRes.tsv
+
+Each line of The TSV represents a single entry in the prefilter result. 
+The first column contains then the query, target identifier, ungapped score and diagonal respectively. 
+
+    Q0KJ32  Q0KJ32  71   0
+    Q0KJ32  C0W539  35   0
+    Q0KJ32  D6KVP9  15   8
+ 
 ### Alignment format
 
 Each data record consists of the alignment results for one query sequence. 
-The ID of the queries was sequentially assigned by `createdb`.
+The ID of the queries was assigned by `createdb`.
 
 Each line in a data record reports on match, i.e., one database sequence
 aligned to the query. It has the following format (white space = \tab)
@@ -1101,15 +1151,21 @@ the number of insertions and of deletions, respectively.
 
 Example data record for alignment results:
 
-    2 705 1.000 8.771e-207 0  372 373 0  372 373 373M
-    5 367 0.595 3.319e-105 29 372 373 21 364 369 52M3I126M3D163M
-    3 347 0.565 2.722e-99  13 367 373 20 367 373 10M5I53M3I118M1D166M
+    0   734 1.000   2.084E-243  0   378 379 0   378 379 379M
+    2   260 0.455   1.305E-79   26  368 379 21  363 369 173M2D41M2D65M6I21M2D37M
+    3   233 0.434   2.830E-70   25  364 379 30  367 373 162M2I16M3I10M1I5M6D16M2D67M6I25M2D27M
 
 The first line with targetID 2 is an identity match. The last sequence 3
 has a Smith-Waterman alignment score of 347, the sequence identity 0.565
 and the e-value 2.722e-99, the query start and end position is 13,367 of
 the total length 373, the target start and end position is 20,367 of the
 total length 373, the alignment string is 10M5I53M3I118M1D166M.
+
+The alignment result can be converted into a flat file by `createtsv` or `convertalis`. 
+
+    Q0KJ32  Q0KJ32  783 1.000   7.540E-260  0   418 419 0   418 419 419M
+    Q0KJ32  C0W539  260 0.455   1.305E-79   26  368 379 21  363 369 173M2D41M2D65M6I21M2D37M
+    Q0KJ32  D6KVP9  233 0.434   2.830E-70   25  364 379 30  367 373 162M2I16M3I10M1I5M6D16M2D67M6I25M2D27M
 
 #### Custom alignment format with convertalis
 
@@ -1166,13 +1222,16 @@ The ID refers to the representative sequence of that cluster,
 Each line in a data record contains one ID of a cluster member.
 The first line of each data record contains the ID of the representative sequence of that cluster.
 
-Here is an example of a cluster record with 3 cluster members:
+Here is an example of two clusters, the first has 3 cluster members (0,2,3) the second 2 cluster member (5,1)
 
+    0
     2
-    5
     3
-
-The 2 is the ID of the representatives sequence while 5 and 3 are further cluster members.
+    \05
+    1
+    
+In the first cluster the 0 is the ID of the representative sequence while 2 and 3 are cluster members.
+In the second cluster 5 is the representative sequence and 1 is a member
 
 #### Cluster TSV format
 
@@ -1183,15 +1242,14 @@ The internal format can be converted to a flat tsv file:
 The `resultsDB_clu.tsv` file follows the following format:
     
     #cluster-representative 	cluster-member
-    ID1	ID1
-    ID1	ID25
-    ID1	ID32
-    ID1	ID10
-    ID4	ID4
-    ID4	ID534
+    Q0KJ32	Q0KJ32
+    Q0KJ32	C0W539
+    Q0KJ32	D6KVP9
+    E3HQM9	E3HQM9
+    E3HQM9	F0YHT8
 
 All members of the clustering are listed line by line. Each cluster is a consecutive block in the file. The first column always contains the representative sequence, the second contains the cluster member.
-For the example the cluster with the representative sequence ID1 contains four members it self and ID25, ID32, ID10.
+For the example the cluster with the representative sequence Q0KJ32 contains four members it self and C0W539, D6KVP9, D1Y890.
 IDs are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
 
 #### Cluster FASTA-like format
@@ -1202,19 +1260,19 @@ The internal format can be converted to a fasta a like format:
 
 The resulting FASTA-like format file will look like this: 
 
-    >ID1	
-    >ID1
+    >Q0KJ32	
+    >Q0KJ32
     MAGA....R
-    >ID25
+    >C0W539
     MVGA....R    
-    >ID32
+    >D6KVP9
     MVGA....R
-    >ID10
+    >D1Y890
     MVGV....R
-    >ID4	
-    >ID4
+    >E3HQM9	
+    >E3HQM9
     MCAT...Q
-    >ID534
+    >Q223C0
     MCAR...Q
 
 A new cluster is marked by two identical name lines of the representative sequence, where the first line stands for the cluster and the second is the name line of the first cluster sequence. It is followed by the fasta formatted sequences of all its members.
@@ -1224,13 +1282,13 @@ A new cluster is marked by two identical name lines of the representative sequen
 To extract the representative of a clustering use the following commands:
 
     mmseqs result2repseq DB clu clu_rep
-    mmseqs result2flat DB DB clu_rep clu_rep.fasta --use-fasta-header
+    mmseqs result2flat DB DB clu_rep clu_rep.fasta --use-fasta-header    
 
 The resulting fasta will contain all representative sequences: 
 
-    >ID1
+    >Q0KJ32
     MAGA....R
-    >ID4
+    >E3HQM9
     MCAT...Q
 
 ### Profile format
@@ -1239,25 +1297,75 @@ The MMseqs2 internal profile format contains 23 values stored per position. The 
 Profiles can be transformed into a Blast like PSSM format with the following command.
 
     mmseqs profile2pssm profileDB pssmFile
+    
+The output format is another database with a human readable representation 
 
+    Pos  Cns  A   C   D   E   F   G   H   I   K   L   M   N   P   Q   R   S   T   V   W   Y
+    0    M    -2  -1  -1  -2  -2  -2  -2  -1  -2  -2  10  -1  -1  -2  -2  -1  -1  -2  -2  -1
+    1    A    8   -1  -1  -2  -2  -1  -2  -1  -2  -2  -2  -1  -1  -2  -2  -2  -1  -2  -1  -1
+    2    A    8   -1  -1  -2  -2  -1  -2  -1  -2  -2  -2  -1  -1  -2  -2  -1  -1  -2  -1  -1
+    3    M    -2  -1  -1  -2  -2  -1  -2  -1  -2  3   8   -1  -1  -2  -2  -1  -1  -2  -1  -1
+    4    E    -2  -1  -1  7   -1  -1  -2  -1  4   -2  -2  -1  -1  -2  -2  -2  -1  -2  -1  -1
+    5    L    -2  -1  -1  -2  -1  -1  -2  -1  4   3   -2  -1  -1  -2  -2  -2  -2  4   -1  -1
+    6    I    -2  -1  -1  -2  -1  -1  -2  6   -2  1   -2  -1  -1  -2  -2  -2  -2  3   -1  -1
+    7    E    -2  -1  -1  6   -1  -1  -2  -1  -2  -2  -2  -1  -1  -2  -2  5   -2  -2  -1  -1
+    8    R    -2  -1  -1  3   -1  -2  -2  -1  -2  -2  -2  -1  -1  5   5   3   -2  -2  -1  -1
+    9    H    -2  -2  -1  -2  -2  -2  11  -1  -2  -2  -2  -1  -1  -1  -1  -2  -2  -2  -1  -1
+    
 There are three ways to use external PSSM in MMseqs2.
 
 #### Convert an result database into a profile 
    
-All MMseqs2 result database (like clustering, alignment, prefitler results ...) can be transformed into profiles with the `result2profile` module.
+All MMseqs2 result database (like clustering, alignment, prefilter results ...) can be transformed into profiles with the `result2profile` module.
 
      mmseqs result2profile seqDB seqDB resultDB profileDB
+     
+Examples how to use `result2profile`. 
+Turn a search result into a profile 
+
+     mmseqs search queryDb targetDb alnDb tmp -a  
+     mmseqs result2profile queryDb targetDb alnDb queryProfileDb          
+     
+Turning a cluster result into a profiles 
+     
+     mmseqs cluster sequenceDb clusterDB tmp 
+     mmseqs createsubdb clusterDB sequenceDb sequenceRepDb
+     mmseqs createsubdb clusterDB sequenceDb_h sequenceRepDb_h
+     mmseqs result2profile sequenceRepDb sequenceDb clusterDB sequenceRepProfileDb
+      
 
 #### Convert an external MSA into a profile 
 MMseqs2 can compute profiles from MSAs with the `msa2profile` tool. It is possible to use MSAs in FASTA, A3M and CA3M format. In default the first sequence in the MSA is chosen as the query sequence. Gap columns in the query are discarded. But it is also possible to compute a consensus query sequence from the MSA by 
 
+     mmseqs convertmsa stockholm.msa msaDb
+     mmseqs msa2profile msaDb profileDB 
+
+The `msa2profile` decide if a column of the multiple sequence alignment will be considered in the profile or not. There are two different modes. The sensitivity of searches with the sequence profiles can depend critically on which columns are represented.
+ 
+By default, MMseqs2 uses the setting
+
+```--match-mode 0``` (profile column assignment by first sequence in MSA), 
+
+which means match states are assigned by the first (master) sequence in the MSA: All columns of the first sequence except gaps '-' will be turned into profile columns.
+This setting can be used for center star MSAs where the first sequence is the center. It is risky for large MSAs in which the first sequence might be not very representative of the entire MSA.
+
+```--match-mode 1``` (profile column assignment by gap fraction)
+
+which turns all columns with at least 50% residues (non-gaps) to profile columns and treats all others as insertions. The threshold ratio can be changed with the option  
+
+```--match-ratio 0.5``` (change gap fraction threshold for profile column assignment).
+
 If you want to use the Pfam database see [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam).
 
-     mmseqs msa2profile msaDB profileDB 
+#### Convert HH-suite HMM format to profile database
 
-     mmseqs convertprofiledb ...
+It is possible to convert the HH-suite HMM format to MMseqs2 profiles with the `convertprofiledb`. This conversation is only possible if the HMMs do not contain any pseudo counts.
+The HMMs need to be in a MMseqs2 database format. This can be done using `ffindex_build` (https://github.com/soedinglab/ffindex_soedinglab). 
 
-     
+    hhmake -i 1TIM.a3m -o 1TIM.hmm 
+    hhmake -i 6IGF.a3m -o 6IGF.hmm 
+    ffindex_build hmm hmm.index 1TIM.hmm 6IGF.hmm
+    mmseqs2 convertprofiledb hmm profileDb
 
 ### Identifier parsing 
 MMseqs2 parses identifier from the fasta header when transforming a result DB into a flat file by using e.g. `createtsv`, `convertalis`, ...). 
@@ -1277,7 +1385,10 @@ We support following fasta header types:
         Patents, 
         NCBI GI
 
-If none of the header supported could be detected than we extract everything from header start (excluding >) until the first whitespace.  
+If none of the header supported could be detected than we extract everything from header start (excluding >) until the first whitespace.
+
+### MMseqs2 Database Manipulation 
+  
 
 Optimizing Sensitivity and Consumption of Resources
 ---------------------------------------------------
