@@ -1037,7 +1037,11 @@ IDs the matching IDs are found by binary search.
 
 Here is an example for a database containing four sequences:
 
-    PSSLDIRL\0GTLKRLSAHYTPAW\0AEAIFIHEG\0YTHGAGFDNDI\0
+    PSSLDIRL
+    \0GTLKRLSAHYTPAW
+    \0AEAIFIHEG
+    \0YTHGAGFDNDI
+    \0
 
 The corresponding index file (file extension `.index`) could look like this.
 
@@ -1051,7 +1055,18 @@ The index contains four IDs, one for each data record:
 have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
 
-
+Databases can contain optimal a dbtype (file extension `.dbtype`). For sequence database there are three db types amino acid, nucleotide and profile.
+The dbtype just contains a number in binary format. In case the `.dbtype` is missing it is possible to create a dbtype file the following!\n";
+        
+    # Amino acid sequence database
+    awk 'BEGIN { printf(\"%c%c%c%c\",0,0,0,0); exit; }' > seqDb.dbtype
+    # Nucleotide sequence database
+    awk 'BEGIN { printf(\"%c%c%c%c\",1,0,0,0); exit; }' > seqDb.dbtype
+    # Profile database 
+    awk 'BEGIN { printf(\"%c%c%c%c\",2,0,0,0); exit; }' > seqDb.dbtype 
+    # Generic database e.g for header databases (extension '_h')
+    awk 'BEGIN { printf(\"%c%c%c%c\",12,0,0,0); exit; }' > seqDb.dbtype 
+ 
 The MMseqs2 modules `createdb` converts from FASTA/FASTQ[.gz|.bz] to the MMseqs2 database format. `createdb`
 generates an MMseqs2 database from a FASTA sequence database. It assigns
 each sequence in the file a numerical identifier and shuffles the database. Sequences that are longer than `--max-seq-len` (default 65535) letters are split.
@@ -1086,7 +1101,7 @@ The header database (file ending `_h`) contains the data of `>` entries in fasta
     \0tr|C0XU54|C0XU54_9CORY Aspartate-semialdehyde dehydrogenase OS=Corynebacterium lipophiloflavum DSM 44291 GN=asd PE=3 SV=1
     \0tr|D6KVP9|D6KVP9_SCAIO Aspartate-semialdehyde dehydrogenase OS=Scardovia inopinata F0304 GN=HMPREF9020_01065 PE=3 SV=1   
     
-The header index has also      
+The header index has also four entries. The identifier in the first column correspond to identifier in the index of the data file.
 
 
      0       0        102
