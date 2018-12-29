@@ -53,6 +53,7 @@ Table of Contents
         - [Clustering sequence database using `mmseqs clust`](#clustering-sequence-database-using-mmseqs-clust)
     - [Output File Formats](#output-file-formats)
         - [MMseqs Database Format](#mmseqs-database-format)
+        - [Sequence database format](#sequence-database-format)
         - [Prefiltering format](#prefiltering-format)
         - [Alignment format](#alignment-format)
             - [Custom alignment format with convertalis](#custom-alignment-format-with-convertalis)
