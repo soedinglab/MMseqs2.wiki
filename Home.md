@@ -1043,14 +1043,11 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
 
 
-The MMseqs2 modules `createdb` and `createfasta` do the format
-conversion from FASTA to the MMseqs2 database format. `createdb`
+The MMseqs2 modules `createdb` converts from FASTA/FASTQ[.gz|.bz] to the MMseqs2 database format. `createdb`
 generates an MMseqs2 database from a FASTA sequence database. It assigns
 each sequence in the FASTA file sequentially a numerical id. Sequences
-that are longer than 32768 letters are split. `createfasta` converts an
-MMseqs2 database to a FASTA formatted text file: the sequence headers contain the 
-DB identifiers preceded by `>`, and the sequence is extracted from 
-the corresponding data record of the DB's data file.
+that are longer than `--max-seq-len` (default 65535) letters are split.
+MMseqs2 sequence database can be converted back to a fasta database by `convert2fasta`. Result database can be converted to TSV by `createtsv`.
 
 However, for fast access in very large databases it is advisable 
 to use the MMseqs2 database directly without converting it to FASTA 
