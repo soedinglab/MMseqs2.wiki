@@ -328,6 +328,25 @@ database. Test data (a query and a target database for the sequence
 search and a database for the clustering) are stored in the `examples`
 folder.
 
+## Easy workflows 
+We provide `easy` workflows to search and cluster. The `easy-search` searches directly with a FASTA/FASTQ file against a either another FASTA/FASTQ file or an already existing MMseqs2 target database.
+        
+        mmseqs createdb examples/DB.fasta targetDB
+        mmseqs easy-search examples/QUERY.fasta targetDB alnRes tmp 
+        
+For clustering, MMseqs2 `easy-cluster` and `easy-linclust` are available.
+
+`easy-cluster` by default clusters the entries of a FASTA/FASTQ file using a cascaded clustering algorithm.
+        
+        mmseqs easy-cluster examples/DB.fasta clusterRes tmp         
+        
+`easy-linclust` clusters the entries of a FASTA/FASTQ file. The runtime scales linearly with input size. This mode is recommended for huge datasets.
+                
+        mmseqs easy-linclust examples/DB.fasta clusterRes tmp     
+        
+These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files as input and output. MMseqs2 provides many modules to transform, filter, execute external programs and search. However, these modules use the MMseqs2 database formats, instead of the FASTA/FASTQ format. For optimal efficiency, we recommend to use MMseqs2 workflows and modules directly.
+    
+
 ### Search
 
 Before searching, you need to convert your FASTA file containing query
@@ -1525,7 +1544,7 @@ database are in the order of a few GB.
 The alignment is based on a striped vectorized algorithm which can
 process roughly 2 giga cell updates per second (GCUPS). The time to
 compute the alignment of two average sized proteins (350 residues) takes
-roughly 6.0625E-5 seconds on one CPU. For example computing 23 Mio.
+roughly 2.0625E-4 seconds on one CPU. For example computing 23 Mio.
 alignments on 8 cores takes 2 minutes.
 
 If a huge amount of alignments have to be calculated, the run time of
@@ -1548,14 +1567,19 @@ alignment module depends essentially on two parameters:
     criteria such as coverage threshold, e-value threshold etc. Per
     default, `--max-rejected` is set to `INT_MAX`, i.e. all alignments
     until `--max-seqs` alignments are calculated.
+    
+-   The option `--alignment-mode` controls which part of the alignment should be computed.
+    Alignment mode 1: fastest option is to only compute the score and alignment end position. 
+    Alignment mode 2: is slightly slower. It computes alignment start,end and score. It is roughly 2 times slower than mode 1.
+    Alignment mode 3: alignment start, end, seq.id score. It is roughly 2.5 times slower than mode 1.
+    The option `-a` is as fast as alignment mode 3.
 
 #### Disk Space
 
 Since the alignment module takes the results of the prefiltering module
 as input, the size of the prefiltering module output is the point of
-reference. If alignments are calculated and written for all the
-prefiltering results, the disk space consumption is 1.75 times higher
-than the prefiltering output size.
+reference. If all hits from the prefilter are accepted by the alignments than the disk space consumption is 1.75 times higher. 
+It needs roughly ~60 byte per record. The option `-a` adds the backtrace and there for increases the size to ~80 byte.
 
 ### Clustering Module
 
@@ -1592,10 +1616,10 @@ parameters:
 #### Runtime
 
 Clustering is the fastest step. It needs less than an hour for the
-clustering of the whole UniProtKB.
+clustering of the whole UniProtKB. The core algorithm of cluster mode `--cluster-mode` 0, 1, 2 runs single threaded
+3 runs multi threaded. 
 
 #### Disk Space
-
 Since only one record is written per cluster, the memory usage is a
 small fraction of the memory usage in the prefiltering and alignment
 modules.
