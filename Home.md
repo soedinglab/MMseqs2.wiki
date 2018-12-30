@@ -1667,12 +1667,12 @@ Our precompiled static version of MMseqs2 can not use MPI. To search
 with multiple server just call the search and add the RUNNER variable.
 The TMP folder has to be shared between all nodes (e.g. NFS)
 
-       RUNNER="mpirun -np 42" mmseqs search queryDB targetDB resultDB tmp
+    RUNNER="mpirun -np 42" mmseqs search queryDB targetDB resultDB tmp
 
 For clustering just call the clustering. The TMP folder has to be shared
 between all nodes (e.g. NFS)
 
-       RUNNER="mpirun -np 42" mmseqs cluster DB clu tmp
+    RUNNER="mpirun -np 42" mmseqs cluster DB clu tmp
 
 #### Write temporary files to local disk when running with MPI 
 
@@ -1680,7 +1680,7 @@ As part of its computation, MMseqs2 writes temporary files corresponding to each
 
 In case the number of database splits is large, it would mean a high burden of I/O operations on the same disk. To avoid slowdowns due to this issue, an additional parameter can be passed to `search` in MPI mode:
 
-       RUNNER="mpirun -np 42" mmseqs search queryDB targetDB resultDB tmp --local-tmp /local/hdd/
+    RUNNER="mpirun -np 42" mmseqs search queryDB targetDB resultDB tmp --local-tmp /local/hdd/
 
 Passing this parameter will write the temporary files of each server (created by its cores) on the indicated path (local disk) and reduce the number of temporary files handled on the shared disk.
 
