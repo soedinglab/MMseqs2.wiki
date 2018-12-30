@@ -37,7 +37,7 @@ Table of Contents
         - [Mapping Very Similar Sequences using `mmseqs-map`](#mapping-very-similar-sequences-using-mmseqs-map)
         - [Clustering Databases using `mmseqs cluster` or `mmseqs linclust`](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
             - [Clustering criteria](#clustering-criteria)
-            - [Cascaded Clustering](#cascaded-clustering)
+            - [Cascaded clustering](#cascaded-clustering)
             - [Clustering modes](#clustering-modes)
         - [Linear time clustering using `mmseqs linclust`](#linear-time-clustering-using-mmseqs-linclust)
             - [Run Linclust](#run-linclust)
@@ -699,7 +699,7 @@ MMseqs2/Linclust and Linclust has three main criteria, inferred by an local alig
 
 (3) a minimum sequence identity (`--min-seq-id` [0,1]) with option `--alignment-mode 3` defined as the number of identical aligned residues divided by the number of aligned columns including internal gap columns, or, by default, defined by a highly correlated measure, the equivalent similarity score of the local alignment (including gap penalties) divided by the maximum of the lengths of the two locally aligned sequence segments. The score per residue equivalent to a certain sequence identity is obtained by a linear regression using thousands of local alignments as training set.
 
-#### Cascaded Clustering
+#### Cascaded clustering
 
 The cascaded clustering workflow first runs `linclust`, our linear-time clustering module, that can produce clustering’s down to 50% sequence identity in very short time.
 
