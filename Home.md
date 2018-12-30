@@ -26,7 +26,6 @@ Table of Contents
         - [Set up the BASH command completion](#set-up-the-bash-command-completion)
     - [Getting Started](#getting-started)
         - [Search](#search)
-                - [Important:](#important)
         - [Clustering](#clustering)
         - [Linclust](#linclust)
         - [Updating a clustered database](#updating-a-clustered-database)
