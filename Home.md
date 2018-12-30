@@ -51,7 +51,7 @@ Table of Contents
             - [Set sensitivity `-s` parameter](#set-sensitivity--s-parameter)
         - [Local alignment of prefiltering sequences using `mmseqs align`](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
         - [Clustering sequence database using `mmseqs clust`](#clustering-sequence-database-using-mmseqs-clust)
-    - [Output File Formats](#output-file-formats)
+    - [File Formats](#file-formats)
         - [MMseqs database format](#mmseqs-database-format)
         - [Manipulating the database](#manipulating-the-database)
         - [Sequence database format](#sequence-database-format)
@@ -1035,7 +1035,7 @@ clusters with more remote homologies. This algorithm adds all sequences
 to a cluster, that are reachable in a breadth first search starting at
 the representative with the most connections.
 
-Output File Formats
+File Formats
 -------------------
 
 ### MMseqs database format
