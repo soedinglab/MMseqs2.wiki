@@ -52,7 +52,8 @@ Table of Contents
         - [Local alignment of prefiltering sequences using `mmseqs align`](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
         - [Clustering sequence database using `mmseqs clust`](#clustering-sequence-database-using-mmseqs-clust)
     - [Output File Formats](#output-file-formats)
-        - [MMseqs Database Format](#mmseqs-database-format)
+        - [MMseqs database format](#mmseqs-database-format)
+        - [Manipulating the database](#manipulating-the-database)
         - [Sequence database format](#sequence-database-format)
         - [Prefiltering format](#prefiltering-format)
         - [Alignment format](#alignment-format)
@@ -552,6 +553,8 @@ MMseqs2 has more than 30 modules in total. We provide modules for clustering, se
 Description of Workflows
 ------------------------
 
+The workflow of MMseqs2 combines the modules in are bash scripts. The executing script can be found in the temporary directory.
+
 ### Batch Sequence Searching using `mmseqs search`
 
 ![Search workflow](images/search-workflow.png)
@@ -1016,9 +1019,9 @@ the representative with the most connections.
 Output File Formats
 -------------------
 
-### MMseqs2 Database Format
+### MMseqs database format
 
-Most MMseqs2 commands consume and produce files in the MMseqs2 database format. 
+Most MMseqs2 commands consume and produce files in the MMseqs database format. 
 The format is inspired by ffindex (https://github.com/soedinglab/ffindex_soedinglab), which was developed by Andreas Hauser. 
 It avoids drastically slowing down the file system when millions of files would 
 need to be written or accessed, e.g. one file per query sequence 
@@ -1076,6 +1079,21 @@ However, for fast access in very large databases it is advisable
 to use the MMseqs2 database directly without converting it to FASTA 
 format.
 
+
+### Manipulating the database
+The data file of the databases can not be altered easily since any change would break the offset in the `.index` file. MMseqs2 module will create new databases rather than change existing once.
+There are tools to manipulate the database like `createsubdb`, `filterdb`, `concatdbs`, `mergedbs` and `apply`. 
+
+It is possible to alter the `.index` file. It is possible to create a subset of the index. 
+For example this mechanism can be used to create a database with only sequence greater 100 length 
+   
+    mmseqs createdb seqDb.fas seqDb
+    # here we select member that are greater 100 
+    awk '$3 > 102 {print $1}' seqDb.index > ids.gt100
+    mmseqs createsubdb ids.gt100 seqDb seqDb.gt100
+    mmseqs createsubdb ids.gt100 seqDb_h seqDb.gt100_h
+
+ 
 ### Sequence database format
 
 The sequence database consists of two databases the sequence data and the header. `createdb` takes an FASTA/FASTQ[.gz|.bz] as input and creates two six files.
@@ -1087,7 +1105,8 @@ Each line in the sequence data file is a separate sequence followed by an null b
     \0MAVALELISQH
     \0
     
-The corresponding index file (file extension `.index`)  looks like this.
+The corresponding index file (file extension `.index`)  looks like this. The first column is the numeric sequence identfier, second the offset and thrid the length. 
+The length contains the null byte and the new line. So the real sequence sequence is two shorted (`$3 - 2`).
     
      0       0        25
      1       25       30
@@ -1383,6 +1402,7 @@ The HMMs need to be in a MMseqs2 database format. This can be done using `ffinde
     ffindex_build hmm hmm.index 1TIM.hmm 6IGF.hmm
     mmseqs2 convertprofiledb hmm profileDb
 
+
 ### Identifier parsing 
 MMseqs2 parses identifier from the fasta header when transforming a result DB into a flat file by using e.g. `createtsv`, `convertalis`, ...). 
 We support following fasta header types:
@@ -1403,7 +1423,6 @@ We support following fasta header types:
 
 If none of the header supported could be detected than we extract everything from header start (excluding >) until the first whitespace.
 
-### MMseqs2 Database Manipulation 
   
 
 Optimizing Sensitivity and Consumption of Resources
@@ -1443,7 +1462,8 @@ Therefore, the UniProtKB database version of April 2014 containing 55
 million sequences with an average length 350 needs about 71 GB of main
 memory.
 
-MMseqs2 will automatically split the target database if the computer has not enough main memory.
+If not enough memory is available to hold the whole database than it will automatically split the target database.
+This mechanism is triggered when no index `createindex` is used to search. Indexed databases will load the whole index at once. 
 
 #### Runtime
 
@@ -1481,7 +1501,8 @@ S = (21 * N * L) byte
     larger values of `--max-seqs`, the size of the output can be in the
     range of several TB of disk space for databases containing tens of
     millions of sequences. Changing `--max-seqs` option has no effect on
-    the run time but can degrade the sensitivity.
+    the run time of the prefilter. Decreasing can speed but alignment but might degrade the sensitiviy 
+    since the order of the perfilter can differ from the alignment.
 
 ### Alignment Module
 
@@ -1577,12 +1598,13 @@ modules.
 
 ### Workflows
 
-The search and clustering workflows offer the possibility to set the
-sensitivity option `-s` and the maximum sequences per query option
-`--max-seqs`. `--max-rejected` option is set to `INT_MAX` per default.
-Cascaded clustering sets all the options controlling the size of the
+The resource requirements depends on the combination of modules. 
+Search uses the prefilter and alignment module. Clustering uses the prefilter, alignment and clustering module.   
+The cascaded clustering sets all the options controlling the size of the
 output, speed and memory consumption, internally adjusting parameters in
 each cascaded clustering step.
+
+Each workflow uses a different set of default parameters that can be changed.
 
 How to run MMseqs2 on multiple servers using MPI
 ------------------------------------------------
