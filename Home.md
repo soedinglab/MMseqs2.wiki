@@ -1674,6 +1674,16 @@ between all nodes (e.g. NFS)
 
        RUNNER="mpirun -np 42" mmseqs cluster DB clu tmp
 
+#### Write temporary files to local disk when running with MPI 
+
+As part of its computation, MMseqs2 writes temporary files corresponding to each of the database splits. The number of the database splits is determined by the number of servers and number of cores in each server. By default, temporary files are written to the shared disk. 
+
+In case the number of database splits is large, it would mean a high burden of I/O operations on the same disk. To avoid slowdowns due to this issue, an additional parameter can be passed to `search` in MPI mode:
+
+`--local-tmp` /path/on/each/local/server/
+
+Passing this parameter will write the temporary files of each server (created by its cores) on the indicated path (local disk) and reduce the number of temporary files handled on the shared disk.
+
 Frequently Asked Questions
 ----------------
 
