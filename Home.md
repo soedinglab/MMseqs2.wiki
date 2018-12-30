@@ -1078,7 +1078,7 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
 
 Databases can contain optimal a dbtype (file extension `.dbtype`). For sequence database there are three db types amino acid, nucleotide and profile.
-The dbtype just contains a number in binary format. In case the `.dbtype` is missing it is possible to create a dbtype file the following!\n";
+The dbtype just contains a number in binary format. In case the `.dbtype` is missing it is possible to create a dbtype file the following.
         
     # Amino acid sequence database
     awk 'BEGIN { printf(\"%c%c%c%c\",0,0,0,0); exit; }' > seqDb.dbtype
