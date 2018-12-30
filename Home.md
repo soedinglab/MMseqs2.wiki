@@ -1127,6 +1127,10 @@ The header index has also four entries. The identifier in the first column corre
      1       102      118
      2       220      123
      3       343      118    
+     
+Sequence database can be converted back to fasta only with `convert2fasta`
+ 
+     mmseqs seqDb seqDb.fasta       
     
 ### Prefiltering format
 
