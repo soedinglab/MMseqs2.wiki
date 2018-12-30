@@ -64,6 +64,9 @@ Table of Contents
             - [Cluster FASTA-like format](#cluster-fasta-like-format)
             - [Extract representative sequence](#extract-representative-sequence)
         - [Profile format](#profile-format)
+            - [Convert an result database into a profile](#convert-an-result-database-into-a-profile)
+            - [Convert an external MSA into a profile](#convert-an-external-msa-into-a-profile)
+            - [Convert HHsuite HMMs into a profile](#convert-hhsuite-hmms-into-a-profile)
         - [Identifier parsing](#identifier-parsing)
     - [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
         - [Prefiltering module](#prefiltering-module)
@@ -1391,7 +1394,6 @@ Turning a cluster result into a profiles
      mmseqs createsubdb clusterDB sequenceDb_h sequenceRepDb_h
      mmseqs result2profile sequenceRepDb sequenceDb clusterDB sequenceRepProfileDb
       
-
 #### Convert an external MSA into a profile 
 MMseqs2 can compute profiles from MSAs with the `msa2profile` tool. It is possible to use MSAs in FASTA, A3M and CA3M format. In default the first sequence in the MSA is chosen as the query sequence. Gap columns in the query are discarded. But it is also possible to compute a consensus query sequence from the MSA by 
 
@@ -1415,7 +1417,7 @@ which turns all columns with at least 50% residues (non-gaps) to profile columns
 
 If you want to use the Pfam database see [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam).
 
-#### Convert HH-suite HMM format to profile database
+#### Convert HHsuite HMMs into a profile
 
 It is possible to convert the HH-suite HMM format to MMseqs2 profiles with the `convertprofiledb`. This conversation is only possible if the HMMs do not contain any pseudo counts.
 The HMMs need to be in a MMseqs2 database format. This can be done using `ffindex_build` (https://github.com/soedinglab/ffindex_soedinglab). 
