@@ -1371,6 +1371,12 @@ The output format is another database with a human readable representation
     7    E    -2  -1  -1  6   -1  -1  -2  -1  -2  -2  -2  -1  -1  -2  -2  5   -2  -2  -1  -1
     8    R    -2  -1  -1  3   -1  -2  -2  -1  -2  -2  -2  -1  -1  5   5   3   -2  -2  -1  -1
     9    H    -2  -2  -1  -2  -2  -2  11  -1  -2  -2  -2  -1  -1  -1  -1  -2  -2  -2  -1  -1
+
+By default, `profile2pssm` generates a flat file with a header for each query containing:
+```
+Query profile of sequence #database_key
+```
+`#database_key` corresponds to the database key in the `.index` file of the profile database. `profile2pssm` can also output an indexed database with the `--db-output` parameter. In this case, the header is omitted.
     
 There are three ways to use external PSSM in MMseqs2.
 
