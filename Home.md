@@ -98,6 +98,7 @@ Table of Contents
         - [How to create a HHblits database](#how-to-create-a-hhblits-database)
         - [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
         - [How to cluster a graph given as tsv or m8 file](#how-to-cluster-a-graph-given-as-tsv-or-m8-file)
+        - [How to search small query sets fast](#how-to-search-small-query-sets-fast)
         - [What is the difference between the map and search workflow](#what-is-the-difference-between-the-map-and-search-workflow)
     - [Workflow Control Parameters](#workflow-control-parameters)
         - [Search Workflow](#search-workflow)
@@ -1961,6 +1962,17 @@ It is possible to transform an external TSV in m8 format (BLAST tab) into an res
 Now we should be able to use the internal clustering (greedy incremental, connected component, set cover) algorithm of MMseqs2 
 
     mmseqs clust sequence result clu
+
+### How to search small query sets fast 
+It is crucial for single (or small) query sets that the target database is already in memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs each search. The following workflow creates an index and fetches the database into memory and efficiently searches them.
+
+   mmseqs createdb targetDB.fasta targetDB
+   mmseqs createindex targetDB tmp 
+   mmseqs touch targetDB.idxdb
+   mmseqs search queryDB targetDB.idxdb aln tmp --db-load-mode 2
+
+The tool `mmseqs touch` fetches the database into memory and the `--db-load-mode 2` is an optimized way to read the database if the database is already fetched into memory. 
+
 
 ### What is the difference between the map and search workflow 
 The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of an technical task rather than measuring homology. Therefore we turned of compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
