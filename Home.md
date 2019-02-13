@@ -1964,14 +1964,14 @@ Now we should be able to use the internal clustering (greedy incremental, connec
     mmseqs clust sequence result clu
 
 ### How to search small query sets fast 
-It is crucial for single (or small) query sets that the target database is already in memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs each search. The following workflow creates an index and fetches the database into memory and efficiently searches them.
+It is crucial for single (or small) query set searches that the target database residues in memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs for each query. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
 
     mmseqs createdb targetDB.fasta targetDB
     mmseqs createindex targetDB tmp 
-    mmseqs touch targetDB.idxdb
-    mmseqs search queryDB targetDB.idxdb aln tmp --db-load-mode 2
+    mmseqs touch targetDB
+    mmseqs search queryDB targetDB aln tmp --db-load-mode 2
 
-The tool `mmseqs touch` fetches the database into memory and the `--db-load-mode 2` is an optimized way to read the database if the database is already fetched into memory. 
+The tool `mmseqs touch` fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying  the whole structure into memory. 
 
 
 ### What is the difference between the map and search workflow 
