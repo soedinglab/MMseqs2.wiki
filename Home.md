@@ -1966,10 +1966,10 @@ Now we should be able to use the internal clustering (greedy incremental, connec
 ### How to search small query sets fast 
 It is crucial for single (or small) query sets that the target database is already in memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs each search. The following workflow creates an index and fetches the database into memory and efficiently searches them.
 
-   mmseqs createdb targetDB.fasta targetDB
-   mmseqs createindex targetDB tmp 
-   mmseqs touch targetDB.idxdb
-   mmseqs search queryDB targetDB.idxdb aln tmp --db-load-mode 2
+    mmseqs createdb targetDB.fasta targetDB
+    mmseqs createindex targetDB tmp 
+    mmseqs touch targetDB.idxdb
+    mmseqs search queryDB targetDB.idxdb aln tmp --db-load-mode 2
 
 The tool `mmseqs touch` fetches the database into memory and the `--db-load-mode 2` is an optimized way to read the database if the database is already fetched into memory. 
 
