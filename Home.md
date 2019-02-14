@@ -2062,6 +2062,8 @@ We would also like to thank the developers of the open source librarys used in M
 *  [kseq](https://github.com/attractivechaos/klib/blob/master/kseq.h)
 *  [iota](https://github.com/miloyip/itoa-benchmark)
 *  [blast2lca](https://github.com/emepyc/Blast2lca)
+*  [sse2neon](https://github.com/jratcliff63367/sse2neon)
+*  [zstd](https://github.com/facebook/zstd)
 
 Developers Guide
 -------------
