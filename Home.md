@@ -1964,15 +1964,16 @@ Now we should be able to use the internal clustering (greedy incremental, connec
     mmseqs clust sequence result clu
 
 ### How to search small query sets fast 
-It is crucial for single (or small) query set searches that the target database residues in memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs for each query. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
+It is crucial for single (or small) query set searches that the target database resides in main memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs for each query. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
 
     mmseqs createdb targetDB.fasta targetDB
     mmseqs createindex targetDB tmp 
     mmseqs touch targetDB
     mmseqs search queryDB targetDB aln tmp --db-load-mode 2
 
-The `touch` module fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying  the whole structure into memory. 
+The `touch` module fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying the whole precomputed index into memory. This saves, for a large database, minutes of copying from the storage system into RAM. However, this is less efficient for large query sets.
 
+The reason for this is that copying the index into memory will use transparent huge pages (on operating systems that support THP), which in turn results in less TLB cache misses during the prefiltering stage. For a large query set the use of THP results in 15-20% speed improvement of the prefiltering stage.
 
 ### What is the difference between the map and search workflow 
 The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of an technical task rather than measuring homology. Therefore we turned of compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
