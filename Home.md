@@ -647,7 +647,7 @@ It is not possible to use nucleotide databases on query and target sides (TBLAST
 
 All open reading frames (ORFs) from all six frames are
 extracted with `extractorf`. These ORFs are translated into proteins
-by `translatenucs`. The tool `offsetalignment` will offset the alignment position to the `orf start position + alignment start * 3`.
+by `translatenucs`. The `offsetalignment` module will offset the alignment position to the `orf start position + alignment start * 3`.
 
 ### Mapping Very Similar Sequences using `mmseqs map`
 The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
@@ -837,7 +837,7 @@ Each line of the result file `taxonomyResult.tsv` will contain a tab separated l
 
 The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
-We implemented tools to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
+We implemented modules to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
  
 ##### Manually Annotate a sequence database with taxonomic information
 Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
@@ -1104,7 +1104,7 @@ format.
 
 ### Manipulating the database
 The data file of the databases can not be altered easily since any change would break the offset in the `.index` file. MMseqs2 module will create new databases rather than change existing once.
-There are tools to manipulate the database like `createsubdb`, `filterdb`, `concatdbs`, `mergedbs` and `apply`. 
+There are modules to manipulate the database like `createsubdb`, `filterdb`, `concatdbs`, `mergedbs` and `apply`. 
 
 It is possible to alter the `.index` file. It is possible to create a subset of the index. 
 For example this mechanism can be used to create a database with only sequence greater 100 length 
@@ -1401,7 +1401,7 @@ Turning a cluster result into a profiles
      mmseqs result2profile sequenceRepDb sequenceDb clusterDB sequenceRepProfileDb
       
 #### Convert an external MSA into a profile 
-MMseqs2 can compute profiles from MSAs with the `msa2profile` tool. It is possible to use MSAs in FASTA, A3M and CA3M format. In default the first sequence in the MSA is chosen as the query sequence. Gap columns in the query are discarded. But it is also possible to compute a consensus query sequence from the MSA by 
+MMseqs2 can compute profiles from MSAs with the `msa2profile` module. It is possible to use MSAs in FASTA, A3M and CA3M format. In default the first sequence in the MSA is chosen as the query sequence. Gap columns in the query are discarded. But it is also possible to compute a consensus query sequence from the MSA by 
 
      mmseqs convertmsa stockholm.msa msaDb
      mmseqs msa2profile msaDb profileDB 
@@ -1822,7 +1822,7 @@ calculation of the sequence identities) and then discarded.
 
 
 ### How to run external tools for each database entry
-The`apply` module can be used to call an external tool for each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from stdin and its stdout is written to a new entry in the result database. The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
+The`apply` module can be used to call an external tools on each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from `stdin` and its `stdout` is written to a new entry in the result database (with the same key). The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
 
 Example: An awk script which takes an alignment result entry from stdin and prints out all lines with an e-value <0.001 to stdout (Hint: the `filterdb` module can also solve this problem, but with less overhead):
 
@@ -1840,11 +1840,11 @@ There are two ways to produce MSAs from a clustering
     mmseqs cluster DB DB_clu tmp
     mmseqs result2msa DB DB DB_clu DB_clu_msa
 
-(2) It is possible to call an external multiple aligner by using `mmseqs apply` tool. The multiple aligner need the capability to read stdin and write the result to stdout.
+(2) The `mmseqs apply` module  can be used to call an external multiple aligner. The multiple aligner need the capability to read stdin and write the result to stdout.
 
     mmseqs cluster DB DB_clu tmp
     mmseqs createseqfiledb DB DB_clu DB_clu_seq
-    mmseqs apply DB_clu_seq DB_clu_seq_msa -- clustalo -i -  --threads=1
+    mmseqs apply DB_clu_seq DB_clu_seq_msa -- clustalo -i - --threads=1
 
 ### How to manually cascade cluster
 It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
@@ -1971,7 +1971,7 @@ It is crucial for single (or small) query set searches that the target database 
     mmseqs touch targetDB
     mmseqs search queryDB targetDB aln tmp --db-load-mode 2
 
-The tool `mmseqs touch` fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying  the whole structure into memory. 
+The `touch` module fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying  the whole structure into memory. 
 
 
 ### What is the difference between the map and search workflow 
