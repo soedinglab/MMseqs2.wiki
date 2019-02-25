@@ -637,17 +637,11 @@ A TBLASTN like search can be triggered using the nucleotide database on the targ
 
     mmseqs search ecoli_proteins ecoli_genome alnDB tmp
 
-It is not possible to use nucleotide databases on query and target sides (TBLASTX) of the search workflow. The following workflow can be used to perform a TBLASTX search:
+A TBLASTX for translated nucleotide databases on query and target sides search. 
 
-    mmseqs extractorfs genome genome_orfs --min-length 30 --max-length 48000
-    mmseqs translatenucs genome_orfs genome_orfs_aa
-    mmseqs translatenucs ecoli_genome ecoli_genome_aa 
-    mmseqs search genome_orfs_aa ecoli_genome alnDB tmp
-    mmseqs offsetalignment genome_orfs ecoli_genome_aa alnDB alnOffsetedDB
+    mmseqs search genome_orfs_aa ecoli_genome alnDB tmp --search-type 2
 
-All open reading frames (ORFs) from all six frames are
-extracted with `extractorf`. These ORFs are translated into proteins
-by `translatenucs`. The `offsetalignment` module will offset the alignment position to the `orf start position + alignment start * 3`.
+Each translated search uses the an six frame translation `extractorf`. All extracted ORFs are translated into proteins by `translatenucs` and then searched by the `search` workflow. The `offsetalignment` module will offset the alignment position to the `orf start position + alignment start * 3.
 
 ### Mapping Very Similar Sequences using `mmseqs map`
 The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
