@@ -385,9 +385,7 @@ reused for several searches.
 
     $ mmseqs createindex targetDB tmp
 
-This call will create a `targetDB.sk6` file. In this file extension the
-letter `s` indicates the use of spaced k-mers and the `k6` shows the
-k-mer size of 6.
+This call will create a `targetDB.idx` file. It is just possible to have one index per database. 
 
 Then generate a directory for temporary files. MMseqs2 can produce a
 high IO on the file system. It is recommended to create this temporary
