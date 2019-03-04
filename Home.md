@@ -100,6 +100,7 @@ Table of Contents
         - [How to cluster a graph given as tsv or m8 file](#how-to-cluster-a-graph-given-as-tsv-or-m8-file)
         - [How to search small query sets fast](#how-to-search-small-query-sets-fast)
         - [What is the difference between the map and search workflow](#what-is-the-difference-between-the-map-and-search-workflow)
+        - [How to build your own MMseqs2 compatible substitution matrices](#how-to-build-your-own-mmseqs2-compatible-substitution-matrices)
     - [Workflow Control Parameters](#workflow-control-parameters)
         - [Search Workflow](#search-workflow)
         - [Clustering Workflow](#clustering-workflow)
@@ -1969,6 +1970,16 @@ The reason for this is that copying the index into memory will use transparent h
 
 ### What is the difference between the map and search workflow 
 The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of an technical task rather than measuring homology. Therefore we turned of compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
+
+### How to build your own MMseqs2 compatible substitution matrices
+You can use the R script in `util/format_substitution_matrix.R` to prepare a substitution matrix for use in MMseqs2. It takes a matrix from `stdin` and returns the reformatted matrix to `stdout`. 
+
+```
+util/format_substitution_matrix.R < data/MATRIX.mat > data/MATRIX.out
+mmseqs search query db res tmp --sub-mat data/MATRIX.out
+```
+
+❗️ The script is still work in progress.
 
 Workflow Control Parameters
 -----------------------
