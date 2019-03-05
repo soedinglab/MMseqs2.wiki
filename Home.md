@@ -1972,14 +1972,12 @@ The reason for this is that copying the index into memory will use transparent h
 The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of an technical task rather than measuring homology. Therefore we turned of compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
 
 ### How to build your own MMseqs2 compatible substitution matrices
-You can use the R script in `util/format_substitution_matrix.R` to prepare a substitution matrix for use in MMseqs2. It takes a matrix from `stdin` and returns the reformatted matrix to `stdout`. 
+You can use the (still Work in Progress) R script in `util/format_substitution_matrix.R` to prepare a substitution matrix for use in MMseqs2. It takes a matrix from `stdin` and returns the reformatted matrix to `stdout`. 
 
 ```
 util/format_substitution_matrix.R < data/MATRIX.mat > data/MATRIX.out
 mmseqs search query db res tmp --sub-mat data/MATRIX.out
 ```
-
-❗️ The script is still work in progress.
 
 Workflow Control Parameters
 -----------------------
