@@ -25,6 +25,8 @@ Table of Contents
         - [Use the Docker image](#use-the-docker-image)
         - [Set up the BASH command completion](#set-up-the-bash-command-completion)
     - [Getting Started](#getting-started)
+        - [Usage of mmseqs commands](#Usage-of-mmseqs-commands)
+        - [Easy workflows](#easy-workflows)
         - [Search](#search)
         - [Clustering](#clustering)
         - [Linclust](#linclust)
