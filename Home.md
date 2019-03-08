@@ -346,7 +346,7 @@ You can get information about any mmseqs command by simply calling it without ar
        
        mmseqs createdb
 
-It will give a short description, the _usage_, and a list of the most important options. The usage explains the syntax of the command. For example "mmseqs search" will give you its usage as
+It will give a short description, the _usage_, and a list of the most important options. The usage explains the syntax of the command. For example "mmseqs createdb" will give you its usage as
 
        Usage: <i:fastaFile1[.gz]> ... <i:fastaFileN[.gz]> <o:sequenceDB> [options]
 
