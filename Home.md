@@ -332,6 +332,27 @@ database. Test data (a query and a target database for the sequence
 search and a database for the clustering) are stored in the `examples`
 folder.
 
+## Usage of mmseqs commands ##
+
+MMseqs commands have the structure 
+
+        mmseqs command input_files output_files args [options]
+
+Command stands for one of many simple commands or _workflows_ such as search, easy-search, createdb etc., args stands for other obligatory arguments the command might need, and options can be given to change parameter settings or modify the behaviour of the command in some way. 
+
+You can get information about any mmseqs command by simply calling it without arguments and options, e.g.
+       
+       mmseqs search
+
+It will give a short description, the _usage_, and a list of the most important options. The usage explains the syntax of the command. For example "mmseqs search" will give you its usage as
+
+       Usage: <i:queryDB> <i:targetDB> <o:alignmentDB> <tmpDir> [options]
+
+<...> denote files, <i:...> and <o:...> denote input and output files, respectively, and [...] indicate optional arguments.  
+
+
+
+
 ## Easy workflows 
 We provide `easy` workflows to search and cluster. The `easy-search` searches directly with a FASTA/FASTQ file against a either another FASTA/FASTQ file or an already existing MMseqs2 target database.
         
