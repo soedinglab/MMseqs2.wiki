@@ -336,11 +336,11 @@ folder.
 
 ### Usage of mmseqs commands 
 
-MMseqs commands have the structure 
+MMseqs commands and workflows have the structure 
 
         mmseqs command input_files output_files args [options]
 
-Command stands for one of many simple commands or _workflows_ such as search, easy-search, createdb etc., args stands for other obligatory arguments the command might need, and options can be given to change parameter settings or modify the behaviour of the command in some way. 
+Command stands for one of many commands or _workflows_ such as search, easy-search, createdb etc., args stands for other obligatory arguments the command might need, and options can be given to change parameter settings or modify the behaviour of the command in some way. Workflows and commands are the same from the user perspective. Internally, workflows are bash scripts chaining elementary mmseqs commands and other workflows together.
 
 You can get information about any mmseqs command by simply calling it without arguments and options, e.g.
        
