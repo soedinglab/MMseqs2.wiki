@@ -27,7 +27,7 @@ Table of Contents
     - [Getting Started](#getting-started)
         - [Usage of mmseqs commands](#Usage-of-mmseqs-commands)
         - [Easy workflows](#easy-workflows)
-        - [Search](#search)
+        - [Searching](#searching)
         - [Clustering](#clustering)
         - [Linclust](#linclust)
         - [Updating a clustered database](#updating-a-clustered-database)
@@ -334,7 +334,7 @@ database. Test data (a query and a target database for the sequence
 search and a database for the clustering) are stored in the `examples`
 folder.
 
-### Usage of mmseqs commands 
+## Usage of mmseqs commands 
 
 MMseqs commands have the structure 
 
@@ -355,7 +355,7 @@ It will give a short description, the _usage_, and a list of the most important 
 
 
 
-### Easy workflows 
+## Easy workflows 
 We provide `easy` workflows to search and cluster. The `easy-search` searches directly with a FASTA/FASTQ file against a either another FASTA/FASTQ file or an already existing MMseqs2 target database.
         
         mmseqs createdb examples/DB.fasta targetDB
@@ -374,7 +374,7 @@ For clustering, MMseqs2 `easy-cluster` and `easy-linclust` are available.
 These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files as input and output. MMseqs2 provides many modules to transform, filter, execute external programs and search. However, these modules use the MMseqs2 database formats, instead of the FASTA/FASTQ format. For optimal efficiency, we recommend to use MMseqs2 workflows and modules directly.
     
 
-### Search
+### Searching
 
 Before searching, you need to convert your FASTA file containing query
 sequences and target sequences into a sequence DB. You can use the query
