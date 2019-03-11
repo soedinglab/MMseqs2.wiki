@@ -25,7 +25,7 @@ Table of Contents
         - [Use the Docker image](#use-the-docker-image)
         - [Set up the BASH command completion](#set-up-the-bash-command-completion)
     - [Getting Started](#getting-started)
-        - [Usage of mmseqs commands](#Usage-of-mmseqs-commands)
+        - [Usage of MMseqs2 modules](#usage-of-mmseqs2-modules)
         - [Easy workflows](#easy-workflows)
         - [Searching](#searching)
         - [Clustering](#clustering)
@@ -334,28 +334,29 @@ database. Test data (a query and a target database for the sequence
 search and a database for the clustering) are stored in the `examples`
 folder.
 
-### Usage of mmseqs commands 
+### Usage of MMseqs2 modules
 
-MMseqs commands and workflows have the structure 
+Calls to MMseqs2 modules and workflows have the structure:
 
-        mmseqs command input_files output_files args [options]
+        mmseqs module input_db output_db args [options]
 
-Command stands for one of many commands or _workflows_ such as search, easy-search, createdb etc., args stands for other obligatory arguments the command might need, and options can be given to change parameter settings or modify the behaviour of the command in some way. Workflows and commands are the same from the user perspective. Internally, workflows are bash scripts chaining elementary mmseqs commands and other workflows together.
+`module` stands for one of many modules or workflows such as `search`, `easy-search`, `createdb`, etc. `args` stands for other obligatory paths/filenames the module needs, and `options` can be optionally given to change parameter settings or modify the behavior of the module in some way. Workflows and modules are the same from the user perspective. Internally, workflows are shell scripts chaining elementary MMseqs2 module and other workflows together.
 
-You can get information about any mmseqs command by simply calling it without arguments and options, e.g.
-       
+You can get information about any MMseqs2 module by simply calling it without arguments and options, e.g.
+
        mmseqs createdb
 
-It will give a short description, the _usage_, and a list of the most important options. The usage explains the syntax of the command. For example "mmseqs createdb" will give you its usage as
+It will give a short description, the usage, and a list of the most important options. The usage explains the syntax of the command. For example `mmseqs createdb` will give you its usage as:
 
        Usage: <i:fastaFile1[.gz]> ... <i:fastaFileN[.gz]> <o:sequenceDB> [options]
 
-<...> denote files, <i:...> and <o:...> denote input and output files, respectively, brackets [] indicate that what is enclosed is optional, whereas everything not enclosed in [] cannot be omitted.  
+`<...>` denote files, `<i:...>` and `<o:...>` denote input and output files, respectively, brackets `[]` indicate that what is enclosed is optional, whereas everything not enclosed in `[]` cannot be omitted.
 
+An extended list of parameters can be shown by adding the `-h` flag to the MMseqs2 call:
 
+       mmseqs createdb -h
 
-
-### Easy workflows 
+### Easy workflows
 We provide `easy` workflows to search and cluster. The `easy-search` searches directly with a FASTA/FASTQ file against a either another FASTA/FASTQ file or an already existing MMseqs2 target database.
         
         mmseqs createdb examples/DB.fasta targetDB
