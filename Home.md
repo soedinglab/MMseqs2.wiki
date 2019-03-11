@@ -445,7 +445,7 @@ Read more about searching [here](#batch-sequence-searching-using-mmseqs-search).
 
 ### Clustering
 
-Before clustering, convert your FASTA database into the MMseqs database (DB) format:
+Before clustering, convert your FASTA database into the MMseqs2 database (DB) format:
 
     $ mmseqs createdb examples/DB.fasta DB
 
@@ -484,7 +484,7 @@ Read more about clustering [here](#clustering-databases-using-mmseqs-cluster).
 ### Linclust
 Linclust is a clustering in linear time.  It is magnitudes faster but a bit less sensitive than [clustering](#clustering). 
 
-Before clustering, convert your FASTA database into the MMseqs database (DB) format:
+Before clustering, convert your FASTA database into the MMseqs2 database (DB) format:
 
     $ mmseqs createdb examples/DB.fasta DB
 
@@ -598,7 +598,7 @@ MMseqs2 has more than 30 modules in total. We provide modules for clustering, se
 Description of Workflows
 ------------------------
 
-The workflow of MMseqs2 combines the modules in are bash scripts. The executing script can be found in the temporary directory.
+MMseqs2 workflows combine modules in shell scripts. The executed script can be found in the respective temporary directory.
 
 ### Batch Sequence Searching using `mmseqs search`
 
@@ -2100,7 +2100,7 @@ To run a search regression test execute the following steps:
     $ wget https://bitbucket.org/martin_steinegger/mmseqs-benchmark/raw/master/scripts/run_codeship_pipeline.sh
     $ chmod +x run_codeship_pipeline.sh
 
-    # change three varialbes in this file edit the following variables:
+    # change three variables in this file edit the following variables:
     # If you dont have AVX2 on the machine just comment all lines containing MMSEQSAVX
 
 `BASE_DIR="$HOME/clone/regression_test”`
@@ -2140,4 +2140,4 @@ Replace ASan with MSan, UBsan or TSan for the other sanitizers. CMake will error
 
 License Terms
 -------------
-The software is made available under the terms of the GNU General Public License v3.0. Its contributors assume no responsibility for errors or omissions in the software.
+The software is made available under the terms of the GNU General Public License v3. Its contributors assume no responsibility for errors or omissions in the software.
