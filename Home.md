@@ -25,7 +25,7 @@ Table of Contents
         - [Use the Docker image](#use-the-docker-image)
         - [Set up the BASH command completion](#set-up-the-bash-command-completion)
     - [Getting Started](#getting-started)
-        - [Usage of MMseqs2 modules](#usage-of-mmseqs2-modules)
+        - [Usage of MMseqs2 Modules](#usage-of-mmseqs2-modules)
         - [Easy workflows](#easy-workflows)
         - [Searching](#searching)
         - [Clustering](#clustering)
@@ -53,7 +53,7 @@ Table of Contents
         - [Local alignment of prefiltering sequences using `mmseqs align`](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
         - [Clustering sequence database using `mmseqs clust`](#clustering-sequence-database-using-mmseqs-clust)
     - [File Formats](#file-formats)
-        - [MMseqs database format](#mmseqs-database-format)
+        - [MMseqs2 database format](#mmseqs-database-format)
         - [Manipulating the database](#manipulating-the-database)
         - [Sequence database format](#sequence-database-format)
         - [Prefiltering format](#prefiltering-format)
@@ -70,7 +70,7 @@ Table of Contents
             - [Convert HHsuite HMMs into a profile](#convert-hhsuite-hmms-into-a-profile)
         - [Identifier parsing](#identifier-parsing)
     - [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
-        - [Prefiltering module](#prefiltering-module)
+        - [Prefiltering Module](#prefiltering-module)
             - [Memory Consumption](#memory-consumption)
             - [Runtime](#runtime)
             - [Disk Space](#disk-space)
@@ -218,7 +218,7 @@ brew install mmseqs2
 ```
 
 #### Install static Linux version
-The following commands will download the lastest MMseqs2 version, extract it and sets the `PATH` variable. 
+The following commands will download the latest MMseqs2 version, extract it and sets the `PATH` variable. 
 
 If your computer supports AVX2 use:
 ```
@@ -318,7 +318,7 @@ docker build -t mmseqs2 .
 ```
 
 ### Set up the BASH command completion 
-MMseqs comes with a bash command and parameter auto completion by pressing tab. The bash completion for subcommands and parameters can be installed by adding the following lines to your $HOME/.bash_profile:
+MMseqs2 comes with a bash command and parameter auto completion by pressing tab. The bash completion for subcommands and parameters can be installed by adding the following lines to your $HOME/.bash_profile:
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
     source /Path to MMseqs2/util/bash-completion.sh
@@ -346,7 +346,7 @@ You can get information about any MMseqs2 module by simply calling it without ar
 
        mmseqs createdb
 
-It will give a short description, the usage, and a list of the most important options. The usage explains the syntax of the command. For example `mmseqs createdb` will give you its usage as:
+It will give a short description, the usage, and a list of the most important options. The usage explains the syntax of the module. For example `mmseqs createdb` will give you its usage as:
 
        Usage: <i:fastaFile1[.gz]> ... <i:fastaFileN[.gz]> <o:sequenceDB> [options]
 
@@ -538,7 +538,7 @@ Overview of Folders in MMseqs
 
 -   `util`: Contains the Bash parameter completion script.
 
-Overview of important MMseqs2 Commands
+Overview of important MMseqs2 Modules
 ----------------------------
 
 MMseqs2 contains five workflows that combine the core MMseqs2
@@ -941,9 +941,9 @@ following program call does an all-against-all prefiltering:
 
     $ mmseqs prefilter sequenceDB sequenceDB resultDB_pref
 
-`sequenceDB` is the base name of the mmseqs databases produced from the
+`sequenceDB` is the base name of the MMseqs2 databases produced from the
 FASTA sequence databases by `mmseqs createdb`, the prefiltering results
-are stored in the mmseqs database files `resultDB_pref`
+are stored in the MMseqs2 database files `resultDB_pref`
 and`prefilterDB.index`.
 
 For *sequence search* two different input databases are usually used: a
@@ -1058,9 +1058,9 @@ the representative with the most connections.
 File Formats
 -------------------
 
-### MMseqs database format
+### MMseqs2 database format
 
-Most MMseqs2 commands consume and produce files in the MMseqs database format. 
+Most MMseqs2 modules consume and produce files in the MMseqs2 database format. 
 The format is inspired by ffindex (https://github.com/soedinglab/ffindex_soedinglab), which was developed by Andreas Hauser. 
 It avoids drastically slowing down the file system when millions of files would 
 need to be written or accessed, e.g. one file per query sequence 
@@ -1777,8 +1777,8 @@ The score per column is a better measure of the degree of similarity than the ac
 
  
 ### How to restart a search or clustering workflow
-MMseqs checks if files are already computed in the `tmpDir` and skips already computed results. 
-To restart delete temporary result files from the crashing step that were created by MMseqs and restart the workflow with the same program call again. You can recognize the temporary files that should be deleted by their file ending `.[0-9]+`. 
+MMseqs2 checks if files are already computed in the `tmpDir` and skips already computed results. 
+To restart delete temporary result files from the crashing step that were created by MMseqs2 and restart the workflow with the same program call again. You can recognize the temporary files that should be deleted by their file ending `.[0-9]+`. 
 
 If the job crashed while merging files they can be merged manually using ffindex_build (https://github.com/soedinglab/ffindex_soedinglab). For example, if the merge step of the alignment fails while using 56 threads then the result could be recovered by using the following command.
 
@@ -1803,7 +1803,7 @@ There is a chance that the best hit is not found but the chances are low. Prefil
 
 If any hit is good enough add the '--max-accept 1' option to gain a further speedup.
 
-### How does MMseqs handle low complexity
+### How does MMseqs2 handle low complexity
 MMseqs2 uses tantan to reduces low complexity effects on the query and target database. 
 
 Query sequences are handled by an amino acid local compositional bias correction. In prefilter and alignment stages we apply a correction to substitution matrix scores assigning lower scores to the matches of amino acids that are overrepresented in the local sequence neighborhood. To switch the compositional bias correction on and off use `--comp-bias-corr`. 
@@ -2023,7 +2023,7 @@ Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. 
 1.0 fastest - 8.5 sensitive. The sensitivity between 8 to 8.5 should be as sensitive as BLAST. 
 For detailed explanation see section
-[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
+[Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 ### Clustering Workflow
 
@@ -2049,7 +2049,7 @@ sequence identity threshold.
 
 Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. For detailed explanation see section
-[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
+[Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
 `--min-seq-id [float] list matches above this sequence identity [0.0:1.0] (default=0.0).`
 Read more about how MMseqs2 computes sequence identity in section 
