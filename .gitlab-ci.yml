@@ -1,6 +1,8 @@
 before_script:
-  - apt-get update -qq && apt-get install -y -qq pandoc gawk
+  - apt-get update -qq
+  - apt-get install -y -qq pandoc gawk
+  - apt-get -y -qq --no-install-recommends install texlive-latex-base texlive-fonts-recommended texlive-latex-extra lmodern
 
 pandoc:
   script:
-  - ./make-pdf.sh
+    - ./make-pdf.sh
