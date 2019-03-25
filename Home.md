@@ -47,6 +47,7 @@ Table of Contents
         - [Taxonomy assignment using `mmseqs taxonomy`](#taxonomy-assignment-using-mmseqs-taxonomy)
             - [Prerequisites](#prerequisites)
             - [Classification](#classification)
+        - [Reciprocal Best Hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
     - [Description of Core Modules](#description-of-core-modules)
         - [Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
             - [Set sensitivity `-s` parameter](#set-sensitivity--s-parameter)
@@ -917,6 +918,34 @@ As a final step we can now use `createtaxdb` to annotate our sequence database.
 mmseqs createtaxdb sequenceDB taxidmapping ncbi-taxdump tmp  
 ``` 
 
+### Reciprocal Best Hit using `mmseqs rbh`
+
+Given two protein sets 'A' and 'B', MMseqs2 can search in two directions and report pairs ('a','b'), such that 'b' is the highest scoring hit of 'a' and 'a' is the highest scoring hit of 'b':
+
+
+    $ mmseqs createdb Aproteins.fasta Adb
+    $ mmseqs createdb Bproteins.fasta Bdb
+    $ mmseqs rbh Adb Bdb ABrbh tmp
+
+To obtain the results in m8 format:
+
+    $ mmseqs convertalis Adb Bdb ABrbh ABrbh.m8
+
+
+##### Behind the scenes
+
+The workflow searches with each 'a' against the targets in 'B'. It retains for each 'a' its single best hit (if it has at least one) as a candidate. It then similarly searches and retains candidates in the other direction. No correction for composition bias nor low complexity masking is performed (`--comp-bias-corr 0` and `--mask 0`) to assure the bitscores remain the same irrespective of the search direction. Next, the candidates are examined and if the pair ('a','b') is also found in the direction ('b','a') with the same bitscore - it is reported as an RBH-pair.
+
+
+Of note, in case of equalities the pairing is not well-defined and currently `rbh` does not deal with them (reflected in taking a single candidate in each direction). This can result in the following edge cases:
+* 'a' has two equal top-scoring hits: 'b1' and 'b2' and each of them has 'a' as its best hit, `rbh` will report either ('a','b1') or ('a','b2') (but not both).
+* 'a' has two equal top-scoring hits: 'b1' and 'b2'. 'b1' has 'a' as its best hit but 'b2' doesn't (has a better hit). Since only one candidate is taken for 'a', it might be 'b2' and in this case, the pair ('a','b1') will not be reported.
+
+
+Finally, please note that E-values are not used to determine pairing but they are used as a cutoff for the searches (`rbh` uses the default value of `-e` and this can be changed, if needed).
+
+
+ 
 Description of Core Modules
 ---------------------------
 
