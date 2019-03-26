@@ -934,16 +934,9 @@ To obtain the results in m8 format:
 
 ##### Behind the scenes
 
-The workflow searches with each 'a' against the targets in 'B'. It retains for each 'a' its single best hit (if it has at least one) as a candidate. It then similarly searches and retains candidates in the other direction. No correction for composition bias nor low complexity masking is performed (`--comp-bias-corr 0` and `--mask 0`) to assure the bitscores remain the same irrespective of the search direction. Next, the candidates are examined and if the pair ('a','b') is also found in the direction ('b','a') with the same bitscore - it is reported as an RBH-pair.
-
-
-Of note, in case of equalities the pairing is not well-defined and currently `rbh` does not deal with them (reflected in taking a single candidate in each direction). This can result in the following edge cases:
-* 'a' has two equal top-scoring hits: 'b1' and 'b2' and each of them has 'a' as its best hit, `rbh` will report either ('a','b1') or ('a','b2') (but not both).
-* 'a' has two equal top-scoring hits: 'b1' and 'b2'. 'b1' has 'a' as its best hit but 'b2' doesn't (has a better hit). Since only one candidate is taken for 'a', it might be 'b2' and in this case, the pair ('a','b1') will not be reported.
-
-
+The workflow searches with each 'a' against the targets in 'B'. It retains for each 'a' the maximal bitscore it got with any of its hits (denoted 'x'). It then searches with each 'b' against targets in A and retains its best scoring hit(s). If among these, 'a' is found with the score 'x', the pair ('a','b') will be reported as an RBH pair.
+Importantly, no correction for composition bias nor low complexity masking is performed during the searches (`--comp-bias-corr 0` and `--mask 0`) to assure the bitscores remain the same irrespective of the search direction.
 Finally, please note that E-values are not used to determine pairing but they are used as a cutoff for the searches (`rbh` uses the default value of `-e` and this can be changed, if needed).
-
 
  
 Description of Core Modules
