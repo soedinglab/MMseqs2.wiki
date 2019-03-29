@@ -2111,7 +2111,7 @@ We would also like to thank the developers of the open source librarys used in M
 *  [blast2lca](https://github.com/emepyc/Blast2lca)
 *  [sse2neon](https://github.com/jratcliff63367/sse2neon)
 *  [zstd](https://github.com/facebook/zstd)
-*  [tinyexpr][https://github.com/codeplea/tinyexpr]
+*  [tinyexpr](https://github.com/codeplea/tinyexpr)
 
 Developers Guide
 -------------
