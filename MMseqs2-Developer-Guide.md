@@ -162,7 +162,7 @@ Especially, do not use:
 * functional programming
 * inheritance (think about it very carefully, its usually a lot less useful than it appears)
 
-You will still find some `std::stringstreams` littered throughout our codebase, we are trying to progressivly get rid of those and not to add any new ones.
+You will still find some `std::stringstream` littered throughout our codebase, we are trying to progressivly get rid of those and not to add any new ones.
 
 Some modern C++ features are very useful.
 For example, `std::vector::emplace_back` can avoid memory allocations for example:
