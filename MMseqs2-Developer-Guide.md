@@ -1,4 +1,5 @@
-# Braces
+# Code Style
+## Braces
 Braces are also used where they would be optional
 Braces are used with if, else, for, do and while statements, even when the body is empty or contains only a single statement.
 
@@ -34,7 +35,7 @@ if (true)
 {
 ```
 
-## General naming guideline
+## Naming guideline
 Write your names as descriptive and long as necessary, but also as short as possible.
 Example: Use `weights` instead of `wg`. Do not unnecessarily expand the name to `sequenceWeights`, if its clear from the context that you are dealing with a sequence. However, if you dealing with `profileWeights` and `sequenceWeights` in the same context, feel free to use longer names.
 
@@ -62,7 +63,7 @@ Example: `computedValues` or `index`
 Local variable names are written in lowerCamelCase.
 Even when final and immutable, local variables are not considered to be constants, and should not be styled as constants.
 
-# Whitespacing
+## Whitespacing
 Be generous with white spacing horizontally, but try to keep code compact vertically. 
 
 ```
@@ -147,23 +148,24 @@ Allocate memory as early as possible. Try not to allocate memory on the heap ins
     }
 ```
 
-# C++ Standards
+# C++ Standard
 
 Try to avoid using too many C++ features. MMseqs2 is coded in a way where we do not use not too many concepts from modern C++.
 Generally you have to support GCC 4.8, this is enforced by the Continous Integration system.
-It is more like C style C++. We do use classes to organize code. Some STL functionality should be used `std::string`, `std::vector`, sometimes `std::map` (careful!).
-However, weights any new C++ concept heavily and try to avoid them as much as possible.
+It is more like C style C++. We do use classes to organize code. Some STL functionality should be used `std::string`, `std::vector`, sometimes also `std::map` (careful!).
+However, weight any new C++ concept heavily and try to avoid them as much as possible.
 
 Especially, do not use:
-* auto
-* streams (they are extremely slow, instead use `std::string s; s.reserve(10000);` outside a loop and inside `s.append(); s.clear();`)
-* smart pointer (try to use RAII for allocation as much as possible)
+* `auto`
+* streams (they can be extremely slow, instead use `std::string s; s.reserve(10000);` outside a loop and inside `s.append(...); s.clear();`)
+* smart pointers (try to use RAII for allocation as much as possible)
 * functional programming
-* inheritance (think about it very carefully, its usually less useful than it appears)
+* inheritance (think about it very carefully, its usually a lot less useful than it appears)
 
 You will still find some `std::stringstreams` littered throughout our codebase, we are trying to progressivly get rid of those and not to add any new ones.
 
-Some modern C++ features are very useful. `std::vector::emplace_back` can avoid memory allocations for example:
+Some modern C++ features are very useful.
+For example, `std::vector::emplace_back` can avoid memory allocations for example:
 ```
 // two allocations
 vector.push_back(Struct(1, 2, 3));
@@ -174,7 +176,6 @@ vector.emplace_back(1, 2, 3);
 # MMseqs2 specific advice
 
 ## Code reuse
-
 Take a look at all the classes in the `src/common` subfolder.
 They contain a lot of useful stuff like `Util`, `FileUtil`, `MathUtil`, `Itoa`, etc.
 Try not to reimplement stuff that exists already.
@@ -195,7 +196,6 @@ A new command generally looks something like this:
 ```
 
 # Before commiting code
-
 ## Compiler warnings
 Do not leave any compiler warnings in your code. Most of the time they might be false positives. 
 However, sometimes they hide real issues. Continous integration runs with `-Werror` and will fail when it finds any warnings.
@@ -208,7 +208,6 @@ Make sure to not use Bash specific features. `#!/bin/sh` means that are POSIX sh
 The MMseqs2 Windows builds run with the busybox ash shell, if you are a bit careful about your scripts, you will automatically gain Windows support.
 
 ## Regression test
-
 The regression test runs most workflows such as search, profile search, profile-profile, target-profile, clustering, linclustm etc. after every commit.
 It compares their values against known good ones and fails if they don't match.
 
