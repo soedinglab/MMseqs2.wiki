@@ -63,9 +63,10 @@ Example: `computedValues` or `index`
 Local variable names are written in lowerCamelCase.
 Even when final and immutable, local variables are not considered to be constants, and should not be styled as constants.
 
-## Whitespacing
+## Whitespace
 Be generous with white spacing horizontally, but try to keep code compact vertically. 
 
+Here a `_` characters indicates where you should be placing a space character:
 ```
 if_(int_name)_{
 ____int_test_=_1_+_(1_+_x);
