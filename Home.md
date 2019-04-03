@@ -1613,10 +1613,12 @@ alignment module depends essentially on two parameters:
     results per query sequence. 
 
 -   The option `--max-rejected` defines the maximum number of rejected
-    sequences for a query until the calculation of alignments stops. A
-    reject is an alignment whose statistics don’t satisfy the search
-    criteria such as coverage threshold, e-value threshold etc. Per
-    default, `--max-rejected` is set to `INT_MAX`, i.e. all alignments
+    sequences for a query until the calculation of alignments stops.
+    The results of the prefilter are aligned from highest ungapped alignment score to lowest.   
+    We increase a rejection counter after each alignment that does not fulfill the alignment criteria such 
+    coverage threshold, e-value threshold etc. If the counter is greater than `--max-rejected` then it stops the 
+    alignment and does not take a look at any further prefiter hits. The counter is reset whenever an alignment 
+    is accepted. Per default, `--max-rejected` is set to `INT_MAX`, i.e. all alignments
     until `--max-seqs` alignments are calculated.
     
 -   The option `--alignment-mode` controls which part of the alignment should be computed.
