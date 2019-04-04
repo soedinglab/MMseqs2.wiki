@@ -55,7 +55,7 @@ Table of Contents
         - [Clustering sequence database using `mmseqs clust`](#clustering-sequence-database-using-mmseqs-clust)
     - [File Formats](#file-formats)
         - [MMseqs2 database format](#mmseqs2-database-format)
-        - [Manipulating the database](#manipulating-the-database)
+        - [Manipulating databases](#manipulating-databases)
         - [Sequence database format](#sequence-database-format)
         - [Prefiltering format](#prefiltering-format)
         - [Alignment format](#alignment-format)
@@ -1137,15 +1137,15 @@ to use the MMseqs2 database directly without converting it to FASTA
 format.
 
 
-### Manipulating the database
-The data file of the databases can not be altered easily since any change would break the offset in the `.index` file. MMseqs2 module will create new databases rather than change existing once.
-There are modules to manipulate the database like `createsubdb`, `filterdb`, `concatdbs`, `mergedbs` and `apply`. 
+### Manipulating databases
+The data file of the databases can not be altered easily since any change would break the offset in the `.index` file. MMseqs2 module create new databases rather than changing existing ones.
+We have a heap of modules to manipulate MMseqs2 database, such as `createsubdb`, `filterdb`, `concatdbs`, `mergedbs` and `apply`. 
 
-It is possible to alter the `.index` file. It is possible to create a subset of the index. 
-For example this mechanism can be used to create a database with only sequence greater 100 length 
+Altering the content of the `.index` file is possible. You can, for example, create a subset of the index. 
+This mechanism could be used to create a database with only sequence longer than 100 residues. 
    
     mmseqs createdb seqDb.fas seqDb
-    # here we select member that are greater 100 
+    # here we select member that are greater 100 (also count the newline and null bytes)
     awk '$3 > 102 {print $1}' seqDb.index > ids.gt100
     mmseqs createsubdb ids.gt100 seqDb seqDb.gt100
     mmseqs createsubdb ids.gt100 seqDb_h seqDb.gt100_h
