@@ -257,10 +257,6 @@ You can install the latest stable version of MMseqs2 for Mac OS with [Homebrew](
 ```
 brew install mmseqs2
 ```
-The MMseqs2 built from the latest git commit can be installed with the following command:
-```
-brew install https://raw.githubusercontent.com/soedinglab/mmseqs2/master/Formula/mmseqs2.rb --HEAD
-```
 This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
 
 #### Install static Mac OSX version 
