@@ -212,9 +212,38 @@ The MMseqs2 Windows builds run with the busybox ash shell, if you are a bit care
 The regression test runs most workflows such as search, profile search, profile-profile, target-profile, clustering, linclustm etc. after every commit.
 It compares their values against known good ones and fails if they don't match.
 
-Test your code before commiting code by using the regression test:
+To run a search regression test execute the following steps: 
+    
+    # download the runner script and set permissions 
+    $ wget https://bitbucket.org/martin_steinegger/mmseqs-benchmark/raw/master/scripts/run_codeship_pipeline.sh
+    $ chmod +x run_codeship_pipeline.sh
 
-https://github.com/soedinglab/MMseqs2/wiki#regression-test
+    # change three variables in this file edit the following variables:
+    # If you dont have AVX2 on the machine just comment all lines containing MMSEQSAVX
+
+`BASE_DIR="$HOME/clone/regression_test”`
+`MMSEQSSSE="$HOME/clone/build/src/mmseqs”`
+`MMSEQSAVX="$HOME/clone/build_avx2/src/mmseqs"`
+
+    # run script and set CI_COMMIT_ID to some non-empty string (in our CI system this is automatically set to the git commit).
+    $ CI_COMMIT_ID="TESTING" ./run_codeship_pipeline.sh
+
+    # The script will return an error code != 0 if there is a regression in sensitivity of MMseqs2. The error code can be checked with "echo $?".  
+    $ [ $? -eq 1 ] && echo "Error"
+
+It will print a report with sensitivity AUCs it achieved and then error out if it did not achieve the minimum AUCs. Currently 0.235 for normal sequence searches and 0.331 for profile searches.
+
+You can also use our Docker images to run this benchmark:
+
+    cd mmseqs-folder
+    docker build -t mmseqs2 .
+    git clone https://bitbucket.org/martin_steinegger/mmseqs-benchmark.git
+    cd mmseqs-benchmark
+    docker build -t mmseqs-benchmark .
+
+The regression test passed, if the second image exits cleanly.
+Please note, some users don't have permissions to access the unix socket to communicate with the Docker engine.
+In such a case, run the commands above as "sudo docker build ..."
 
 The script that runs the regression test is found here:
 
@@ -223,3 +252,13 @@ https://bitbucket.org/martin_steinegger/mmseqs-benchmark/raw/master/scripts/run_
 There is also a docker image that runs the regression test:
 
 https://bitbucket.org/martin_steinegger/mmseqs-benchmark/raw/master/Dockerfile
+
+## Sanitizers
+
+MMseqs2 can be built with [ASan](https://github.com/google/sanitizers/wiki/AddressSanitizer)/[MSan](https://github.com/google/sanitizers/wiki/MemorySanitizer)/[UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)/[TSan](https://clang.llvm.org/docs/ThreadSanitizer.html) support by specifying calling:
+
+```
+cmake -DHAVE_SANITIZER=1 -DCMAKE_BUILD_TYPE=ASan ...
+```
+
+Replace ASan with MSan, UBsan or TSan for the other sanitizers. CMake will error and abort if your compiler does not support the respective sanitizer.
