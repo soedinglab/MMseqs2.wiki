@@ -7,9 +7,9 @@ Table of Contents
     - [Summary](#summary)
     - [System Requirements](#system-requirements)
         - [Check system requirements](#check-system-requirements)
-            - [Linux](#linux)
-            - [MacOS](#macos)
-            - [Windows](#windows)
+            - [Linux](#check-system-requirements-under-linux)
+            - [MacOS](#check-system-requirements-under-macos)
+            - [Windows](#check-system-requirements-under-windows)
     - [Installation](#installation)
         - [Install MMseqs2 for Linux](#install-mmseqs2-for-linux)
             - [Install with Linuxbrew](#install-with-linuxbrew)
@@ -169,6 +169,7 @@ and disk space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
 
 To check if MMseqs2 supports your system execute the following commands, depending on your operating system:
+
 #### Check system requirements under Linux
 ```
 [[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
