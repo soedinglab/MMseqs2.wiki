@@ -13,10 +13,10 @@ Table of Contents
         - [Install with Linuxbrew](#install-with-linuxbrew)
         - [Install static Linux version](#install-static-linux-version)
         - [Compile from source under Linux](#compile-from-source-under-linux)
-    - [Install MMseqs2 for Mac OSX](#install-for-osx)
+    - [Install MMseqs2 for macOS](#install-for-macos)
         - [Install with homebrew](#install-with-homebrew)
-        - [Install static Mac OSX version](#install-static-mac-osx-version)
-        - [Compile from source under Mac OSX](#compile-from-source-under-mac-osx)
+        - [Install static macOS version](#install-static-macos-version)
+        - [Compile from source under macOS](#compile-from-source-under-macos)
     - [Install MMseqs2 for Windows](#install-mmseqs2-for-windows)
         - [Install static Windows/cygwin version](#install-static-windows-version)
         - [Compile from source under Windows](#compile-from-source-under-windows)
@@ -149,7 +149,7 @@ System Requirements
 -------------------
 
 MMseqs2 runs on modern UNIX operating systems and is tested on Linux
-and OSX. Additionally, we are providing a preview version for Windows.
+and macOS. Additionally, we are providing a preview version for Windows.
 
 The alignment and prefiltering modules are using with SSE4.1 (or optionally AVX2) and
 OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
@@ -187,13 +187,13 @@ The `mmseqs.bat` script will print a message if it is run on an unsupported syst
 
 Installation
 ------------
-MMseqs2 can be installed for Linux, Max OSX, or Windows by
+MMseqs2 can be installed for Linux, macOS, or Windows by
 
 (1) downloading a statically compiled version (see below),
 
 (2) compiling the from source (see below), 
 
-(3) using [Homebrew](https://github.com/Homebrew/brew) (for Max OSX) or [Linuxbrew](https://github.com/Linuxbrew/brew) 
+(3) using [Homebrew](https://github.com/Homebrew/brew) (for macOS) or [Linuxbrew](https://github.com/Linuxbrew/brew) 
 ```
 brew install mmseqs2
 ```
@@ -245,17 +245,17 @@ make install
 export PATH=$(pwd)/bin/:$PATH
 ```
 
-### Install MMseqs2 for Mac OSX
+### Install MMseqs2 for macOS
 
-#### Install with homebrew
+#### Install with Homebrew
 
-You can install the latest stable version of MMseqs2 for Mac OS with [Homebrew](https://github.com/Homebrew/brew) by executing
+You can install the latest stable version of MMseqs2 for macOS with [Homebrew](https://github.com/Homebrew/brew) by executing
 ```
 brew install mmseqs2
 ```
 This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
 
-#### Install static Mac OSX version 
+#### Install static macOS version 
 Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have wget installed, install it with homebrew using "brew install wget".)
 
 If your computer supports AVX2, use:
@@ -271,10 +271,10 @@ tar xvzf mmseqs-osx-static_sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-#### Compile from source under Mac OSX
-:exclamation: Please install the `gcc@7 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
+#### Compile from source under macOS
+:exclamation: Please install the `gcc@8 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
 ```
-CXX="$(brew --prefix)/bin/g++-7" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+CC="gcc-8" CXX="g++-8" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
 
