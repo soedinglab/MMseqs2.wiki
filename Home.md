@@ -13,7 +13,7 @@ Table of Contents
         - [Install with Linuxbrew](#install-with-linuxbrew)
         - [Install static Linux version](#install-static-linux-version)
         - [Compile from source under Linux](#compile-from-source-under-linux)
-    - [Install MMseqs2 for macOS](#install-for-macos)
+    - [Install MMseqs2 for macOS](#install-mmseqs2-for-macos)
         - [Install with homebrew](#install-with-homebrew)
         - [Install static macOS version](#install-static-macos-version)
         - [Compile from source under macOS](#compile-from-source-under-macos)
