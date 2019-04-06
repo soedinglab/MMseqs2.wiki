@@ -1082,7 +1082,7 @@ need to be written or accessed, e.g. one file per query sequence
 in a many-to-many sequence search. MMseqs2 databases hide these files from
 the file system by storing them in a single data file. The *data file* `<name>`
 contains the data records, i.e. the contents of the file, concatenated and separated
-by \0 characters. A second, *index file* `<name>.index` contains for 
+by `\0` characters. A second, *index file* `<name>.index` contains for 
 each numerical identifies (corresponding to the file name) 
 the position of the corresponding data record in the data file. The `<name>.dbtype` contains the database type e.g. Protein, Nucleotide, ...  
 
@@ -1113,8 +1113,8 @@ have offset positions 0, 9, 25, 35 and the data record sizes are 9,
 15, 10, and 12 respectively. 
 
 Databases can contain optimal a dbtype (file extension `.dbtype`). For sequence database there are three db types amino acid, nucleotide and profile.
-The dbtype just contains a number in binary format. In case the `.dbtype` is missing it is possible to create a dbtype file the following.
-        
+The dbtype just contains a number in binary format. In case the `.dbtype` is missing it is possible to create a `.dbtype` file with the following commands.
+
     # Amino acid sequence database
     awk 'BEGIN { printf(\"%c%c%c%c\",0,0,0,0); exit; }' > seqDb.dbtype
     # Nucleotide sequence database
@@ -1151,7 +1151,7 @@ This mechanism could be used to create a database with only sequence longer than
 ### Sequence database format
 
 The sequence database consists of two databases the sequence data and the header. `createdb` takes an FASTA/FASTQ[.gz|.bz] as input and creates two six files.
-Each line in the sequence data file is a separate sequence followed by an null byte '\0'. E.g. the following data file has four sequences.  
+Each line in the sequence data file is a separate sequence followed by an null byte `\0`. E.g. the following data file has four sequences.  
    
     MPNGASLCVRFRAHGDAPFFSRD
     \0MEVVERHAMFGGEMLTFTHLSASCGFAM
@@ -1193,9 +1193,11 @@ The ID is the database accession code, a numerical identifier (ID) for the query
 assigned by `createdb`. 
 
 Each line in a data record reports on one matched database sequence and 
-has the following format (white space = \tab):
+has the following format (white space between columns contains one tab character):
 
-    targetID  ungappedScore  diagonal
+```
+targetID  ungappedScore  diagonal
+```
 
 where `targetID` is the database identifier of the matched sequence,
 the ungapped score of the match, and `diagonal` is the
@@ -1226,9 +1228,11 @@ Each data record consists of the alignment results for one query sequence.
 The ID of the queries was assigned by `createdb`.
 
 Each line in a data record reports on match, i.e., one database sequence
-aligned to the query. It has the following format (white space = \tab)
+aligned to the query. It has the following format (white space between columns contains one tab character):
 
-    targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen  [alnCigar]
+```
+targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen  [alnCigar]
+```
 
 Here, `targetID` is the database identifier of the matched sequence,
 `alnScore` is the bit score of the alignment in half bits, `seqIdentity`
