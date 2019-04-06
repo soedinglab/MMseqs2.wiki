@@ -1817,9 +1817,9 @@ Each workflow uses a different set of default parameters that can be changed.
 How to run MMseqs2 on multiple servers using MPI
 ------------------------------------------------
 
-MMseqs2 can run on multiple cores and servers using OpenMP (OMP) and
+MMseqs2 can run on multiple cores and servers using OpenMP and
 message passing interface (MPI). MPI assigns database splits to each
-servers and each server computes them using multiple cores (OMP).
+servers and each server computes them using multiple cores (OpenMP).
 Currently `prefilter`, `align`, `result2profile`, `swapresults` can take
 advantage of MPI. To parallelize the time-consuming k-mer matching and
 gapless alignment stages prefilter among multiple servers, two different
