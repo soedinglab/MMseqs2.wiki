@@ -13,4 +13,5 @@ footer-left: \quad
 logo: images/mmseqs2-logo.png
 logo-width: 250
 colorlinks: true
+beamer: false
 ...
