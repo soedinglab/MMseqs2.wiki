@@ -1,0 +1,16 @@
+---
+title: MMseqs2 User Guide
+author:
+- Martin Steinegger
+- Milot Mirdita
+- Eli Levy Karin 
+- Lars von den Driesch
+- Clovis Galiez
+- Johannes Söding
+book: true
+titlepage: true
+footer-left: \quad
+logo: images/mmseqs2-logo.png
+logo-width: 250
+colorlinks: true
+...
