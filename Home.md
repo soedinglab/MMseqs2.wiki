@@ -170,16 +170,16 @@ To check if MMseqs2 supports your system execute the following commands, dependi
 
 #### Check system requirements under Linux
 ```
-[[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
-cat /proc/cpuinfo | grep -c sse4_1 > /dev/null && echo "SSE4.1 Supported" || echo "SSE4.1 Unsupported"
-cat /proc/cpuinfo | grep -c avx2 > /dev/null && echo "AVX2 Supported" || echo "AVX2 Unsupported"
+[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
+grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+grep -q avx2 /proc/cpuinfo && echo "AVX2: Yes" || echo "AVX2: No"
 ```
 
-#### Check system requirements under MacOS
+#### Check system requirements under macOS
 ```
-[[ $(uname -m) == "x86_64" ]] && echo "64bit Supported" || echo "64bit Unsupported"
-sysctl -a | grep machdep.cpu.features | grep -c SSE4.1 > /dev/null && echo "SSE4.1 Supported" || echo "SSE4.1 Unsupported"
-sysctl -a | grep machdep.cpu.leaf7_features | grep -c AVX2 > /dev/null && echo "AVX2 Supported" || echo "AVX2 Unsupported"
+[ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
+sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+sysctl machdep.cpu.leaf7_features | grep -q AVX2 && && echo "AVX2: Yes" || echo "AVX2: No"
 ```
 
 #### Check system requirements under Windows
