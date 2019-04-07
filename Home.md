@@ -1068,7 +1068,7 @@ It is possible to speed best hits searches by stepwise increasing `-s`. MMseqs2 
 
 The following graphic shows the average AUC sensitivity versus speed-up factor relative to BLAST for 637,000 test searches. White numbers in plot symbols give number of search iterations.
 
-![Prefilter sense](images/mmseqs2-sense.png)
+![Prefilter sensitivity vs. speed](images/mmseqs2-sense.png)
 
 It is furthermore possible to use change the k-mer lengths, which are
 used in the prefiltering. Longer k-mers are more sensitive, since they
