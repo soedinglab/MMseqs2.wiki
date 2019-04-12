@@ -335,7 +335,7 @@ Calls to MMseqs2 modules and workflows have the structure:
 mmseqs module input_db output_db args [options]
 ```
 
-`module` stands for one of many modules or workflows such as `search`, `easy-search`, `createdb`, etc. `args` stands for other obligatory paths/filenames the module needs, and `options` can be optionally given to change parameter settings or modify the behavior of the module in some way. Workflows and modules are the same from the user perspective. Internally, workflows are shell scripts chaining elementary MMseqs2 module and other workflows together.
+`module` stands for one of many modules or workflows such as `search`, `easy-search`, `createdb`, etc. `args` stands for other obligatory paths/filenames the module needs, and `options` can be optionally given to change parameter settings or modify the behavior of the module in some way. Workflows and modules are the same from the user perspective. Internally, workflows are shell scripts chaining elementary MMseqs2 module and other workflows together. A list of all available modules can be printed with `mmseqs -h`.
 
 You can get information about any MMseqs2 module by simply calling it without arguments and options, e.g.
 
@@ -555,8 +555,8 @@ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_new_updated DB_update_c
 Read more about the cluster updating [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
 
 
-Overview of Folders in MMseqs
------------------------------
+Overview of Folders in MMseqs2
+------------------------------
 
 -   `bin`: `mmseqs`
 
@@ -601,7 +601,7 @@ Workflows:
 
 
 
-And the four core modules:
+And the five core modules:
 
 -   `mmseqs prefilter`: Computes k-mer similarity scores between all
     sequences in the query database and all sequences in the target
@@ -622,7 +622,7 @@ And the four core modules:
     database based on Smith Waterman alignment scores of the sequence
     pairs computed by `mmseqs align`.
 
-MMseqs2 has more than 30 modules in total. We provide modules for clustering, searching, alignments, taxonomy, and data transformation. For a complete list of all available modules, execute `mmseqs` without arguments.
+MMseqs2 has more than 96 modules in total. We provide modules for clustering, searching, alignments, taxonomy, and data transformation. For a complete list of all available modules, execute `mmseqs` without arguments.
 
 Description of Workflows
 ------------------------
@@ -634,7 +634,7 @@ MMseqs2 workflows combine modules in shell scripts. The executed script can be f
 ![Search workflow](images/search-workflow.png)
 
 For searching a database, query and target database have to be converted
-by `createdb` in order to use them in MMseqs. The search can be executed
+by `createdb` in order to use them in MMseqs2. The search can be executed
 by typing:
 
 ```
@@ -648,7 +648,9 @@ second one profiles are used to search against sequences.
 
 MMseqs2 will use the output for the first iteration sequence-sequence
 search to computes a profile (result2profile). The profile will be used
-as input in the next search iteration.
+as input in the next search iteration. Accepted hits are aligned only once and 
+removed from later iterations. 
+
 
 ```
 mmseqs search queryDB targetDB outDB tmp --num-iterations 2
@@ -669,43 +671,44 @@ iterative searches or if a target database will be reused several times.
 However reading the index can be bottle neck when using a network file
 systems (NFS). It is recommended to keep the index on a local hard
 drive. If storing the index file on a local hard drive is not possible
-and the NFS is a bottleneck than do not precompute the index. MMseqs2
-will compute an index on the fly which reduces the IO volume by roughly
-a factor of seven.
+and the NFS is a bottleneck than there are two solutions. (1) Load the index 
+into main memory using the module `touchdb`, MMseqs2 can be forced to use the main memory 
+database by using the paramter `--db-load-mode 3`. (2) Do not create an 
+index, MMseqs2 will compute an index on the fly this reduces the IO 
+volume by roughly a factor of seven.
 
-The underlying algorithm is explained in more detail in section
+More details to the underlying search algorithm can be found here:
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the important parameter list can be found in
 section [Search Workflow](#search-workflow).
 
 ### Translated Sequence Searching 
-The search workflow can handle nucleotide as query or target database. It will trigger a search similar to BLASTX or TBLASTN (respectively). The search detects open reading frames on all six frames and translates them into proteins. As default the minimum codon length of 30 (10 amino acids) is used.
+The search workflow can perform translated search with nucleotide databases on either query and target or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX (respectively). The search uses the module `extractorfs` to detect all open reading frames (orfs) on all six frames and translates them into proteins. As default MMseqs2 extracts all orfs per frame starting from any codon until a stop codon occurs `--orf-start-mode` 1 that are longer 30 amino acids (`--min-length` 30). All orfs are translated by `translatenucs` using the canonical translation table `--translation-table` 1. After the protein/protein search all alignments will be offseted to the respective nucleotide corrdinates by the `offsetalignment` module.
 	
-To perform a search like BLASTX or TBLASTN create your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
+To perform a translated search create your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
 
 ```         
-mmseqs createdb ecoli.fna ecoli_genome --dont-split-seq-by-len
+mmseqs createdb ecoli.fna ecoli_genome 
 mmseqs createdb ecoli.faa ecoli_proteins
 ```
 
-A BLASTX like search can be triggered using the nucleotide database on the query database side.
+A nucleotide/protein (BLASTX) search can be triggered using the nucleotide database on the query database side.
 
 ```
 mmseqs search ecoli_genome ecoli_proteins alnDB tmp
 ```
 
-A TBLASTN like search can be triggered using the nucleotide database on the target database side.
+A protein/nucleotide (TBLASTN) search can be triggered using the nucleotide database on the target database side.
 
 ```
 mmseqs search ecoli_proteins ecoli_genome alnDB tmp
 ```
 
-A TBLASTX for translated nucleotide databases on query and target sides search. 
+A translated nucleotide/nucleotide (TBLASTX) search can be trigged using the flag `--search-type 2`
 
 ```
 mmseqs search genome_orfs_aa ecoli_genome alnDB tmp --search-type 2
 ````
 
-Each translated search uses the an six frame translation `extractorf`. All extracted ORFs are translated into proteins by `translatenucs` and then searched by the `search` workflow. The `offsetalignment` module will offset the alignment position to the `orf start position + alignment start * 3`.
 
 ### Mapping Very Similar Sequences using `mmseqs map`
 The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
