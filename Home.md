@@ -1978,7 +1978,7 @@ Using this iterative approach can speed up best-hit-searches 4-10 times.
 
 There is a chance that the best hit is not found but the chances are low. Prefilter hits found at a lower sensitivity threshold, have more highly conserved k-mers in common. This effect can be reduced if a higher start sensitivity is used (--start-sens 4).
 
-If any hit is good enough add the '--max-accept 1' option to gain a further speedup.
+If any hit is good enough add the `--max-accept 1` option to gain a further speedup.
 
 ### How does MMseqs2 handle low complexity
 MMseqs2 uses tantan to reduces low complexity effects on the query and target database. 
