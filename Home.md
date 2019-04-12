@@ -84,6 +84,7 @@ Table of Contents
         - [Disk Space](#disk-space-2)
     - [Workflows](#workflows)
 - [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
+- [How to run MMseqs2 on multiple servers using batch systems](#how-to-run-mmseqs2-on-multiple-servers-using-batch-systems)
 - [Frequently Asked Questions](#frequently-asked-questions)
     - [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
     - [How does MMseqs2 compute the sequence identity](#how-does-mmseqs2-compute-the-sequence-identity)
@@ -912,7 +913,16 @@ Each line of the result file `taxonomyResult.tsv` will contain a tab separated l
 The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
 We implemented modules to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
- 
+
+E.g. it is possible to extract all sequences from a specific part of the taxonomic tree. Here is an example that  extract all sequence that are part of the viral branch of taxonomical tree
+
+```
+mmseqs filtertaxdb targetDB taxonomyResult taxonomyResult.virus --taxon-list 10239
+awk '$3 != 1 {print}' taxonomyResult.virus > taxonomyResult.virus.id
+mmseqs createsubdb taxonomyResult.virus.id queryDB queryDB.virus
+mmseqs createsubdb taxonomyResult.virus.id queryDB_h queryDB.virus_h
+```
+
 ##### Manually Annotate a sequence database with taxonomic information
 Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
 
@@ -1820,7 +1830,7 @@ each cascaded clustering step.
 Each workflow uses a different set of default parameters that can be changed.
 
 How to run MMseqs2 on multiple servers using MPI
-------------------------------------------------
+----------------------------------------------------
 
 MMseqs2 can run on multiple cores and servers using OpenMP and
 message passing interface (MPI). MPI assigns database splits to each
@@ -1874,6 +1884,12 @@ RUNNER="mpirun -np 42" mmseqs search queryDB targetDB resultDB tmp --local-tmp /
 ```
 
 Passing this parameter will write the temporary files of each server (created by its cores) on the indicated path (local disk) and reduce the number of temporary files handled on the shared disk.
+
+How to run MMseqs2 on multiple servers using batch systems 
+----------------------------------------------------------
+MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm ...).
+Before using the normal batch system it please make sure that the system does not support MPI.
+The MPI solution is prefered since it distribute the load behaviour. 
 
 Frequently Asked Questions
 --------------------------
