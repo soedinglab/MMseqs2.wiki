@@ -1902,15 +1902,15 @@ Spliting the query database can be used to distribute the load, MMseqs2 has a mo
 
   # create header database to support full mmseqs functionallity
   # this step can be used if queryDB is used in down stream steps
-  for file in $(ls "${QUERYDB}_split"*_$SPLITS); do
-       mmseqs createsubdb "${file}".index "${QUERYDB}_h" "${file}"_h
+  for file in $(ls "${QUERYDB}_split"_*_$SPLITS); do
+      mmseqs createsubdb "${file}".index "${QUERYDB}_h" "${file}"_h
   done
 
   # submit job  
   split=0
-  for file in $(ls "${QUERYDB}_split"*_$SPLITS); do
-     bsub mmseqs search "${file}" targetDB aln_${split} tmp
-     ((split++))
+  for file in $(ls "${QUERYDB}_split"_*_$SPLITS); do
+      bsub mmseqs search "${file}" targetDB aln_${split} tmp
+      ((split++))
   done
 ```
 
