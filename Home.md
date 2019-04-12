@@ -1887,7 +1887,7 @@ Passing this parameter will write the temporary files of each server (created by
 
 How to run MMseqs2 on multiple servers using batch systems 
 ----------------------------------------------------------
-MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm, lsf, ...).
+MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm, moab, lsf, ...).
 However, the MPI solution is prefered if avialable since it optimizes the distribution of computing load. 
 Spliting the query database can be used to distribute the load, MMseqs2 has a module called `splitdb` that splits the database in `--split N` chunks. Each can be submitted seperate to the grid system. 
 
