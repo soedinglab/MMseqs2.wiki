@@ -2076,7 +2076,7 @@ mmseqs result2profile seqDB1 seqDB2 resultDB1 profileDB1
 # search with profiles against consensus sequences of seqDB1
 mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches  # Add your cluster criteria here
 # cluster the results 
-mmseqs clust profileDB1 resultDB2 profileDB1_clu`
+mmseqs clust profileDB1 resultDB2 profileDB1_clu
 ```
 
 ### How to create a HHblits database
