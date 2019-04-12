@@ -1887,9 +1887,9 @@ Passing this parameter will write the temporary files of each server (created by
 
 How to run MMseqs2 on multiple servers using batch systems 
 ----------------------------------------------------------
-MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm ...).
-Before using the normal batch system it please make sure that the system does not support MPI.
-The MPI solution is prefered since it distribute the load behaviour. 
+MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm, lsf, ...).
+However, the MPI solution is prefered since it optimizes the distribution of computing load. 
+
 
 Frequently Asked Questions
 --------------------------
