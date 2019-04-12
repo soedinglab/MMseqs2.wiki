@@ -1409,6 +1409,8 @@ The following field are supported
 * **tcov**        Fraction of target sequence covered by alignment
 * **empty**       Dash column '-'
 
+We support the SAM format using `--format-mode 1`, the AS tag contains the raw score, NM is the miss match count. 
+
 ### Clustering format
 
 #### Internal cluster format
