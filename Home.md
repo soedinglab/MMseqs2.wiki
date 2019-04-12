@@ -2281,6 +2281,7 @@ We would also like to thank the developers of the open source librarys used in M
 *  [ALP Library](https://www.ncbi.nlm.nih.gov/CBBresearch/Spouge/html_ncbi/html/bib/alp_lib_v1_93.html)
 *  [TANTAN](http://cbrc3.cbrc.jp/tantan/)
 *  [Open MP Template Library](http://freecode.com/projects/omptl)
+*  [ksw](https://github.com/lh3/ksw2)
 *  [kseq](https://github.com/attractivechaos/klib/blob/master/kseq.h)
 *  [iota](https://github.com/miloyip/itoa-benchmark)
 *  [blast2lca](https://github.com/emepyc/Blast2lca)
