@@ -683,7 +683,7 @@ More details to the underlying search algorithm can be found here:
 section [Search Workflow](#search-workflow).
 
 ### Translated Sequence Searching 
-The search workflow can perform translated search with nucleotide databases on either query and target or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX (respectively). The search uses the module `extractorfs` to detect all open reading frames (orfs) on all six frames and translates them into proteins. As default MMseqs2 extracts all orfs per frame starting from any codon until a stop codon occurs `--orf-start-mode` 1 that are longer 30 amino acids (`--min-length` 30). All orfs are translated by `translatenucs` using the canonical translation table `--translation-table` 1. After the protein/protein search all alignments will be offseted to the respective nucleotide corrdinates by the `offsetalignment` module.
+The search workflow can perform translated searches with nucleotide databases on either query or target, or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX respectively. The search uses the `extractorfs` module to detect all open reading frames (ORFs) on all six frames and translates them into proteins. Per default, MMseqs2 extracts all ORFs per frame starting from any codon until a stop codon occurs (`--orf-start-mode 1`) that are longer than 30 amino acid residues (`--min-length 30`). All ORFs are translated by the `translatenucs` module using the canonical translation table (`--translation-table 1`). After the protein-protein search all alignments will be offset to the original nucleotide corrdinates by the `offsetalignment` module.
 	
 To perform a translated search create your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
 
@@ -1888,8 +1888,26 @@ Passing this parameter will write the temporary files of each server (created by
 How to run MMseqs2 on multiple servers using batch systems 
 ----------------------------------------------------------
 MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm, lsf, ...).
-However, the MPI solution is prefered since it optimizes the distribution of computing load. 
+However, the MPI solution is prefered if avialable since it optimizes the distribution of computing load. 
+Spliting the query database can be used to distribute the load, MMseqs2 has a module called `splitdb` that splits the database in `--split N` chunks. Each can be submitted seperate to the grid system. 
 
+```
+  # script to splits the database in 3 parts and submit them to the grid
+  # split query db
+  SPLITS=3
+  mmseqs createdb queryDB.fasta queryDB 
+  mmseqs splitdb queryDB queryDBSplitted --split $SPLITS
+  # set header database
+  for file in $(ls queryDBSplitted*_$SPLITS); do
+       mmseqs createsubdb "${file}".index queryDB_h "${file}"_h
+  done
+  # submit job  
+  split=0
+  for file in $(ls queryDBSplitted*_$SPLITS); do
+     bsub mmseqs search "${file}" targetDB aln_${split} tmp
+     ((split++))
+  done
+```
 
 Frequently Asked Questions
 --------------------------
