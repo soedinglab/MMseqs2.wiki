@@ -1895,15 +1895,20 @@ Spliting the query database can be used to distribute the load, MMseqs2 has a mo
   # script to splits the database in 3 parts and submit them to the grid
   # split query db
   SPLITS=3
-  mmseqs createdb queryDB.fasta queryDB 
-  mmseqs splitdb queryDB queryDBSplitted --split $SPLITS
-  # set header database
-  for file in $(ls queryDBSplitted*_$SPLITS); do
-       mmseqs createsubdb "${file}".index queryDB_h "${file}"_h
+  QUERYFASTA=queryDB.fasta
+  QUERYDB=queryDB
+  mmseqs createdb "${QUERYFASTA}" "${QUERYDB}" 
+  mmseqs splitdb "${QUERYDB}" "${QUERYDB}_split" --split $SPLITS
+
+  # create header database to support full mmseqs functionallity
+  # this step can be used if queryDB is used in down stream steps
+  for file in $(ls "${QUERYDB}_split"*_$SPLITS); do
+       mmseqs createsubdb "${file}".index "${QUERYDB}_h" "${file}"_h
   done
+
   # submit job  
   split=0
-  for file in $(ls queryDBSplitted*_$SPLITS); do
+  for file in $(ls "${QUERYDB}_split"*_$SPLITS); do
      bsub mmseqs search "${file}" targetDB aln_${split} tmp
      ((split++))
   done
