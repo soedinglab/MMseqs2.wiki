@@ -790,14 +790,14 @@ Therefore, we strongly recommend to use cascaded clustering especially
 to cluster larger databases and to obtain maximum sensitivity.
 
 #### Clustering modes
-All clustering modes transforms the alignment results into an undirected graph. In this graph notation, the verticies represents the sequences, which are connected by an edge. An edge between sequences are introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
+All clustering modes transform the alignment results into an undirected graph. In this graph notation, each vertex (i.e. node) represents a sequence, which is connected to other sequences by edges. An edge between a pair of sequences is introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
 
-Greedy Set cover (`--cluster-mode 0`) algorithm is an approximation for the NP-complete optimization problem called set cover. 
+The Greedy Set cover (`--cluster-mode 0`) algorithm is an approximation for the NP-complete optimization problem called set cover. 
 
 ![Set Cover clustering](images/cluster-mode-setcover.png)
 
-Greedy set cover removes the node with most connections and all connected nodes. These forms a cluster and the procedure repeats until all nodes are in a cluster.
-The greedy set cover is followed by a reassignment step. Cluster member are assigned to another cluster centroid if their alignment score was higher. 
+Greedy set cover works by iteratively selecting the node with most connections and all its connected nodes to form a cluster and repeating until all nodes are in a cluster.
+The greedy set cover is followed by a reassignment step. A Cluster member is assigned to another cluster centroid if their alignment score was higher. 
 
 Connected component (`--cluster-mode 1`) uses transitive connection to cover more remote homologs.
 
