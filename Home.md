@@ -490,7 +490,7 @@ mmseqs createseqfiledb DB DB_clu DB_clu_seq
 mmseqs result2flat DB DB DB_clu_seq DB_clu_seq.fasta
 ```
 
-Read more about clustering [here](#clustering-databases-using-mmseqs-cluster).
+Read more about clustering [here](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust).
 
 ### Linclust
 Linclust is a clustering in linear time.  It is magnitudes faster but a bit less sensitive than [clustering](#clustering). 
