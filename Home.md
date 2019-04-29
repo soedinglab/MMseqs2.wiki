@@ -901,6 +901,30 @@ Each line of the result file `taxonomyResult.tsv` will contain a tab separated l
 
 The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
+The taxonomy result can be summarized by in a kraken style report using the `taxonomyreport` module. 
+
+```
+mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
+```  
+
+The report is a hierarchical view on the classifcation data. 
+
+```
+5.6829  362     362     0       no rank unidentified
+94.3171 6008    43      1       no rank root
+87.8493 5596    126     131567  no rank   cellular organisms
+42.5903 2713    79      2759    superkingdom        Eukaryota
+32.8257 2091    38      33154   no rank       Opisthokonta
+24.0502 1532    2       33208   kingdom         Metazoa
+23.8776 1521    3       6072    no rank           Eumetazoa
+23.2810 1483    49      33213   no rank             Bilateria
+14.2857 910     2       33511   no rank               Deuterostomia
+13.9560 889     3       7711    phylum                  Chordata
+13.3124 848     0       89593   subphylum                         Craniata  
+```
+
+The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) taxonomy identifier, (4) rank and (5) taxonomical name. 
+
 We implemented modules to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
 
 E.g. it is possible to extract all sequences from a specific part of the taxonomic tree. Here is an example that  extract all sequence that are part of the viral branch of taxonomical tree
