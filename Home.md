@@ -907,7 +907,7 @@ The taxonomy result can be summarized by in a kraken style report using the `tax
 mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
 ```  
 
-The report is a hierarchical view on the classifcation data. 
+The report shows a taxon tree with read counts and mapped fractions. 
 
 ```
 5.6829  362     362     0       no rank unidentified
