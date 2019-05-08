@@ -885,7 +885,7 @@ mmseqs createdb target.fasta targetDB
 mmseqs createtaxdb targetDB tmp
 ```
 
-By default, `createtaxdb` downloads the Uniprot id mapping file, and thus only support Uniprot identifiers. To create a taxonomy database from an existing NCBI BLAST database (such as nr or nt), see the section [Create a sequence database with taxonomic information from an existing BLAST database](#reate-a-sequence-database-with taxonomic-information-from-an-existing-blast-database) . For any other sequence databases, the mapping must be created manually, as described in section 
+By default, `createtaxdb` downloads the Uniprot id mapping file, and thus only support Uniprot identifiers. To create a taxonomy database from an existing NCBI BLAST database (such as nr or nt), see the section [Create a sequence database with taxonomic information from an existing BLAST database](#create-a-sequence-database-with taxonomic-information-from-an-existing-blast-database) . For any other sequence databases, the mapping must be created manually, as described in section 
 [Manually annotate a sequence database with taxonomic information](#manually-annotate-a-sequence-database-with-taxonomic-information)
 
 #### Classification
