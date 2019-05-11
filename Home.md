@@ -2165,7 +2165,10 @@ One can turn the output of a search (or clustering) into a HHblits database. You
 ```
 mmseqs search DBquery DBtarget searchOut tmp -a
 mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
-mpirun -np 2 cstranslate_mpi -i searchMsa -o searchMsa_cs219 -A /path/to/cs219.lib -D /path/to/context_data.lib -x 0.3 -c 4 -I ca3m
+# MPI version 
+mpirun -np 2 cstranslate_mpi -i searchMsa -o searchMsa_cs219 -x 0.3 -c 4 -I ca3m
+# no MPI version 
+mpirun -np 2 cstranslate -i searchMsa -o searchMsa_cs219 -f -x 0.3 -c 4 -I ca3m
 ```
 
 The files `/path/to/cs219.lib` and `/path/to/context_data.lib` are provided in the "data" subfolder of your HH-suite installation. The parameters `-x 0.3 -c 4` have been empirically found to perform well.
