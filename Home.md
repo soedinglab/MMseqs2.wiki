@@ -901,7 +901,7 @@ Each line of the result file `taxonomyResult.tsv` will contain a tab separated l
 
 The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
 
-The taxonomy result can be summarized in a Kraken-style report using the `taxonomyreport` module. This format is compatible with the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian).
+The taxonomy result can be summarized in a Kraken-style report using the `taxonomyreport` module. 
 
 ```
 mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
@@ -924,6 +924,11 @@ The report shows a taxon tree with read counts and mapped fractions.
 ```
 
 The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name. 
+
+This report can be visualised using the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian):
+
+![Pavian Screenshot](https://user-images.githubusercontent.com/516060/57724972-fc62a180-7659-11e9-8378-d4ede7ab36be.png)
+
 
 We implemented modules to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
 
