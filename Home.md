@@ -2264,16 +2264,24 @@ mmseqs clust sequence result clu
 ```
 
 ### How to search small query sets fast 
-It is crucial for single query set searches that the target database resides in main memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs for each query. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
+MMseqs2 can perform single querys fast if the whole index fits into memory by using memory-mapped file I/O (mmap). If the target database is not in memory, MMseqs2 needs to load GBs from the hard disk for each query, which will take minutes. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
+
+First we need to setup the database by creating a database with `createdb`, index it `createindex` and then load the index into memory `touchdb`. 
 
 ```
 mmseqs createdb targetDB.fasta targetDB
 mmseqs createindex targetDB tmp
-mmseqs touch targetDB
-mmseqs search queryDB targetDB aln tmp --db-load-mode 2
+mmseqs touchdb targetDB
 ```
 
-The `touch` module fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying the whole precomputed index into memory. This saves, for a large database, minutes of copying from the storage system into RAM. However, this is less efficient for large query sets.
+Once the database is in memory it is possible to run instant searches against it by using the `--db-load-mode 2`
+
+```
+mmseqs search queryDB targetDB aln tmp --db-load-mode 2
+mmseqs convertalis queryDB targetDB aln aln.m8 --db-load-mode 2
+```
+
+The `touchdb` module fetches the precomputed index database into memory and `--db-load-mode 2` tells MMseqs2 to `mmap` the database instead of copying the whole precomputed index into memory. This saves, for a large database, minutes of copying from the storage system into RAM. However, this is less efficient for large query sets.
 
 The reason for this is that copying the index into memory will use transparent huge pages (on operating systems that support THP), which in turn results in less TLB cache misses during the prefiltering stage. For a large query set the use of THP results in 15-20% speed improvement of the prefiltering stage.
 
