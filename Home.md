@@ -2264,7 +2264,7 @@ mmseqs clust sequence result clu
 ```
 
 ### How to search small query sets fast 
-It is crucial for single (or small) query set searches that the target database resides in main memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs for each query. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
+It is crucial for single query set searches that the target database resides in main memory. If the target database is not in memory, MMseqs2 needs to fetch 100s of GBs for each query. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
 
 ```
 mmseqs createdb targetDB.fasta targetDB
