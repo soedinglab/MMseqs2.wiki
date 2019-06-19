@@ -1904,14 +1904,14 @@ with multiple server just call the search and add the RUNNER variable.
 The TMP folder has to be shared between all nodes (e.g. NFS)
 
 ```
-RUNNER="mpirun -np 42" mmseqs search queryDB targetDB resultDB tmp
+RUNNER="mpirun -pernode -np 42" mmseqs search queryDB targetDB resultDB tmp
 ```
 
 For clustering just call the clustering. The TMP folder has to be shared
 between all nodes (e.g. NFS)
 
 ```
-RUNNER="mpirun -np 42" mmseqs cluster DB clu tmp
+RUNNER="mpirun -pernode -np 42" mmseqs cluster DB clu tmp
 ```
 
 #### Write temporary files to local disk when running with MPI 
