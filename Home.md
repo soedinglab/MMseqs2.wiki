@@ -662,7 +662,7 @@ However reading the index can be bottle neck when using a network file
 systems (NFS). It is recommended to keep the index on a local hard
 drive. If storing the index file on a local hard drive is not possible
 and the NFS is a bottleneck than there are two solutions. (1) Load the index 
-into main memory using the module `touchdb`, MMseqs2 can be forced to use the main memory 
+into main memory using the module `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch), MMseqs2 can be forced to use the main memory 
 database by using the paramter `--db-load-mode 3`. (2) Do not create an 
 index, MMseqs2 will compute an index on the fly this reduces the IO 
 volume by roughly a factor of seven.
@@ -2266,12 +2266,14 @@ mmseqs clust sequence result clu
 ### How to search small query sets fast 
 MMseqs2 can perform single querys fast if the whole index fits into memory by using memory-mapped file I/O (mmap). If the target database is not in memory, MMseqs2 needs to load GBs from the hard disk for each query, which will take minutes. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
 
-First we need to setup the database by creating a database with `createdb`, index it `createindex` and then load the index into memory `touchdb`. 
+First we need to setup the database by creating a database with `createdb`, index it `createindex` and then load the index into memory `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch). 
 
 ```
 mmseqs createdb targetDB.fasta targetDB
 mmseqs createindex targetDB tmp
 mmseqs touchdb targetDB
+# alternative using vmtouch
+vmtouch -l -d -t targetDB.idx
 ```
 
 Once the database is in memory it is possible to run instant searches against it by using the `--db-load-mode 2`
