@@ -253,6 +253,22 @@ There is also a docker image that runs the regression test:
 
 https://bitbucket.org/martin_steinegger/mmseqs-benchmark/raw/master/Dockerfile
 
+## Inspecting crashes on real data
+MMseqs2 is designed for large-scale data analysis so if a crash occurs on real data it is often not possible to reproduce the run and debug it in a source-code editor (e.g., visual studio code). It is therefore recommended to compile MMseqs2 with 
+```
+-DCMAKE_BUILD_TYPE=RelWithDebInfo
+```
+Any post-crash core dump file can then be inspected by running:
+```
+gdb /path/to/mmseqs path/to/core/file
+```
+You can first inspect the stack trace with 'bt'. This should give you an idea of the mmseqs function and line of code that started the trouble. using 'frame number' can allow zooming in on a particular frame. Other useful options include re-running the code using gdb and setting breakpoints. For example, 'b abort' and 'b exit' will set breakpoints upon any exit of abort in the code. 
+
+To run gdb on mmseqs2 with its arguments type: 
+```
+gdb --args /path/to/mmseqs mmseqs2-arg1 mmseqs2-arg2 mmseqs2-arg3 ...
+```
+
 ## Sanitizers
 
 MMseqs2 can be built with [ASan](https://github.com/google/sanitizers/wiki/AddressSanitizer)/[MSan](https://github.com/google/sanitizers/wiki/MemorySanitizer)/[UBSan](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html)/[TSan](https://clang.llvm.org/docs/ThreadSanitizer.html) support by specifying calling:
