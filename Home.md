@@ -957,9 +957,10 @@ blastdbcmd -db nt -entry all -outfmt "%a %T" > nt.fna.taxidmapping
 ```
 
 Finally, the `createdb` and `createtaxdb` modules use the information to create a complete MMSeqs2 database:
+
 ```
 mmseqs createdb nt.fna nt.fnaDB
-mmseqs createtaxdb nt.fnaDB nt.fna.taxidmapping taxonomy/ nt.fnaDB.tmp
+mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.fna.taxidmapping
 ```
 
 
