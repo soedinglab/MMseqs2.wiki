@@ -209,15 +209,15 @@ The following commands will download the latest MMseqs2 version, extract it and 
 
 If your computer supports AVX2 use:
 ```
-wget https://mmseqs.com/latest/mmseqs-static_avx2.tar.gz 
-tar xvzf mmseqs-static_avx2.tar.gz
+wget https://mmseqs.com/latest/mmseqs-linux-avx2.tar.gz 
+tar xvzf mmseqs-linux-avx2.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 If your computer supports SSE4.1 use:
 ```
-wget https://mmseqs.com/latest/mmseqs-static_sse41.tar.gz 
-tar xvzf mmseqs-static_sse41.tar.gz
+wget https://mmseqs.com/latest/mmseqs-linux-sse41.tar.gz 
+tar xvzf mmseqs-linux-sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
@@ -250,14 +250,14 @@ Alternatively, you can download and install the newest commit using our statical
 
 If your computer supports AVX2, use:
 ```
-wget https://mmseqs.com/latest/mmseqs-osx-static_avx2.tar.gz
-tar xvzf mmseqs-osx-static_avx2.tar.gz
+wget https://mmseqs.com/latest/mmseqs-osx-avx2.tar.gz
+tar xvzf mmseqs-osx-avx2.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 If your computer supports SSE4.1, use:
 ```
-wget https://mmseqs.com/latest/mmseqs-osx-static_sse41.tar.gz
-tar xvzf mmseqs-osx-static_sse41.tar.gz
+wget https://mmseqs.com/latest/mmseqs-osx-sse41.tar.gz
+tar xvzf mmseqs-osx-sse41.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
@@ -275,7 +275,7 @@ The latest version is always available on:
 ```
 https://mmseqs.com/latest/mmseqs-win64.zip
 ```
-Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please always keep the `mmseqs.bat` script one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
+Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please keep the `mmseqs.bat` script always one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
 
 The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
 
