@@ -1024,7 +1024,7 @@ As a final step we can now use `createtaxdb` to annotate our sequence database.
 
 ```
 # now we can use createtaxdb with our own mapping.
-mmseqs createtaxdb sequenceDB taxidmapping ncbi-taxdump tmp  
+mmseqs createtaxdb sequenceDB tmp --ncbi-tax-dump ncbi-taxdump --tax-mapping-file taxidmapping
 ``` 
 
 ### Reciprocal Best Hit using `mmseqs rbh`
