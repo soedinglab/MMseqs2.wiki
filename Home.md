@@ -1033,7 +1033,7 @@ It is possible to extract sequences or results based on taxonomy from databases.
         mmseqs tsv2db sequenceDB_mapping sequenceDB_mapping.taxdb --output-dbtype 8
         # extract human
         mmseqs filtertaxdb sequenceDB sequenceDB_mapping.taxdb sequenceDB_mapping.human.taxdb --taxon-list 9606
-        awk '$3 > 1{print}' sequenceDB_mapping.human.taxdb.index > sequenceDB_mapping.human.taxdb.ids
+        awk '$3 != 1{print}' sequenceDB_mapping.human.taxdb.index > sequenceDB_mapping.human.taxdb.ids
         mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB humanDB
         mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB_h humanDB_h
         mmseqs convert2fasta humanDB humanDB.fasta
