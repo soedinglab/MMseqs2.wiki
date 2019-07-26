@@ -215,8 +215,8 @@ It compares their results against known good ones and fails if they don't match.
 To run the regression test suite execute the following steps: 
 
 ```
-git clone https://bitbucket.org/martin_steinegger/mmseqs-benchmark.git
-./mmseqs-benchmark/run_regression.sh path-to-mmseqs-binary intermediate-files-scratch-directory
+git submodule update --init
+./util/regression/run_regression.sh full-path-to-mmseqs-binary intermediate-files-scratch-directory
 ```
 
 It will print a report telling if it passed or failed each test.
