@@ -2055,6 +2055,20 @@ for i in $(seq 0 55); do ffindex_build -a aln{,.tmp.index} -d aln.$i  -i aln.ind
 LC_ALL=C sort --parallel 28 -n -k 1,1 aln.tmp.index > aln.index
 ```
 
+If you change the parameters of the command call than the whole result is recomputed. We have a flag called `--force-reuse` to use the last temoprary results also if parameters are changed. 
+
+### How to control the speed of the search
+There are several parameters to improve the search speed. Here is a list of the most important once:
+ 
+*  `-s` controls how many similar k-mers should be produced during the seeding stage. This is the most important parameter for speed, a lower value is fast but less senstive and a higher one is sensitive but slower. The default search is already sensitive (default: 5.7)
+*  `--exact-kmer-matching` turns off the similar k-mers and performs only an exact k-mer search (default: 0) 
+*  `--max-accapet` controls how many hits should be accepted by the alignment out of `--max-seqs` (default: 300) prefilter hits. Setting a limit will increase the speed of the alignment (default: 2^15)
+*  `--max-reject` aligns until N consecutive alignments are rejected and stops. The rejected counter is reset after a hit got accepted (default: 2^15) 
+*  `--diag-score` this decides if ungapped alignment scoring is enabled. For highly redundant database it can make sense to turn off the ungapped alignment to speed up the search. (Default: 1)
+*  `--db-load-mode` controls the behaviour how the database is loaded into memory, the main considertions  It make sense to consider switching from 
+
+The reason for this is that copying the index into memory will use transparent huge pages (on operating systems that support THP), which in turn results in less TLB cache misses during the prefiltering stage. For a large query set the use of THP results in 15-20% speed improvement of the prefiltering stage.
+
 ### How to find the best hit the fastest way
 MMseqs2 can apply an iterative approach to speed up best-hit-searches. It will start searching with the lowest sensitivity defined with `--start-sens` and search until the target sensitivity `-s` is reached.
 The amount of steps to reach `-s` can be defined with `--sens-steps`. 
