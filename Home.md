@@ -942,6 +942,46 @@ mmseqs createsubdb taxonomyResult.virus.id queryDB queryDB.virus
 mmseqs createsubdb taxonomyResult.virus.id queryDB_h queryDB.virus_h
 ```
 
+##### Create a taxonomy SILVA database
+If you want to classify using the RNA [SILVA](https://www.arb-silva.de/) database than you need to create NCBI like taxonomy from the SILVA database. Following is a script that to download the current SILVA database and build a mmseqs taxonomy sequence database.
+
+```
+# build name.dmp, node.dmp from SILVA taxonomy
+wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.txt
+mkdir taxonomy/ && cd "$_"
+buildNCBITax=$(cat << 'EOF'
+BEGIN{
+  ids["root"]=1; 
+  print "1\t|\t1\t|\tno rank\t|\t-\t|" > "nodes.dmp"
+  print "1\t|\troot\t|\t-\t|\tscientific name\t|" > "names.dmp";
+} 
+{ n=split($1, a, ";"); 
+  gsub("domain", "superkingdom", $3);
+  ids[$1]=$2;
+  gsub(/[^,;]*;$/,"",$1); 
+  pname=$1; 
+  if(n==2){ 
+    pname="root"
+  }
+  pid=ids[pname];  
+  printf("%s\t|\t%s\t|\t%s\t|\t-\t|\n", $2, pid, $3) > "nodes.dmp";
+  printf("%s\t|\t%s\t|\t-\t|\tscientific name\t|\n",$2,a[n-1]) >"names.dmp"; 
+}
+EOF
+)
+awk -F'\t' "$buildNCBITax" tax_slv_ssu_*.txt
+touch merged.dmp 
+cd .. 
+
+# create the database SILVA database from Nr99 fasta
+wget ftp://ftp.arb-silva.de/current/Exports/SILVA_132_SSURef_Nr99_tax_silva_full_align_trunc.fasta.gz
+mmseqs createdb SILVA_132_SSURef_Nr99_tax_silva_full_align_trunc.fasta.gz SILVA_DB
+
+# add taxonomy to SILVA_DB
+wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.acc_taxid
+mmseqs createtaxdb SILVA_DB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file tax_slv_ssu_*.acc_taxid
+```
+
 ##### Create a sequence database with taxonomic information from an existing BLAST database
 It is easy to create  MMSeqs2 search databases with taxonomic information from pre-existing local BLAST databases, if BLAST+ is installed. The following example creates a MMSeqs2 database from NCBI's nt database, but it also works with any of the other BLAST databases including the nr protein database.
 
