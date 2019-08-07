@@ -1065,6 +1065,13 @@ As a final step we can now use `createtaxdb` to annotate our sequence database.
 # now we can use createtaxdb with our own mapping.
 mmseqs createtaxdb sequenceDB tmp --ncbi-tax-dump ncbi-taxdump --tax-mapping-file taxidmapping
 ``` 
+
+It is possible to inspect how many identifier have an assigned taxon with the following code
+
+```
+awk 'FNR==NR{f[$1]=$2; next} $1 in f{ print $2" has taxid "f[$1];} !($1 in f){print $2" has no taxid";} ' sequenceDB_mapping sequenceDB.lookup
+```
+
 ##### Extract sequences of a specific taxon from database
 It is possible to extract sequences or results based on taxonomy from databases. Here is an example how to extract sequences: 
 
