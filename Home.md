@@ -965,7 +965,7 @@ mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.
 ```
 
 ##### Create a sequence database with taxonomic information for SILVA
-If you want to classify using the RNA [SILVA](https://www.arb-silva.de/) database than you need to create NCBI like taxonomy from the SILVA database. Following is a script that to download the current SILVA database and build a mmseqs taxonomy sequence database.
+If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SILVA](https://www.arb-silva.de/) database than you need to create NCBI like taxonomy from the SILVA database. The following script downloads the current SILVA database and builds a mmseqs taxonomy sequence database.
 
 ```
 # build name.dmp, node.dmp from SILVA taxonomy
