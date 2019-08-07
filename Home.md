@@ -942,7 +942,30 @@ mmseqs createsubdb taxonomyResult.virus.id queryDB queryDB.virus
 mmseqs createsubdb taxonomyResult.virus.id queryDB_h queryDB.virus_h
 ```
 
-##### Create a taxonomy SILVA database
+##### Create a sequence database with taxonomic information from an existing BLAST database
+It is easy to create  MMSeqs2 search databases with taxonomic information from pre-existing local BLAST databases, if BLAST+ is installed. The following example creates a MMSeqs2 database from NCBI's nt database, but it also works with any of the other BLAST databases including the nr protein database.
+
+First, manually download the NCBI taxonomy database dump:
+```
+wget ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+mkdir taxonomy && tar -xxvf taxdump.tar.gz -C taxonomy
+```
+
+BLAST+'s `blastdbcmd` can be used to extract both the FASTA as well as the taxonomy mapping files:
+```
+blastdbcmd -db nt -entry all > nt.fna
+blastdbcmd -db nt -entry all -outfmt "%a %T" > nt.fna.taxidmapping
+```
+
+Finally, the `createdb` and `createtaxdb` modules use the information to create a complete MMSeqs2 database:
+
+```
+mmseqs createdb nt.fna nt.fnaDB
+mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.fna.taxidmapping
+```
+
+
+##### Create a taxonomy database from SILVA
 If you want to classify using the RNA [SILVA](https://www.arb-silva.de/) database than you need to create NCBI like taxonomy from the SILVA database. Following is a script that to download the current SILVA database and build a mmseqs taxonomy sequence database.
 
 ```
@@ -981,30 +1004,6 @@ mmseqs createdb SILVA_132_SSURef_Nr99_tax_silva_full_align_trunc.fasta.gz SILVA_
 wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.acc_taxid
 mmseqs createtaxdb SILVA_DB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file tax_slv_ssu_*.acc_taxid
 ```
-
-##### Create a sequence database with taxonomic information from an existing BLAST database
-It is easy to create  MMSeqs2 search databases with taxonomic information from pre-existing local BLAST databases, if BLAST+ is installed. The following example creates a MMSeqs2 database from NCBI's nt database, but it also works with any of the other BLAST databases including the nr protein database.
-
-First, manually download the NCBI taxonomy database dump:
-```
-wget ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
-mkdir taxonomy && tar -xxvf taxdump.tar.gz -C taxonomy
-```
-
-BLAST+'s `blastdbcmd` can be used to extract both the FASTA as well as the taxonomy mapping files:
-```
-blastdbcmd -db nt -entry all > nt.fna
-blastdbcmd -db nt -entry all -outfmt "%a %T" > nt.fna.taxidmapping
-```
-
-Finally, the `createdb` and `createtaxdb` modules use the information to create a complete MMSeqs2 database:
-
-```
-mmseqs createdb nt.fna nt.fnaDB
-mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.fna.taxidmapping
-```
-
-
 
 ##### Manually annotate a sequence database with taxonomic information
 Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
