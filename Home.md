@@ -1075,15 +1075,16 @@ awk 'FNR==NR{f[$1]=$2; next} $1 in f{ print $2" has taxid "f[$1];} !($1 in f){pr
 ##### Extract sequences of a specific taxon from database
 It is possible to extract sequences or results based on taxonomy from databases. Here is an example how to extract sequences: 
 
-        # create a taxDB from the taxonomy mapping file
-        mmseqs tsv2db sequenceDB_mapping sequenceDB_mapping.taxdb --output-dbtype 8
-        # extract human
-        mmseqs filtertaxdb sequenceDB sequenceDB_mapping.taxdb sequenceDB_mapping.human.taxdb --taxon-list 9606
-        awk '$3 != 1{print}' sequenceDB_mapping.human.taxdb.index > sequenceDB_mapping.human.taxdb.ids
-        mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB humanDB
-        mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB_h humanDB_h
-        mmseqs convert2fasta humanDB humanDB.fasta
-
+```
+# create a taxDB from the taxonomy mapping file
+mmseqs tsv2db sequenceDB_mapping sequenceDB_mapping.taxdb --output-dbtype 8
+# extract human
+mmseqs filtertaxdb sequenceDB sequenceDB_mapping.taxdb sequenceDB_mapping.human.taxdb --taxon-list 9606
+awk '$3 != 1{print}' sequenceDB_mapping.human.taxdb.index > sequenceDB_mapping.human.taxdb.ids
+mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB humanDB
+mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB_h humanDB_h
+mmseqs convert2fasta humanDB humanDB.fasta
+```
 
 ### Reciprocal Best Hit using `mmseqs rbh`
 
