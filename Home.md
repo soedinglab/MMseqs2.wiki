@@ -2066,6 +2066,7 @@ There are several parameters to improve the search speed. Here is a list of the 
 *  `--max-accapet` controls how many hits should be accepted by the alignment out of `--max-seqs` (default: 300) prefilter hits. Setting a limit will increase the speed of the alignment (default: 2^15)
 *  `--max-rejected` aligns until N consecutive alignments are rejected and stops. The rejected counter is reset after a hit got accepted (default: 2^15) 
 *  `--diag-score` this decides if ungapped alignment scoring is enabled. For highly redundant database it can make sense to turn off the ungapped alignment to speed up the search. (Default: 1)
+*  `--min-ungapped-score` the prefilter can filter based on the ungapped alignment score  (default: 15)
 
 ### How to find the best hit the fastest way
 MMseqs2 can apply an iterative approach to speed up best-hit-searches. It will start searching with the lowest sensitivity defined with `--start-sens` and search until the target sensitivity `-s` is reached.
