@@ -1499,7 +1499,7 @@ The following field are supported
 * **query**       Query sequence identifier 
 * **target**      Target sequence identifier
 * **evalue**      E-value
-* **gapopen**     Number of gap opens
+* **gapopen**     Number of gap open events (note: this is NOT the number of gap characters)
 * **pident**      Percentage of identical matches
 * **nident**      Number of identical matches
 * **qstart**      1-indexed alignment start position in query sequence
