@@ -2025,7 +2025,7 @@ Frequently Asked Questions
 This section describes common questions.
 
 ### How to set the right alignment coverage to cluster 
-MMseqs2 has three modes to control the sequence length overlap "coverage": (1) bidirectional, (2) target coverage and (3) query coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
+MMseqs2 has three modes to control the sequence length overlap "coverage": `--cov-mode` (`0`) bidirectional, (`1`) target coverage, (`2`) query coverage and (`3`) target-in-query length coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
 
 ![Coverage modes in MMseqs2](images/cov_modes.png)
 
