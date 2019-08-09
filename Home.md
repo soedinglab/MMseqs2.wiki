@@ -478,7 +478,8 @@ mmseqs createtsv DB DB DB_clu DB_clu.tsv
 ```
 
 You can adjust the sequence identity threshold with `--min-seq-id` and
-the alignment coverage with `-c` and `--cov-mode`. MMseqs2 will set the sensitivity
+the alignment coverage with `-c` and `--cov-mode` (See [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)).
+. MMseqs2 will set the sensitivity
 parameters automatic based on target sequence identity ( `--min-seq-id`
 ), if it is not already specified through the `-s` or `--k-score`
 parameters.
@@ -754,9 +755,10 @@ clustering:
 
 MMseqs2/Linclust and Linclust has three main criteria, inferred by an local alignment, to link two sequences by an edge: 
 
-(1) a maximum E-value threshold (option `-e [0,\infty[`) computed according to the gap-corrected Karlin-Altschul statistics using the ALP library; 
+(1) a maximum E-value threshold (option `-e [0,\infty[`) computed according to the gap-corrected Karlin-Altschul statistics using the ALP library.
 
-(2) a minimum coverage (option `-c [0,1]`,  which is defined by the number of aligned residue pairs divided by either the maximum of the length of query/centre and target/non-centre sequences `alnRes/max(qLen,tLen)` (default mode, `--cov-mode 0`), or by the length of the target/non-centre sequence `alnRes/tLen` (`--cov-mode 1`), or by the length of the query/centre `alnRes/qLen` (`--cov-mode 2`); 
+(2) a minimum coverage (option `-c [0,1]`,  which is defined by the number of aligned residue pairs divided by either the maximum of the length of query/centre and target/non-centre sequences `alnRes/max(qLen,tLen)` (default mode, `--cov-mode 0`), or by the length of the target/non-centre sequence `alnRes/tLen` (`--cov-mode 1`), or by the length of the query/centre `alnRes/qLen` (`--cov-mode 2`). Read more about how coverage is computed in section 
+[How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster).
 
 (3) a minimum sequence identity (`--min-seq-id` [0,1]) with option `--alignment-mode 3` defined as the number of identical aligned residues divided by the number of aligned columns including internal gap columns, or, by default, defined by a highly correlated measure, the equivalent similarity score of the local alignment (including gap penalties) divided by the maximum of the lengths of the two locally aligned sequence segments. The score per residue equivalent to a certain sequence identity is obtained by a linear regression using thousands of local alignments as training set.
 
@@ -2025,6 +2027,8 @@ This section describes common questions.
 ### How to set the right alignment coverage to cluster 
 MMseqs2 has three modes to control the sequence length overlap "coverage": (1) bidirectional, (2) target coverage and (3) query coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
 
+![Coverage modes in MMseqs2](images/cov_modes.png)
+
  (1) With `--cov-mode 0 -c [0.0,1.0]` only sequences are clustered that have a sequence length overlap greater than X% of the longer of the two sequences. This coverage mode should be used to cluster full length protein sequences. The multi domain structure of proteins will be most likely preserved when using a coverage > 80% (`-c 0.8`). Default `--cluster-mode` is the greedy set cover.
 
 For example:
@@ -2079,7 +2083,6 @@ t: MAVGTACRPA
 ```
 
 The query coverage would be `6/6=100%`.
-
 
 ### How does MMseqs2 compute the sequence identity
 MMseqs2 computes the sequence identity in two different ways:
@@ -2426,8 +2429,8 @@ Read more about how MMseqs2 computes sequence identity in section
 
 `--cov-mode [int] "0: coverage of query and target, 1: coverage of target [0:1] (default=0).`
 `-c [float] "list matches above this fraction of covered residues (see cov-mode) [0.0:1.0] (default=0.8).`
-Read more about coverage is computed at section 
-[How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
+Read more about how coverage is computed in section 
+[How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster).
 
 ### Updating Workflow
 
