@@ -2112,14 +2112,14 @@ LC_ALL=C sort --parallel 28 -n -k 1,1 aln.tmp.index > aln.index
 If you change the parameters of the command call than the whole result is recomputed. We have a flag called `--force-reuse` to use the last temoprary results also if parameters are changed. 
 
 ### How to control the speed of the search
-There are several parameters to improve the search speed. Here is a list of the most important once:
+There are several parameters to improve the search speed. Here is a list of the most important ones:
  
-*  `-s` controls how many similar k-mers should be produced during the seeding stage. This is the most important parameter for speed, a lower value is fast but less senstive and a higher one is sensitive but slower. The default search is already sensitive (default: 5.7)
-*  `--exact-kmer-matching` turns off the similar k-mers and performs only an exact k-mer search (default: 0) 
-*  `--max-accapet` controls how many hits should be accepted by the alignment out of `--max-seqs` (default: 300) prefilter hits. Setting a limit will increase the speed of the alignment (default: 2^15)
-*  `--max-rejected` aligns until N consecutive alignments are rejected and stops. The rejected counter is reset after a hit got accepted (default: 2^15) 
-*  `--diag-score` this decides if ungapped alignment scoring is enabled. For highly redundant database it can make sense to turn off the ungapped alignment to speed up the search. (Default: 1)
-*  `--min-ungapped-score` the prefilter can filter based on the ungapped alignment score  (default: 15)
+*  `-s` controls how many similar k-mers should be produced during the seeding stage. This is the most important parameter for speed, a lower value is fast but less sensitive and a higher one is sensitive but slower. The default search is already sensitive (default: 5.7)
+*  `--exact-kmer-matching` turns off similar k-mer generation and performs only an exact k-mer search (default: false) 
+*  `--max-accept` controls how many hits should be accepted by the alignment out of `--max-seqs` (default: 300) prefilter hits. Setting a limit will increase the speed of the alignment (default: 2^15)
+*  `--max-rejected` aligns until N consecutive alignments are rejected and stops. The rejected counter is reset after a hit was accepted (default: 2^15) 
+*  `--diag-score` this decides if ungapped alignment scoring is enabled. For highly redundant database it can make sense to turn off the ungapped alignment to speed up the prefiltering. This however would also allow more sequences to pass the prefiltering stage (default: true)
+*  `--min-ungapped-score` the minimum score a prefilter hit in the ungapped alignment stage requires to pass to the alignment stage (default: 15)
 
 ### How to find the best hit the fastest way
 MMseqs2 can apply an iterative approach to speed up best-hit-searches. It will start searching with the lowest sensitivity defined with `--start-sens` and search until the target sensitivity `-s` is reached.
