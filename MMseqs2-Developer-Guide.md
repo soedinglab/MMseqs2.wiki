@@ -246,3 +246,7 @@ cmake -DHAVE_SANITIZER=1 -DCMAKE_BUILD_TYPE=ASan ..
 ```
 
 Replace ASan with MSan, UBsan or TSan for the other sanitizers. CMake will error and abort if your compiler does not support the respective sanitizer.
+
+## Tests 
+
+Tests in the `src/test` folder are build if the `HAVE_TESTS` is set true
