@@ -874,7 +874,7 @@ removed in the new database. Sequences which are not similar enough to any exist
 
 By identifying homologs through searches with taxonomy annotated reference databases, MMseqs2 can compute the lowest common ancestor. This lowest common ancestor is a robust taxonomic label for unknown sequences.
 
-MMseqs2 implements the 2bLCA protocol [(Hingamp et. al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) with `--lca-mode 2` (default) for choosing a robust LCA.
+MMseqs2 assigns taxonomical labels based on the lowest common ancestor of all equal scoring top hits `--lca-mode 4` (default). However, we implemented several assignment strategies like the 2bLCA protocol [(Hingamp et. al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) with `--lca-mode 2` for choosing a robust LCA.
 
 ![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
 
