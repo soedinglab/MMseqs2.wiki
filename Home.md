@@ -52,6 +52,10 @@ Table of Contents
         - [Cluster TSV format](#cluster-tsv-format)
         - [Cluster FASTA-like format](#cluster-fasta-like-format)
         - [Extract representative sequence](#extract-representative-sequence)
+    - [Taxonomy format](#taxonomy-format)
+        - [Internal taxonomy format](#internal-taxonomy-format)
+        - [Taxonomy report](#taxonomy-report)
+        - [LCA TSV](#lca-tsv)
     - [Profile format](#profile-format)
         - [Convert an result database into a profile](#convert-an-result-database-into-a-profile)
         - [Convert an external MSA into a profile](#convert-an-external-msa-into-a-profile)
@@ -1621,6 +1625,55 @@ MAGA....R
 >E3HQM9
 MCAT...Q
 ```
+
+### Taxonomy format
+#### Internal taxonomy format
+The taxonomy format is produced by the `lca` module it consists of a single taxonomy numeric identifier. The format can contain extra columns like taxonomical rank and name. Here is an example taxonomy classification of two sequences file. 
+
+```
+1758121 subspecies      Limosa lapponica baueri
+\00       no rank unclassified
+```
+
+#### Taxonomy report   
+The internal format can be can be summarized as Kraken-style report using the `taxonomyreport` module.
+
+     mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
+
+The report shows a taxon tree with read counts and mapped fractions.
+
+`5.6829  362     362       no rank       0  unclassified`
+`94.3171 6008    43        no rank       1  root`
+`87.8493 5596    126       no rank  131567    cellular organisms`
+`42.5903 2713    79   superkingdom    2759      Eukaryota`
+`32.8257 2091    38        no rank   33154        Opisthokonta`
+`24.0502 1532    2         kingdom   33208          Metazoa`
+`23.8776 1521    3         no rank    6072            Eumetazoa`
+`23.2810 1483    49        no rank   33213              Bilateria`
+`14.2857 910     2         no rank   33511                Deuterostomia`
+`13.9560 889     3          phylum    7711                  Chordata`
+`13.3124 848     0       subphylum   89593                     Craniata ` 
+
+The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
+    
+#### LCA TSV
+The taxonomy format can be transformed into a TSV formated output. Every line contains a taxonomical classification of input sequence.   
+
+     mmseqs createtsv targetDB taxonomyResult taxonomyResult.tsv
+
+Column (1) is the sequence name, (2) taxonomical identfier, (3) rank and (4) taxonomical name.
+Here is an example ouput.
+
+`NB501858:55:HMHW7BGXB:1:23301:17888:3880        8932    species Columba livia`
+`NB501858:55:HMHW7BGXB:3:12402:9002:13498        131567  no rank cellular organisms`
+`NB501858:55:HMHW7BGXB:4:23405:2354:17246        299123  subspecies      Lonchura striata domestica`
+`NB501858:55:HMHW7BGXB:4:11506:25310:7474        117571  no rank Euteleostomi`
+`NB501858:55:HMHW7BGXB:1:21310:9510:6655 0       no rank unclassified`
+`NB501858:55:HMHW7BGXB:1:11112:6821:9848 1758121 subspecies      Limosa lapponica baueri`
+`NB501858:55:HMHW7BGXB:2:22303:18627:2744        2182385 species Brachybacterium endophyticum`
+`NB501858:55:HMHW7BGXB:4:22410:13879:7449        8825    superorder      Neognathae`
+`NB501858:55:HMHW7BGXB:3:13402:20359:7200        97097   species Phaethon lepturus `
+
 
 ### Profile format
 The MMseqs2 internal profile format contains 23 values stored per position. The first 20 values are the linear probabilities without pseudo counts in the order `ACDEFGHIKLMNPQRSTVWY`. We compress the floats using the minifloat implementation with 5 mantissa and 3 exponent bits. Value 21, 22, 23 contains the query residue, consensus residue and the Neff value respectively. 
