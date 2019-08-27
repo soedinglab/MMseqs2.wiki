@@ -59,6 +59,7 @@ Table of Contents
     - [Profile format](#profile-format)
         - [Convert an result database into a profile](#convert-an-result-database-into-a-profile)
         - [Convert an external MSA into a profile](#convert-an-external-msa-into-a-profile)
+        - [Extract consensus or sequence information from a profile](#extract-consensus-or-sequence-information-from-a-profile)
         - [Convert HHsuite HMMs into a profile](#convert-hhsuite-hmms-into-a-profile)
     - [Identifier parsing](#identifier-parsing)
 - [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
