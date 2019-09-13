@@ -19,7 +19,7 @@ Table of Contents
     - [Linclust](#linclust)
     - [Updating a clustered database](#updating-a-clustered-database)
 - [Overview of Folders in MMseqs2](#overview-of-folders-in-mmseqs2)
-- [Overview of MMseqs2 Commands](#overview-of-mmseqs2-commands)
+- [Overview of Important MMseqs2 Modules](#overview-of-important-mmseqs2-modules)
 - [Description of Workflows](#description-of-workflows)
     - [Batch Sequence Searching using `mmseqs search`](#batch-sequence-searching-using-mmseqs-search)
     - [Translated Sequence Searching](#translated-sequence-searching)
