@@ -438,7 +438,10 @@ mmseqs search queryDB targetDB resultDB tmp
 ```
 
 Search as standard does compute the score only. If you need the
-alignment information add the option “-a”.
+alignment information add the option “-a”. The speed and sensitivity of the `search` can be adjusted with `-s` parameter and should be adapted based on your use case (see [setting sensitivity -s parameter](https://github.com/soedinglab/mmseqs2/wiki#set-sensitivity--s-parameter)). A very fast search would use a sensitivity of `-s 1.0`, while a very sensitive search would use a sensitivity of up to `-s 7.0`. A detailed guide how to speed up searches is [here](https://github.com/soedinglab/MMseqs2/wiki#how-to-control-the-speed-of-the-search).
+
+The output can be customized with the `--format-output` option e.g. `--format-output "query,target,qaln,taln"` returns the query and target accession and the pairwise alignments in tab separated format. You can choose many different [output columns](https://github.com/soedinglab/mmseqs2/wiki#custom-alignment-format-with-convertalis).
+
 
 Then, convert the result database into a BLAST tab formatted
 file (option `-m 8` in legacy blast, `-outfmt 6` in blast+):
