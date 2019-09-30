@@ -37,7 +37,7 @@ if (true)
 
 ## Naming guideline
 Write your names as descriptive and long as necessary, but also as short as possible.
-Example: Use `weights` instead of `wg`. Do not unnecessarily expand the name to `sequenceWeights`, if its clear from the context that you are dealing with a sequence. However, if you dealing with `profileWeights` and `sequenceWeights` in the same context, feel free to use longer names.
+Example: Use `weights` instead of `wg`. Do not unnecessarily expand the name to `sequenceWeights`, if it's clear from the context that you are dealing with a sequence. However, if you dealing with `profileWeights` and `sequenceWeights` in the same context, feel free to use longer names.
 
 Only iterator variables are supposed to be one letter long (`i`, `j`, `k`).
 
@@ -83,8 +83,8 @@ Do not use `printf`, `std::cout`, `std::err` (etc.) for printing messages. All o
 We do not use Exceptions in our code. We have two types of errors in MMseqs2. 
 Exceptions are disabled per compile flag.
 
-#### 1) Errors which stop the run completly
-Write a descriptive error message with `Debug(Debug::ERROR)` and exit out immediatly with the `EXIT` macro.
+#### 1) Errors which stop the run completely
+Write a descriptive error message with `Debug(Debug::ERROR)` and exit out immediately with the `EXIT` macro.
 Dot not use `exit` directly. `EXIT` handles cleaning up remaining MPI instances (if compiled with MPI).
 
 ```
@@ -120,12 +120,12 @@ The standard pattern for doing anything with OpenMP looks something like this:
     threadIdx = (unsigned int) omp_get_thread_num();
 #endif
 
-// somtimes you want schedule(static)
+// sometimes you want schedule(static)
 #pragma omp for schedule(dynamic, 1)
     for (...) {
         // DO YOUR WORK
     }
-    // CLEAN UP MEMORY IF NECCECARY
+    // CLEAN UP MEMORY IF NECESSARY
 }
 ```
 
@@ -152,7 +152,7 @@ Allocate memory as early as possible. Try not to allocate memory on the heap ins
 # C++ Standard
 
 Try to avoid using too many C++ features. MMseqs2 is coded in a way where we do not use not too many concepts from modern C++.
-Generally you have to support GCC 4.8, this is enforced by the Continous Integration system.
+Generally you have to support GCC 4.8, this is enforced by the Continuous Integration system.
 It is more like C style C++. We do use classes to organize code. Some STL functionality should be used `std::string`, `std::vector`, sometimes also `std::map` (careful!).
 However, weight any new C++ concept heavily and try to avoid them as much as possible.
 
@@ -163,7 +163,7 @@ Especially, do not use:
 * functional programming
 * inheritance (think about it very carefully, its usually a lot less useful than it appears)
 
-You will still find some `std::stringstream` littered throughout our codebase, we are trying to progressivly get rid of those and not to add any new ones.
+You will still find some `std::stringstream` littered throughout our codebase, we are trying to progressively get rid of those and not to add any new ones.
 
 Some modern C++ features are very useful.
 For example, `std::vector::emplace_back` can avoid memory allocations for example:
@@ -199,11 +199,11 @@ A new command generally looks something like this:
 # Before commiting code
 ## Compiler warnings
 Do not leave any compiler warnings in your code. Most of the time they might be false positives. 
-However, sometimes they hide real issues. Continous integration runs with `-Werror` and will fail when it finds any warnings.
-Since, the CI system runs on many compilers and compiler versions the kinf of warnigs reported might differ between your local environment and the CI>
+However, sometimes they hide real issues. Continuous integration runs with `-Werror` and will fail when it finds any warnings.
+Since, the CI system runs on many compilers and compiler versions the kind of warnings reported might differ between your local environment and the CI>
 
 ### Shellcheck
-(Shellcheck)[https://www.shellcheck.net] runs on all workflow shell scripts and will fail in the continous integration if it finds any issues.
+[Shellcheck](https://www.shellcheck.net) runs on all workflow shell scripts and will fail in the continuous integration if it finds any issues.
 Make sure to not use Bash specific features. `#!/bin/sh` means that are POSIX shell compliant.
 
 The MMseqs2 Windows builds run with the busybox ash shell, if you are a bit careful about your scripts, you will automatically gain Windows support.
