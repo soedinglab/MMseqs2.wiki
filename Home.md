@@ -975,7 +975,7 @@ mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.
 ```
 
 ##### Create a sequence database with taxonomic information for SILVA
-If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SILVA](https://www.arb-silva.de/) database than you need to create NCBI like taxonomy from the SILVA database. The following script downloads the current SILVA database and builds a mmseqs taxonomy sequence database.
+If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SILVA](https://www.arb-silva.de/) database then you need to create NCBI like taxonomy from the SILVA database. The following script downloads the current SILVA database and builds a mmseqs taxonomy sequence database.
 
 ```
 # build name.dmp, node.dmp from SILVA taxonomy
@@ -1584,7 +1584,7 @@ For the example the cluster with the representative sequence Q0KJ32 contains fou
 IDs are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
 
 #### Cluster FASTA-like format
-The internal format can be converted to a fasta a like format: 
+The internal format can be converted to a fasta-like format: 
 
 ```
 mmseqs createseqfiledb DB clu clu_seq 
@@ -1661,7 +1661,7 @@ The report shows a taxon tree with read counts and mapped fractions.
 The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
     
 #### LCA TSV
-The taxonomy format can be transformed into a TSV formated output. Every line contains a taxonomical classification of input sequence.   
+The taxonomy format can be transformed into a TSV formatted output. Every line contains a taxonomical classification of input sequence.   
 
      mmseqs createtsv targetDB taxonomyResult taxonomyResult.tsv
 
@@ -1848,7 +1848,7 @@ This mechanism is triggered when no index `createindex` is used to search. Index
 
 The prefiltering module is the most time consuming step. It can scale
 from minutes in runtime to days by adjusting the sensitivity setting.
-Searching with 637000 protein sequences against 30 Mio Uniprot seqeunces
+Searching with 637000 protein sequences against 30 Mio Uniprot sequences
 took around 12 minutes on a 16 cores.
 
 #### Disk Space
@@ -1880,8 +1880,8 @@ S = (21 * N * L) byte
     larger values of `--max-seqs`, the size of the output can be in the
     range of several TB of disk space for databases containing tens of
     millions of sequences. Changing `--max-seqs` option has no effect on
-    the run time of the prefilter. Decreasing can speed but alignment but might degrade the sensitiviy 
-    since the order of the perfilter can differ from the alignment.
+    the run time of the prefilter. Decreasing can speed but alignment but might degrade the sensitivity 
+    since the order of the prefilter can differ from the alignment.
 
 ### Alignment Module
 
@@ -1922,13 +1922,13 @@ alignment module depends essentially on two parameters:
     The results of the prefilter are aligned from highest ungapped alignment score to lowest.   
     We increase a rejection counter after each alignment that does not fulfill the alignment criteria such 
     coverage threshold, e-value threshold etc. If the counter is greater than `--max-rejected` then it stops the 
-    alignment and does not take a look at any further prefiter hits. The counter is reset whenever an alignment 
+    alignment and does not take a look at any further prefilter hits. The counter is reset whenever an alignment 
     is accepted. Per default, `--max-rejected` is set to `INT_MAX`, i.e. all alignments
     until `--max-seqs` alignments are calculated.
     
 -   The option `--alignment-mode` controls which part of the alignment should be computed.
     Alignment mode 1: fastest option is to only compute the score and alignment end position. 
-    Alignment mode 2: is slightly slower. It computes alignment start,end and score. It is roughly 2 times slower than mode 1.
+    Alignment mode 2: is slightly slower. It computes alignment start, end, and score. It is roughly 2 times slower than mode 1.
     Alignment mode 3: alignment start, end, seq.id score. It is roughly 2.5 times slower than mode 1.
     The option `-a` is as fast as alignment mode 3.
 
@@ -2050,9 +2050,9 @@ Passing this parameter will write the temporary files of each server (created by
 
 How to run MMseqs2 on multiple servers using batch systems 
 ----------------------------------------------------------
-MMseqs2 comes with tools to split database to distrubute jobs in batch systems (like qsub, slurm, moab, lsf, ...).
-However, the MPI solution is prefered if avialable since it optimizes the distribution of computing load. 
-Spliting the query database can be used to distribute the load, MMseqs2 has a module called `splitdb` that splits the database in `--split N` chunks. Each can be submitted seperate to the grid system. 
+MMseqs2 comes with tools to split database to distribute jobs in batch systems (like qsub, slurm, moab, lsf, ...).
+However, the MPI solution is preferred if available since it optimizes the distribution of computing load. 
+Splitting the query database can be used to distribute the load, MMseqs2 has a module called `splitdb` that splits the database in `--split N` chunks. Each can be submitted separate to the grid system. 
 
 ```
   # script to splits the database in 3 parts and submit them to the grid
@@ -2237,7 +2237,7 @@ calculation of the sequence identities) and then discarded.
 
 
 ### How to run external tools for each database entry
-The`apply` module can be used to call an external tools on each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from `stdin` and its `stdout` is written to a new entry in the result database (with the same key). The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
+The `apply` module can be used to call an external tools on each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from `stdin` and its `stdout` is written to a new entry in the result database (with the same key). The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
 
 Example: An awk script which takes an alignment result entry from stdin and prints out all lines with an e-value <0.001 to stdout (Hint: the `filterdb` module can also solve this problem, but with less overhead):
 
@@ -2266,7 +2266,7 @@ mmseqs apply DB_clu_seq DB_clu_seq_msa -- clustalo -i - --threads=1
 ```
 
 ### How to manually cascade cluster
-It is possible to cluster the representative sequences of an clustering run and merge the cluDB results with the following workflow. 
+It is possible to cluster the representative sequences of a clustering run and merge the cluDB results with the following workflow. 
 
 ```
 # first clustering run
@@ -2389,7 +2389,7 @@ As a first step create your sequence database by calling `createdb` on your inpu
 mmseqs createdb sequence.fasta sequence
 ```
 
-It is possible to transform an external TSV in m8 format (BLAST tab) into an result file database using `tsv2db`. The m8 or tsv file must contains a self hit "ID1 ID1 …." for each entry in the sequence.fasta. Also we need to overwrite the identifier (first and second column) with numerical identifier for the sequence database before calling `tsv2db`.
+It is possible to transform an external TSV in m8 format (BLAST tab) into a result file database using `tsv2db`. The m8 or tsv file must contains a self hit "ID1 ID1 …." for each entry in the sequence.fasta. Also we need to overwrite the identifier (first and second column) with numerical identifier for the sequence database before calling `tsv2db`.
 
 ```
 awk 'NR == FNR {  f[$2] = $1;  next} { line = f[$1]"\t"f[$2]; for(i = 3; i <= NF; i++){ line=line"\t"$i } print line }' sequence.lookup result.m8 > result.m8.newid
@@ -2403,7 +2403,7 @@ mmseqs clust sequence result clu
 ```
 
 ### How to search small query sets fast 
-MMseqs2 can perform single querys fast if the whole index fits into memory by using memory-mapped file I/O (mmap). If the target database is not in memory, MMseqs2 needs to load GBs from the hard disk for each query, which will take minutes. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
+MMseqs2 can perform single queries fast if the whole index fits into memory by using memory-mapped file I/O (mmap). If the target database is not in memory, MMseqs2 needs to load GBs from the hard disk for each query, which will take minutes. The following workflow creates an index and fetches the database into memory and efficiently searches through it.
 
 First we need to setup the database by creating a database with `createdb`, index it `createindex` and then load the index into memory `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch). 
 
@@ -2427,7 +2427,7 @@ The `touchdb` module fetches the precomputed index database into memory and `--d
 The reason for this is that copying the index into memory will use transparent huge pages (on operating systems that support THP), which in turn results in less TLB cache misses during the prefiltering stage. For a large query set the use of THP results in 15-20% speed improvement of the prefiltering stage.
 
 ### What is the difference between the map and search workflow 
-The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of an technical task rather than measuring homology. Therefore we turned of compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
+The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of a technical task rather than measuring homology. Therefore we turned off compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
 
 ### How to build your own MMseqs2 compatible substitution matrices
 You can use the (still Work in Progress) R script in `util/format_substitution_matrix.R` to prepare a substitution matrix for use in MMseqs2. It takes a matrix from `stdin` and returns the reformatted matrix to `stdout`. 
@@ -2512,7 +2512,7 @@ format can be found in the MMseqs2 `data` folder.
 
 External Libraries used in MMseqs2
 -------------
-We would also like to thank the developers of the open source librarys used in MMseqs2:
+We would also like to thank the developers of the open source libraries used in MMseqs2:
 
 *  [Striped Smith-Waterman Library](https://github.com/mengyao/Complete-Striped-Smith-Waterman-Library)
 *  [ALP Library](https://www.ncbi.nlm.nih.gov/CBBresearch/Spouge/html_ncbi/html/bib/alp_lib_v1_93.html)
