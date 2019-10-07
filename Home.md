@@ -57,6 +57,7 @@ Table of Contents
         - [Taxonomy report](#taxonomy-report)
         - [LCA TSV](#lca-tsv)
     - [Profile format](#profile-format)
+        - [Parameters that affect profile construction](#parameters-that-affect-profile-construction)
         - [Convert an result database into a profile](#convert-an-result-database-into-a-profile)
         - [Convert an external MSA into a profile](#convert-an-external-msa-into-a-profile)
         - [Extract consensus or sequence information from a profile](#extract-consensus-or-sequence-information-from-a-profile)
@@ -1712,6 +1713,10 @@ Query profile of sequence #database_key
 `#database_key` corresponds to the database key in the `.index` file of the profile database. `profile2pssm` can also output an indexed database with the `--db-output` parameter. In this case, the header is omitted.
     
 There are three ways to use external PSSM in MMseqs2.
+
+#### Parameters that affect profile construction
+
+`--diff N`: Before a profile is computed, the sequences of the alignments are filtered and only the N most diverse are kept and used for profile computation. `--qid` and `--qsc` also give minimum thresholds for the filtering.
 
 #### Convert an result database into a profile 
    
