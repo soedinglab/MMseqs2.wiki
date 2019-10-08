@@ -1661,11 +1661,13 @@ The report shows a taxon tree with read counts and mapped fractions. We recommen
 
 The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
 
-With `--report-mode 1` a [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
+With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
 
      mmseqs taxonomyreport targetDB taxonomyResult report.html --report-mode 1
 
-The resulting `report.html` file can be opened in any modern web browser.
+The resulting `report.html` file can be opened in any modern web browser. It will look similar to the following screenshot: 
+
+![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
     
 #### LCA TSV
 The taxonomy format can be transformed into a TSV formatted output. Every line contains a taxonomical classification of input sequence.   
