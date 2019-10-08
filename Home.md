@@ -2532,6 +2532,7 @@ We would also like to thank the developers of the open source libraries used in 
 *  [sse2neon](https://github.com/jratcliff63367/sse2neon)
 *  [zstd](https://github.com/facebook/zstd)
 *  [tinyexpr](https://github.com/codeplea/tinyexpr)
+*  [Krona](https://github.com/marbl/Krona/wiki)
 
 License Terms
 -------------
