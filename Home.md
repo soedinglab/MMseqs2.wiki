@@ -54,7 +54,7 @@ Table of Contents
         - [Extract representative sequence](#extract-representative-sequence)
     - [Taxonomy format](#taxonomy-format)
         - [Internal taxonomy format](#internal-taxonomy-format)
-        - [Taxonomy report](#taxonomy-report)
+        - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
         - [LCA TSV](#lca-tsv)
     - [Profile format](#profile-format)
         - [Parameters that affect profile construction](#parameters-that-affect-profile-construction)
@@ -1640,12 +1640,12 @@ The taxonomy format is produced by the `lca` module it consists of a single taxo
 \00       no rank unclassified
 ```
 
-#### Taxonomy report   
+#### Taxonomy report in Kraken or Krona style
 The internal format can be can be summarized as Kraken-style report using the `taxonomyreport` module.
 
      mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
 
-The report shows a taxon tree with read counts and mapped fractions.
+The report shows a taxon tree with read counts and mapped fractions. We recommend using [Pavian](https://ccb.jhu.edu/software/pavian/) to visualize this report or to compare multiple reports with each other.
 
      5.6829  362     362       no rank       0  unclassified
      94.3171 6008    43        no rank       1  root
@@ -1660,6 +1660,12 @@ The report shows a taxon tree with read counts and mapped fractions.
      13.3124 848     0       subphylum   89593                     Craniata 
 
 The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
+
+With `--report-mode 1` a [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
+
+     mmseqs taxonomyreport targetDB taxonomyResult report.html --report-mode 1
+
+The resulting `report.html` file can be opened in any modern web browser.
     
 #### LCA TSV
 The taxonomy format can be transformed into a TSV formatted output. Every line contains a taxonomical classification of input sequence.   
