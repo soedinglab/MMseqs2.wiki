@@ -941,6 +941,13 @@ This report can be visualized using the interactive metagenomics data explorer [
 
 ![Pavian Screenshot](https://user-images.githubusercontent.com/516060/57724972-fc62a180-7659-11e9-8378-d4ede7ab36be.png)
 
+With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
+
+     mmseqs taxonomyreport targetDB taxonomyResult report.html --report-mode 1
+
+The resulting `report.html` file can be opened in any modern web browser. It will look similar to the following screenshot: 
+
+![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
 
 We implemented modules to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
 
