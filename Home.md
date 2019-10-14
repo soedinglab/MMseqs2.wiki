@@ -120,7 +120,7 @@ sequence sets with each other - the prefiltering and the alignment
 modules. The first, prefiltering module computes the similarities
 between all sequences in one query database with all sequences a target
 database based on a very fast and sensitive k-mer matching stage
-followed by an ungapped alignment. The alignment module implements an
+followed by an ungapped alignment. The alignment module implements a
 vectorized Smith-Waterman alignment of all sequences that pass a cut-off
 for the ungapped alignment score in the first module. Both modules are
 parallelized to use all cores of a computer to full capacity. Due to its
@@ -269,7 +269,7 @@ export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 #### Compile from source under macOS
-:exclamation: Please install the `gcc@8 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following cmake call:
+:exclamation: Please install the `gcc@8 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following `cmake` call:
 ```
 CC="gcc-8" CXX="g++-8" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
@@ -340,7 +340,7 @@ You can get information about any MMseqs2 module by simply calling it without ar
 mmseqs createdb
 ```
 
-It will give a short description, the usage, and a list of the most important options. The usage explains the syntax of the module. For example `mmseqs createdb` will give you its usage as:
+It will give a short description, the usage, and a list of the most important options. The usage explains the syntax of the module. For example, `mmseqs createdb` will give you its usage as:
 
 ```
 Usage: <i:fastaFile1[.gz]> ... <i:fastaFileN[.gz]> <o:sequenceDB> [options]
@@ -375,7 +375,7 @@ mmseqs easy-cluster examples/DB.fasta clusterRes tmp
 mmseqs easy-linclust examples/DB.fasta clusterRes tmp     
 ```
 
-These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files as input and output. MMseqs2 provides many modules to transform, filter, execute external programs and search. However, these modules use the MMseqs2 database formats, instead of the FASTA/FASTQ format. For optimal efficiency, we recommend to use MMseqs2 workflows and modules directly.
+These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files as input and output. MMseqs2 provides many modules to transform, filter, execute external programs and search. However, these modules use the MMseqs2 database formats, instead of the FASTA/FASTQ format. For optimal efficiency, we recommend using MMseqs2 workflows and modules directly.
     
 
 ### Searching
@@ -390,7 +390,7 @@ mmseqs createdb examples/QUERY.fasta queryDB
 mmseqs createdb examples/DB.fasta targetDB
 ```
 
-These calls should generates five files each, e.g. `queryDB`,
+These calls should generate five files each, e.g. `queryDB`,
 `queryDB_h` and its corresponding index file `queryDB.index`,
 `queryDB_h.index` and `queryDB.lookup` from the FASTA `QUERY.fasta`
 input sequences.
@@ -410,7 +410,7 @@ identifiers of the new entries are suffixed with `_0` to `_(n-1)` for
 `N` splits.
 
 For the next step, an index file of the `targetDB` is computed for a
-fast read in. It is recommend to compute the index if the `targetDB` is
+fast read-in. It is recommended to compute the index if the `targetDB` is
 reused for several searches.
 
 ```
@@ -588,7 +588,7 @@ Workflows:
     sequences together into clusters.
 
 -   `mmseqs linclust`: Clusters sequences by similarity in linear time. 
-    It clusteres magnitudes faster than `mmseqs cluster` but is less sensitive.
+    It clusters magnitudes faster than `mmseqs cluster` but is less sensitive.
 
 -   `mmseqs clusterupdate`: MMseqs2 incrementally updates a clustering,
     given an existing clustering of a sequence database and a new
@@ -598,7 +598,7 @@ Workflows:
 -   `mmseqs taxonomy` Taxonomy assignment by computing the lowest common ancestor of homologs using 2bLCA.
 
 -   `mmseqs map`: Map calls the search workflow with different default parameters and alignment strategy. 
-     Map should used for high identities searches, which is more of an technical task rather than measuring homology. 
+     Map should be used for high identities searches, which is more of a technical task rather than measuring homology. 
 
 
 
@@ -667,14 +667,14 @@ each query sequence all database sequences satisfying the search
 criteria (such as sensitivity).
 
 MMseqs2 can precompute the prefilter index `createindex` to speed up
-subsequence prefilter index read-ins. We recommend to use an index for
+subsequent prefilter index read-in. We recommend using an index for
 iterative searches or if a target database will be reused several times.
 However reading the index can be bottle neck when using a network file
 systems (NFS). It is recommended to keep the index on a local hard
 drive. If storing the index file on a local hard drive is not possible
 and the NFS is a bottleneck than there are two solutions. (1) Load the index 
 into main memory using the module `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch), MMseqs2 can be forced to use the main memory 
-database by using the paramter `--db-load-mode 3`. (2) Do not create an 
+database by using the parameter `--db-load-mode 3`. (2) Do not create an 
 index, MMseqs2 will compute an index on the fly this reduces the IO 
 volume by roughly a factor of seven.
 
@@ -685,7 +685,7 @@ section [Search Workflow](#search-workflow).
 ### Translated Sequence Searching 
 The search workflow can perform translated searches with nucleotide databases on either query or target, or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX respectively. The search uses the `extractorfs` module to detect all open reading frames (ORFs) on all six frames and translates them into proteins. Per default, MMseqs2 extracts all ORFs per frame starting from any codon until a stop codon occurs (`--orf-start-mode 1`) that are longer than 30 amino acid residues (`--min-length 30`). All ORFs are translated by the `translatenucs` module using the canonical translation table (`--translation-table 1`). After the protein-protein search all alignments will be offset to the original nucleotide corrdinates by the `offsetalignment` module.
 	
-To perform a translated search create your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
+To perform a translated search, first prepare your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
 
 ```         
 mmseqs createdb ecoli.fna ecoli_genome 
@@ -762,7 +762,7 @@ clustering:
 
 #### Clustering criteria 
 
-MMseqs2/Linclust and Linclust has three main criteria, inferred by an local alignment, to link two sequences by an edge: 
+MMseqs2/Linclust and Linclust has three main criteria, inferred by a local alignment, to link two sequences by an edge: 
 
 (1) a maximum E-value threshold (option `-e [0,\infty[`) computed according to the gap-corrected Karlin-Altschul statistics using the ALP library.
 
@@ -851,7 +851,7 @@ mmseqs linclust inDB outDB tmp
 ```
 
 Increasing the k-mers selected per sequence increases the sensitivity of linclust at a moderate loss of speed. 
-Use the paramter `--kmer-per-seq` to set the number of k-mers selected per sequence. More k-mers per sequences results in a higher sensitivity.
+Use the parameter `--kmer-per-seq` to set the number of k-mers selected per sequence. More k-mers per sequences results in a higher sensitivity.
 
 The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering Format](#clustering-format).
 
@@ -885,7 +885,7 @@ MMseqs2 assigns taxonomical labels based on the lowest common ancestor of all eq
 
 The second search can be disabled with `--lca-mode 1`. The LCA will then be only computed through the usual search workflow parameters (`--max-accept`, `-e`, etc.).
 
-The LCA implementation is based on the Go implementation of [blast2lca](https://github.com/emepyc/Blast2lca) software on GitHub. It implements the LCA computation efficiently through _Range Minimum Queries_ through an dynamic programming approach. 
+The LCA implementation is based on the Go implementation of [blast2lca](https://github.com/emepyc/Blast2lca) software on GitHub. It implements the LCA computation efficiently through _Range Minimum Queries_ through a dynamic programming approach. 
 
 #### Prerequisites
 
@@ -911,7 +911,7 @@ mmseqs createtsv queryDB taxonomyResult taxonomyResult.tsv
 
 Each line of the result file `taxonomyResult.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
 
-The `--lca-ranks` parameter can be supplied with a colon (`:`) separated string of taxonomic ranks. For example, `--lca-ranks genus:family:order:superkingdom` will resolve the respective ranks of the LCA and return a colon concatenated string of taxa as the fifth column of the result file.
+The `--lca-ranks` parameter can be supplied with a semicolon (`;`) separated string of taxonomic ranks. For example, `--lca-ranks genus;family;order;superkingdom` will resolve the respective ranks of the LCA and return a semicolon concatenated string of taxa as the fifth column of the result file.
 
 The taxonomy result can be summarized in a Kraken-style report using the `taxonomyreport` module. 
 
@@ -935,9 +935,9 @@ The report shows a taxon tree with read counts and mapped fractions.
 13.3124 848     0       subphylum   89593                     Craniata  
 ```
 
-The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name. 
+The column are (1) the percent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name. 
 
-This report can be visualised using the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian):
+This report can be visualized using the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian):
 
 ![Pavian Screenshot](https://user-images.githubusercontent.com/516060/57724972-fc62a180-7659-11e9-8378-d4ede7ab36be.png)
 
@@ -1077,7 +1077,7 @@ As a final step we can now use `createtaxdb` to annotate our sequence database.
 mmseqs createtaxdb sequenceDB tmp --ncbi-tax-dump ncbi-taxdump --tax-mapping-file taxidmapping
 ``` 
 
-It is possible to inspect how many identifier have an assigned taxon with the following code
+It is possible to inspect how many identifiers have an assigned taxon with the following code
 
 ```
 awk 'FNR==NR{f[$1]=$2; next} $1 in f{ print $2" has taxid "f[$1];} !($1 in f){print $2" has no taxid";} ' sequenceDB_mapping sequenceDB.lookup
@@ -1188,7 +1188,7 @@ k-mers per query sequence position.
     since only short k-mer lists have to be generated and less lookups
     in the index table are necessary. However, the sensitivity of the
     search decreases, since only very similar k-mers are generated and
-    therefore, the prefiltering can not identify sequence pairs with low
+    therefore, the prefiltering cannot identify sequence pairs with low
     sequence identity.
 
 It is possible to speed best hits searches by stepwise increasing `-s`. MMseqs2 includes a workflow for this purpose. [How to find the best hit the fastest way](#how-to-find-the-best-hit-the-fastest-way)
@@ -1340,7 +1340,7 @@ to use the MMseqs2 database directly without converting it to FASTA
 format.
 
 ### Manipulating databases
-The data file of the databases can not be altered easily since any change would break the offset in the `.index` file. MMseqs2 module create new databases rather than changing existing ones.
+The data file of the databases cannot be altered easily since any change would break the offset in the `.index` file. MMseqs2 module create new databases rather than changing existing ones.
 We have a heap of modules to manipulate MMseqs2 database, such as `createsubdb`, `filterdb`, `concatdbs`, `mergedbs` and `apply`. 
 
 Altering the content of the `.index` file is possible. You can, for example, create a subset of the index. 
@@ -1367,8 +1367,8 @@ MPNGASLCVRFRAHGDAPFFSRD
 \0
 ```
 
-The corresponding index file (file extension `.index`)  looks like this. The first column is the numeric sequence identfier, second the offset and thrid the length. 
-The length contains the null byte and the new line. So the real sequence sequence is two shorted (`$3 - 2`).
+The corresponding index file (file extension `.index`)  looks like this. The first column is the numeric sequence identifier, second the offset and third the length. 
+The length contains the null byte and the new line. The real sequence length is two characters shorter (`$3 - 2`).
 
 ```   
 0       0        25
@@ -1377,7 +1377,7 @@ The length contains the null byte and the new line. So the real sequence sequenc
 3       85       13
 ```
 
-The header database (file ending `_h`) contains the data of `>` entries in fasta and `@` entries in fastq files.  
+The header database (file ending `_h`) contains the data of `>` entries in FASTA and `@` entries in FASTQ files.  
 
 ```
 tr|Q0KJ32|Q0KJ32_9ACTO Aspartate semialdehyde dehydrogenase OS=Streptomyces albulus GN=asd PE=3 SV=1
@@ -1395,7 +1395,7 @@ The header index has also four entries. The identifier in the first column corre
 3       343      118
 ```
 
-Sequence database can be converted back to fasta only with `convert2fasta`
+Sequence database can be converted back to FASTA only with `convert2fasta`
 
 ```
 mmseqs convert2fasta seqDb seqDb.fasta       
@@ -1581,7 +1581,7 @@ E3HQM9	F0YHT8
 ````
 
 All members of the clustering are listed line by line. Each cluster is a consecutive block in the file. The first column always contains the representative sequence, the second contains the cluster member.
-For the example the cluster with the representative sequence Q0KJ32 contains four members it self and C0W539, D6KVP9, D1Y890.
+For the example the cluster with the representative sequence Q0KJ32 contains four members itself and C0W539, D6KVP9, D1Y890.
 IDs are parsed from the header from the input database (see [id parsing from headers](#identifier-parsing)).  
 
 #### Cluster FASTA-like format
@@ -1641,7 +1641,7 @@ The taxonomy format is produced by the `lca` module it consists of a single taxo
 ```
 
 #### Taxonomy report in Kraken or Krona style
-The internal format can be can be summarized as Kraken-style report using the `taxonomyreport` module.
+The internal format can be summarized as Kraken-style report using the `taxonomyreport` module.
 
      mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
 
@@ -1659,7 +1659,7 @@ The report shows a taxon tree with read counts and mapped fractions. We recommen
      13.9560 889     3          phylum    7711                  Chordata
      13.3124 848     0       subphylum   89593                     Craniata 
 
-The column are (1) the precent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
+The column are (1) the percent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
 
 With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
 
@@ -1674,8 +1674,8 @@ The taxonomy format can be transformed into a TSV formatted output. Every line c
 
      mmseqs createtsv targetDB taxonomyResult taxonomyResult.tsv
 
-Column (1) is the sequence name, (2) taxonomical identfier, (3) rank and (4) taxonomical name.
-Here is an example ouput.
+Column (1) is the sequence name, (2) taxonomical identifier, (3) rank and (4) taxonomical name.
+Here is an example output.
 
     NB501858:55:HMHW7BGXB:1:23301:17888:3880        8932    species Columba livia
     NB501858:55:HMHW7BGXB:3:12402:9002:13498        131567  no rank cellular organisms
@@ -1735,14 +1735,14 @@ mmseqs result2profile seqDB seqDB resultDB profileDB
 ```
 
 Examples how to use `result2profile`. 
-Turn a search result into a profile 
+Turn a search result into profiles: 
 
 ```
 mmseqs search queryDb targetDb alnDb tmp -a  
 mmseqs result2profile queryDb targetDb alnDb queryProfileDb          
 ```
 
-Turning a cluster result into a profiles 
+Turning a cluster result into profiles :
     
 ``` 
 mmseqs cluster sequenceDb clusterDB tmp 
@@ -1780,7 +1780,7 @@ If you want to use the Pfam database see [How to create a target profile databas
 
 Profiles generated by `msa2profile`, `result2profile`, `convertprofiledb`, etc. also contain the sequence information for the consensus and representative (= first sequence in the alignment) residues for each profile columns. 
 
-The consensus sequence can be extracted into a normal MMseqs2 sequence database with the `profile2consensus` module, while the representative sequence can be extracted wit the `profile2repseq` module.
+The consensus sequence can be extracted into a normal MMseqs2 sequence database with the `profile2consensus` module, while the representative sequence can be extracted with the `profile2repseq` module.
 
 #### Convert HHsuite HMMs into a profile
 
@@ -1861,10 +1861,10 @@ The `--split-memory-limit` parameter can give MMseqs2 an upper limit of system R
 
 #### Runtime
 
-The prefiltering module is the most time consuming step. It can scale
+The prefiltering module is the most time-consuming step. It can scale
 from minutes in runtime to days by adjusting the sensitivity setting.
 Searching with 637000 protein sequences against 30 Mio Uniprot sequences
-took around 12 minutes on a 16 cores.
+took around 12 minutes on 16 cores.
 
 #### Disk Space
 
@@ -1874,7 +1874,7 @@ result lists are allowed and no strict ungapped score threshold is set.
 As an example, an all-against-all prefiltering run on the 25 Mio
 sequences with `--max-seqs` 300 yielded prefiltering list with an
 average length of 150 and an output file size of 78 GB. One entry needs
-roughly 21 byte of space. To compute the worse case hard disk space
+roughly 21 byte of space. To compute the worst case hard disk space
 usage `S` use the following formula. `N` is the Database sequence size
 L is `--max-seqs`.
 
@@ -1888,7 +1888,7 @@ S = (21 * N * L) byte
     module. The lower the sensitivity, the faster the prefiltering
     becomes, though at the cost of search sensitivity. See [Set sensitivity -s parameter](#set-sensitivity--s-parameter).
 
--   The option `--max-seqs`controls the maximum number of prefiltering
+-   The option `--max-seqs` controls the maximum number of prefiltering
     results per query sequence. For very large databases (tens of
     millions of sequences), it is a good advice to keep this number at
     reasonable values (i.e. the default value 300). For considerably
@@ -1915,10 +1915,10 @@ database are in the order of a few GB.
 The alignment is based on a striped vectorized algorithm which can
 process roughly 2 giga cell updates per second (GCUPS). The time to
 compute the alignment of two average sized proteins (350 residues) takes
-roughly 2.0625E-4 seconds on one CPU. For example computing 23 Mio.
+roughly 2.0625E-4 seconds on one CPU. For example, computing 23 Mio.
 alignments on 8 cores takes 2 minutes.
 
-If a huge amount of alignments have to be calculated, the run time of
+If a huge number of alignments has to be calculated, the run time of
 the alignment module can become a bottleneck. The run time of the
 alignment module depends essentially on two parameters:
 
@@ -1999,7 +1999,7 @@ modules.
 
 ### Workflows
 
-The resource requirements depends on the combination of modules. 
+The resource requirements depend on the combination of modules. 
 Search uses the prefilter and alignment module. Clustering uses the prefilter, alignment and clustering module.   
 The cascaded clustering sets all the options controlling the size of the
 output, speed and memory consumption, internally adjusting parameters in
@@ -2012,7 +2012,7 @@ How to run MMseqs2 on multiple servers using MPI
 
 MMseqs2 can run on multiple cores and servers using OpenMP and
 message passing interface (MPI). MPI assigns database splits to each
-servers and each server computes them using multiple cores (OpenMP).
+server and each server computes them using multiple cores (OpenMP).
 Currently `prefilter`, `align`, `result2profile`, `swapresults` can take
 advantage of MPI. To parallelize the time-consuming k-mer matching and
 gapless alignment stages prefilter among multiple servers, two different
@@ -2036,7 +2036,7 @@ available memory (assume that all machines have the same amount of
 memory). Make sure that MMseqs2 was compiled with MPI by using the
 `HAVE_MPI=1` flag
 (`cmake -DHAVE_MPI=1 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=. ..`).
-Our precompiled static version of MMseqs2 can not use MPI. To search
+Our precompiled static version of MMseqs2 cannot use MPI. To search
 with multiple server just call the search and add the RUNNER variable.
 The TMP folder has to be shared between all nodes (e.g. NFS)
 
@@ -2065,7 +2065,7 @@ Passing this parameter will write the temporary files of each server (created by
 
 How to run MMseqs2 on multiple servers using batch systems 
 ----------------------------------------------------------
-MMseqs2 comes with tools to split database to distribute jobs in batch systems (like qsub, slurm, moab, lsf, ...).
+MMseqs2 comes with tools to split database to distribute jobs in batch systems (like sge, slurm, moab, lsf, ...).
 However, the MPI solution is preferred if available since it optimizes the distribution of computing load. 
 Splitting the query database can be used to distribute the load, MMseqs2 has a module called `splitdb` that splits the database in `--split N` chunks. Each can be submitted separate to the grid system. 
 
@@ -2078,7 +2078,7 @@ Splitting the query database can be used to distribute the load, MMseqs2 has a m
   mmseqs createdb "${QUERYFASTA}" "${QUERYDB}" 
   mmseqs splitdb "${QUERYDB}" "${QUERYDB}_split" --split $SPLITS
 
-  # create header database to support full mmseqs functionallity
+  # create header database to support full mmseqs functionality
   # this step can be used if queryDB is used in downstream steps
   for file in $(ls "${QUERYDB}_split"_*_$SPLITS); do
       mmseqs createsubdb "${file}.index" "${QUERYDB}_h" "${file}_h"
@@ -2182,7 +2182,7 @@ for i in $(seq 0 55); do ffindex_build -a aln{,.tmp.index} -d aln.$i  -i aln.ind
 LC_ALL=C sort --parallel 28 -n -k 1,1 aln.tmp.index > aln.index
 ```
 
-If you change the parameters of the command call than the whole result is recomputed. We have a flag called `--force-reuse` to use the last temoprary results also if parameters are changed. 
+If you change the parameters of the command call than the whole result is recomputed. We have a flag called `--force-reuse` to use the last temporary results also if parameters are changed. 
 
 ### How to control the speed of the search
 There are several parameters to improve the search speed. Here is a list of the most important ones:
@@ -2196,7 +2196,7 @@ There are several parameters to improve the search speed. Here is a list of the 
 
 ### How to find the best hit the fastest way
 MMseqs2 can apply an iterative approach to speed up best-hit-searches. It will start searching with the lowest sensitivity defined with `--start-sens` and search until the target sensitivity `-s` is reached.
-The amount of steps to reach `-s` can be defined with `--sens-steps`. 
+The number of steps to reach `-s` can be defined with `--sens-steps`. 
 
 Queries are only used again in the next iteration, if no match could be found that fulfilled the acceptance criteria in the previous iteration.
  
@@ -2252,7 +2252,7 @@ calculation of the sequence identities) and then discarded.
 
 
 ### How to run external tools for each database entry
-The `apply` module can be used to call an external tools on each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from `stdin` and its `stdout` is written to a new entry in the result database (with the same key). The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
+The `apply` module can be used to call an external tool on each entry of a MMseqs2 database. It works like the map step from the map/reduce pattern. It calls for every index entry the specified process with the passed parameters. The process reads the entry data from `stdin` and its `stdout` is written to a new entry in the result database (with the same key). The tool supports OpenMP and MPI parallelization for spreading out the job over several compute nodes.
 
 Example: An awk script which takes an alignment result entry from stdin and prints out all lines with an e-value <0.001 to stdout (Hint: the `filterdb` module can also solve this problem, but with less overhead):
 
@@ -2265,14 +2265,14 @@ The `apply` module exports the `MMSEQS_ENTRY_NAME` environment variable into the
 ### How to compute a multiple alignment for each cluster
 There are two ways to produce MSAs from a clustering 
 
-(1) MMseqs2 `mmseqs result2msa` can produce a MSA using a centre star alignment without insertions in the query.
+(1) MMseqs2 `mmseqs result2msa` can produce an MSA using a centre star alignment without insertions in the query.
 
 ```
 mmseqs cluster DB DB_clu tmp
 mmseqs result2msa DB DB DB_clu DB_clu_msa
 ```
 
-(2) The `mmseqs apply` module  can be used to call an external multiple aligner. The multiple aligner need the capability to read stdin and write the result to stdout.
+(2) The `mmseqs apply` module  can be used to call an external multiple aligner. The multiple aligner needs the capability to read stdin and write the result to stdout.
 
 ```
 mmseqs cluster DB DB_clu tmp
@@ -2290,7 +2290,7 @@ mmseqs linclust sequenceDB clu1 tmp1
 mmseqs createsubdb clu1 sequenceDB cluSequenceDB
 # cluster representative sequences
 mmseqs cluster cluSequenceDB clu2 tmp2
-# merge two clusterings in to one results
+# merge two clusterings into one result database
 mmseqs mergecluster sequenceDB final_clu clu1 clu2
 ```
 
@@ -2442,7 +2442,7 @@ The `touchdb` module fetches the precomputed index database into memory and `--d
 The reason for this is that copying the index into memory will use transparent huge pages (on operating systems that support THP), which in turn results in less TLB cache misses during the prefiltering stage. For a large query set the use of THP results in 15-20% speed improvement of the prefiltering stage.
 
 ### What is the difference between the map and search workflow 
-The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should used for high identities which is more of a technical task rather than measuring homology. Therefore we turned off compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
+The `map` and `search` workflow both call the `search` workflow. The only difference are the default parameters and alignment strategy. `map` should be used for high identities which is more of a technical task rather than measuring homology. Therefore, we turned off compositional bias correction, we do not mask the database, search with low sensitivity `-s 2` and we align only ungapped.
 
 ### How to build your own MMseqs2 compatible substitution matrices
 You can use the (still Work in Progress) R script in `util/format_substitution_matrix.R` to prepare a substitution matrix for use in MMseqs2. It takes a matrix from `stdin` and returns the reformatted matrix to `stdout`. 
