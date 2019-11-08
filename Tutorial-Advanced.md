@@ -7,7 +7,7 @@ This tutorial was originally developed for the ECCB 2018 workshop session.
 MMseqs2 (Many-against-Many sequence searching (Steinegger and Söding
 2017)) is a software suite to search and cluster huge protein sequence
 sets. MMseqs2 is open source GPLv3-licensed software implemented in
-C`++` for Linux, macOS, and Windows. The software is designed to run on
+C++ for Linux, macOS, and Windows. The software is designed to run on
 multiple cores and servers and exhibits very good scalability. MMseqs2
 can run 10 000 times faster than BLAST. At 50 times its speed it
 achieves almost the same sensitivity. It can perform profile searches
