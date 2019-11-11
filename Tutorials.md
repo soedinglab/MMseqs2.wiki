@@ -1,34 +1,19 @@
-# Advanced Tutorial: Writing large scale sequence analysis workflows
-
-This tutorial was originally developed for the ECCB 2018 workshop session.
+# Writing large scale sequence analysis workflows
 
 ## Introduction
-
-MMseqs2 (Many-against-Many sequence searching (Steinegger and Söding
-2017)) is a software suite to search and cluster huge protein sequence
-sets. MMseqs2 is open source GPLv3-licensed software implemented in
-C++ for Linux, macOS, and Windows. The software is designed to run on
-multiple cores and servers and exhibits very good scalability. MMseqs2
-can run 10 000 times faster than BLAST. At 50 times its speed it
-achieves almost the same sensitivity. It can perform profile searches
-with the same sensitivity as PSI-BLAST at over 400 times its speed.
-
-![Your new friends! MMseqs2 ultra fast and sensitive protein search,
-Linclust clustering huge protein sequence sets in linear time and Plass
-Protein-level assembly to increases protein sequence recovery from
-complex metagenomes](images/ThreeTools.png)
+![MMseqs2, Linclust and Plass](images/ThreeTools.png)
 
 Your new friends! **MMseqs2** ultra fast and sensitive protein search,
 **Linclust** clustering huge protein sequence sets in linear time and
 **Plass** Protein-level assembly to increases protein sequence recovery
-from complex metagenomes
+from complex metagenomes.
 
 Here you will learn the basic usage of MMseqs2 as well as expert tricks
 to take advantage of the ability of chaining different MMseqs2 modules
 to produce custom workflows. We will show on a human gut metagenomic
 dataset (SRA run `ERR1384114`) what the advantages of using Linclust
 (linear time clustering algorithm, (Steinegger and Söding 2018)), Plass
-(Protein Level Assembly, (Steinegger, Mirdita, and Soding 2018)) and
+(Protein Level Assembly, (Steinegger, Mirdita, and Söding 2018)) and
 MMseqs2 are over the more conventional pipeline with MegaHit(Li et al.
 2015), Prodigal (Hyatt et al. 2010) and HMMER (Eddy 2009).
 
@@ -63,8 +48,7 @@ the reads, without the nucleic assembly step. It recovers 2 to 10 times
 more protein sequences from complex metagenomes than other
 state-of-the-art methods and can assemble huge datasets.
 
-First we will load the dataset from the SRA with `prefetch` from
-[`sra-tools`](https://github.com/ncbi/sra-tools/wiki/HowTo:-Access-SRA-Data):
+First we will load the dataset from the SRA with [`sra-tools`](https://github.com/ncbi/sra-tools):
 
     prefetch ERR1384114
     fasterq-dump ERR1384114
@@ -418,7 +402,7 @@ Lam. 2015. "MEGAHIT: An Ultra-Fast Single-Node Solution for Large and
 Complex Metagenomics Assembly via Succinct de Bruijn Graph."
 *Bioinformatics* 31 (10): 1674--6.
 
-Steinegger, Martin, Milot Mirdita, and Johannes Soding. 2019.
+Steinegger, Martin, Milot Mirdita, and Johannes Söding. 2019.
 "Protein-Level Assembly Increases Protein Sequence Recovery from
 Metagenomic Samples Manyfold." *Nature Methods* 16 (7) 603-609.
 
