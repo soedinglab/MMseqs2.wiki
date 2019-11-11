@@ -1,3 +1,39 @@
+# Introduction
+
+![MMseqs2, Linclust and Plass](images/ThreeTools.png)
+
+Your new friends! **MMseqs2** ultra fast and sensitive protein search,
+**Linclust** clustering huge protein sequence sets in linear time and
+**Plass** Protein-level assembly to increases protein sequence recovery
+from complex metagenomes.
+
+Here you will learn the basic usage of MMseqs2 as well as expert tricks
+to take advantage of the ability of chaining different MMseqs2 modules
+to produce custom workflows.
+
+# Required software for the tutorials
+
+We will use [Conda](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html)
+to setup all required software for this tutorial. If you haven't setup
+Conda yet, please do so first and then execute:
+
+   conda create -n tutorial mmseqs2 plass megahit prodigal hmmer sra-tools
+   conda activate tutorial
+
+The generic syntax for `mmseqs` and `plass` calls is always the
+following:
+
+    mmseqs <command> <db1> [<db2> ...] --flag --parameter 42
+
+The help text of `mmseqs` shows, by default, only the most important
+parameters and modules. To see a full list of parameters and modules use
+the `-h` flag.
+
+If you are using Bash as your shell, you can activate tab-auto-completion of commands and parameters:
+
+    source $CONDA_PREFIX/util/bash-completion.sh
+
+
 # Metagenomic Pathogen Detection
 
 ## The Patient
@@ -31,8 +67,8 @@ hospital day 8. It returned 14 million short nucleotide sequences
 The authors of the study removed all human reads using Kraken (Wood and
 Salzberg 2014) and released a much smaller set of 226,908 reads on the
 SRA (<https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi>). Kraken
-extracts short nucleotide subsequences of length $k$, also called
-$k$-mers, and compares them to a reference database where $k$-mers point
+extracts short nucleotide subsequences of length k, also called
+k-mers, and compares them to a reference database where k-mers point
 to taxonomic labels. In case of exact matching it is able to assign
 taxonomy.
 
@@ -251,45 +287,12 @@ Biology* 15 (3): R46.
     merged into a single read with FLASH (Magoc and Salzberg 2011).
 
 # Writing large scale sequence analysis workflows
-
-## Introduction
-![MMseqs2, Linclust and Plass](images/ThreeTools.png)
-
-Your new friends! **MMseqs2** ultra fast and sensitive protein search,
-**Linclust** clustering huge protein sequence sets in linear time and
-**Plass** Protein-level assembly to increases protein sequence recovery
-from complex metagenomes.
-
-Here you will learn the basic usage of MMseqs2 as well as expert tricks
-to take advantage of the ability of chaining different MMseqs2 modules
-to produce custom workflows. We will show on a human gut metagenomic
-dataset (SRA run `ERR1384114`) what the advantages of using Linclust
+We will show on a human gut metagenomic dataset (SRA run `ERR1384114`)
+what the advantages of using Linclust
 (linear time clustering algorithm, (Steinegger and Söding 2018)), Plass
 (Protein Level Assembly, (Steinegger, Mirdita, and Söding 2018)) and
 MMseqs2 are over the more conventional pipeline with MegaHit(Li et al.
 2015), Prodigal (Hyatt et al. 2010) and HMMER (Eddy 2009).
-
-### Required software for the tutorial 
-
-We will use [Conda](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html)
-to setup all required software for this tutorial. If you haven't setup
-Conda yet, please do so first and then execute:
-
-   conda create -n tutorial mmseqs2 plass megahit prodigal hmmer sra-tools
-   conda activate tutorial
-
-The generic syntax for `mmseqs` and `plass` calls is always the
-following:
-
-    mmseqs <command> <db1> [<db2> ...] --flag --parameter 42
-
-The help text of `mmseqs` shows, by default, only the most important
-parameters and modules. To see a full list of parameters and modules use
-the `-h` flag.
-
-If you are using Bash as your shell, you can activate tab-auto-completion of commands and parameters:
-
-    source $CONDA_PREFIX/util/bash-completion.sh
 
 ## Analysis of a human gut metagenomics dataset
 
