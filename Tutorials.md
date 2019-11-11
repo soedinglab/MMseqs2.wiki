@@ -1,3 +1,255 @@
+# Metagenomic Pathogen Detection
+
+## The Patient
+
+A 61-year-old man was admitted in December 2016 with bilateral headache,
+gait instability, lethargy, and confusion. Because of multiple tick
+bites in the preceding 2 weeks, he was prescribed the antibiotic
+doxycycline for presumed Lyme disease. Over the next 48 hours, he
+developed worsening confusion, weakness, and ataxia. He returned to the
+referring hospital and was admitted. He lived in a heavily wooded area
+in New Hampshire, had frequent tick exposures, and worked as a
+construction contractor in basements with uncertain rodent and bat
+exposures. His symptoms were diagnosed as Encephalitis and the
+causative agent --- not known.
+
+**Your task will be to identify the pathogenic root cause of the
+disease.**\
+This pathogen is usually confirmed by a screening antibody test,
+followed by a plaque reduction neutralization test. However, this takes
+5 weeks, which was too slow to affect the patient's care. As traditional
+tests done in the first week of the patient's hospital stay did not
+reveal any conclusive disease cause, the doctors were running out of
+options. Therefore a novel metagenomic analysis was performed.
+
+## The Dataset
+
+Metagenomic sequencing from cerebrospinal fluid was performed on
+hospital day 8. It returned 14 million short nucleotide sequences
+(reads).
+
+The authors of the study removed all human reads using Kraken (Wood and
+Salzberg 2014) and released a much smaller set of 226,908 reads on the
+SRA (<https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi>). Kraken
+extracts short nucleotide subsequences of length $k$, also called
+$k$-mers, and compares them to a reference database where $k$-mers point
+to taxonomic labels. In case of exact matching it is able to assign
+taxonomy.
+
+**Why didn't the authors release the complete dataset?**\
+**Demanding exact k-mer matching in Kraken has benefits for removing
+human reads. Why?**\
+**What is the SRA? How many samples are there in the SRA currently? How
+many bases are publicly available on the SRA in total?**
+
+## Metagenomic pathogen detection using MMseqs2
+
+We will use the sequence search tool MMseqs2 (Steinegger and Soeding
+2017) to find the cause of this patient's disease. MMseqs2 translates
+the nucleotide reads to putative protein fragments, searches against a
+protein reference database and assigns taxonomic labels based on the
+found reference database hits.
+
+**Why might a protein-protein search be useful for finding bacterial or
+viral pathogens? How does this compare with Kraken's approach?**
+
+### Assigning taxonomic labels
+
+We already placed a FASTA file at `pathogens/reads.fasta` containing the
+reads.[^1]
+
+First, change to the exercise directory: `cd pathogens`. Here you will
+see the previously mentioned `reads.fasta` file and a couple files
+starting with `uniprot_sprot`. This contains all the reference proteins
+from Swiss-Prot which is the manually curated, high-quality part of the
+Uniprot(Consortium 2014) protein reference database. We are using this
+smaller subset of about 500,000 proteins, since the full Uniprot with
+over 175,000,000 sequences requires too many computational resources.
+Each protein in Uniprot has a taxonomic label. Through a similarity
+search we will transfer the annotation of the reference protein to our
+unknown reads.
+
+    mmseqs createdb reads.fasta reads
+    mmseqs taxonomy reads uniprot_sprot lca_result tmp -s 2
+
+MMseqs2 will create a result database in your current working directory.
+This database consists of files, whose names start with `lca_result`. We
+can convert this database into a human readable tab separated values
+file (TSV), a common format in bioinformatics:
+
+    mmseqs createtsv reads lca_result lca.tsv
+
+In this file you see for every read a numeric taxonomic identifier, a
+taxonomic rank and a taxonomic label. However, due to the large number
+of reads, it is hard to gain insight by skimming the file. MMseqs2
+offers a module to summarize the data into a single file `report.txt`:
+
+    mmseqs taxonomyreport uniprot_sprot lca_result report.txt
+
+**What is the most common species in this dataset?**\
+**Why are there so many different eukaryotic sequences? Were they really
+in the spinal fluid sample?**
+
+### Visualizing taxonomic results
+
+MMseqs2 can also generate an interactive visualization of the data using
+Krona (Ondov, Bergman, and Phillippy 2011). Adapt the previous call to
+generate a Krona report:
+
+    mmseqs taxonomyreport uniprot_sprot lca_result report.html --report-mode 1
+
+This generates a `HTML` file that can be opened in a browser. This
+offers an interactive circular visualization where you can click on each
+label to zoom into different parts of the hierarchy.
+
+### What is the pathogen?
+
+Look up the following encephalitis causing agents in Wikipedia.
+
+1.  Borrelia bacterium
+
+2.  Herpes simplex virus
+
+3.  Powassan virus
+
+4.  West Nile virus
+
+5.  Mycoplasma
+
+6.  Angiostrongylus cantonensis
+
+**Based on the literature, which one is the most likely pathogen?**\
+**For which species do you find evidence in the metagenomic reads?**\
+**Approximately how many reads belong to the pathogen? Based on this
+number, how would you determine if it is significant evidence for an
+actual presence of this agent?**
+
+## Investigating the pathogen
+
+We now want to take a closer look only at the reads of the pathogen. To
+filter the result database, we will need the pathogen's numeric
+taxonomic identifier. Use the [NCBI Taxonomy Browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi) to find it, by searching for its name.
+
+**What is the taxon identifier of the pathogen? Did you find one or
+more?**\
+Now we can call a different MMseqs2 module to retrieve only the reads
+that belong to this pathogen. Replace **XXX** with the number(s) you
+just found. If you found multiple, concatenate them with a comma
+character.
+
+    mmseqs filtertaxdb uniprot_sprot lca_result lca_only_pathogen --taxon-list XXX
+
+We now get a list of all queries that were **filtered out**, meaning
+they were annotated as pathogenic.
+
+    grep -Pv '\t1$' lca_only_pathogen.index > pathogenic_read_ids
+
+With a few more commands we can convert our taxonomic labels back into a
+FASTA file:
+
+    mmseqs createsubdb pathogenic_read_ids reads reads_pathogen
+
+    mmseqs convert2fasta reads_pathogen reads_pathogen.fasta
+
+**How many reads of the pathogen are in this resulting FASTA file?**
+
+### Assembling reads to proteins
+
+We want to try to recover the protein sequences of the pathogen.
+
+**Which proteins do you expect to find in the pathogen you discovered?
+Search the internet.**\
+We will use the protein assembly method Plass (Steinegger, Mirdita, and
+Söding 2019) to find overlapping reads and generate whole proteins out
+of the best matching ones.
+
+    plass assemble reads_pathogen.fasta pathogen_assembly.fasta tmp
+
+Take a look at the generated FASTA file `pathogen_assembly.fasta`.
+
+**How many sequences were assembled?**\
+**Do some of the sequences look similar to each other?**
+
+### Clustering to find representative proteins
+
+Plass will uncover a lot of variation in the reads and output many
+similar proteins. We can use the sequence clustering module in MMseqs2
+to get only representative sequences.
+
+    mmseqs easy-cluster pathogen_assembly.fasta assembly_clustered tmp
+
+You will see three files starting with `assembly_clustered`:
+
+1.  `assembly_clustered_all_seqs.fasta`
+
+2.  `assembly_clustered_cluster.tsv`
+
+3.  `assembly_clustered_rep_seq.fasta`
+
+Take a look at the last one `assembly_clustered_rep_seq.fasta`. This
+file contains all representative sequences, meaning the sequence that
+the algorithm chose as the most representative within this cluster.
+
+**How many sequences remain now? How well does this agree with what you
+expected according to your internet search?**
+
+### Annotating the proteins
+
+We will look for known protein domains to identify the proteins we
+found. Instead of the MMseqs2 command line, we use the MMseqs2
+webserver, which will visualize the results. Paste the content of the
+FASTA file containing the representative sequences into the webserver
+and make sure to select all three target databases (PFAM, PDB,
+Uniclust): <https://search.mmseqs.com>
+
+**Which of the expected proteins do you find?**
+
+## Aftermath
+
+Despite being able to identify the causative agent. The pathogen is very
+hard to treat. The patient had minimal neurological recovery and was
+discharged to an acute care facility on hospital day 30. Seven months
+after discharge, he was reportedly able to nod his head to questions and
+slightly move his upper extremities and toes.
+
+You can find the publication about this patient and dataset here
+(Piantadosi et al. 2017). Please look at it only after trying to answer the questions yourself.
+
+## References
+
+Consortium, UniProt. 2014. "UniProt: A Hub for Protein Information."
+*Nucleic Acids Research* 43 (D1): D204--D212.
+
+Magoc, Tanja, and Steven L. Salzberg. 2011. "FLASH: Fast Length
+Adjustment of Short Reads to Improve Genome Assemblies."
+*Bioinformatics* 27 (21): 2957--63.
+
+Ondov, Brian D, Nicholas H Bergman, and Adam M Phillippy. 2011.
+"Interactive metagenomic visualization in a Web browser." *BMC
+Bioinformatics* 12 (1): 385.
+
+Piantadosi, Anne, Sanjat Kanjilal, Vijay Ganesh, Arjun Khanna, Emily P
+Hyle, Jonathan Rosand, Tyler Bold, et al. 2017. "Rapid Detection of
+Powassan Virus in a Patient With Encephalitis by Metagenomic
+Sequencing." *Clinical Infectious Diseases* 66 (5): 789--92.
+
+Steinegger, Martin, Milot Mirdita, and Johannes Söding. 2019.
+"Protein-level assembly increases protein sequence recovery from
+metagenomic samples manyfold." *Nature Methods* 16 (7): 603--6.
+
+Steinegger, Martin, and Johannes Soeding. 2017. "MMseqs2: Sensitive
+Protein Sequence Searching for the Analysis of Massive Data Sets."
+*bioRxiv*, 079681.
+
+Wood, Derrick E, and Steven L Salzberg. 2014. "Kraken: ultrafast
+metagenomic sequence classification using exact alignments." *Genome
+Biology* 15 (3): R46.
+
+[^1]: The sequencing machine returns paired-end reads where sequencing
+    starts in opposite directions from two close-by points to cover the
+    same genomic region. Some of these paired reads overlap enough to be
+    merged into a single read with FLASH (Magoc and Salzberg 2011).
+
 # Writing large scale sequence analysis workflows
 
 ## Introduction
