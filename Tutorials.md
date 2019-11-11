@@ -57,8 +57,9 @@ construction contractor in basements with uncertain rodent and bat
 exposures. His symptoms were diagnosed as Encephalitis and the
 causative agent --- not known.
 
-**Your task will be to identify the pathogenic root cause of the
-disease.**\
+* **Your task will be to identify the pathogenic root cause of the
+disease.**
+
 This pathogen is usually confirmed by a screening antibody test,
 followed by a plaque reduction neutralization test. However, this takes
 5 weeks, which was too slow to affect the patient's care. As traditional
@@ -80,10 +81,10 @@ k-mers, and compares them to a reference database where k-mers point
 to taxonomic labels. In case of exact matching it is able to assign
 taxonomy.
 
-**Why didn't the authors release the complete dataset?**\
-**Demanding exact k-mer matching in Kraken has benefits for removing
-human reads. Why?**\
-**What is the SRA? How many samples are there in the SRA currently? How
+* **Why didn't the authors release the complete dataset?**
+* **Demanding exact k-mer matching in Kraken has benefits for removing
+human reads. Why?**
+* **What is the SRA? How many samples are there in the SRA currently? How
 many bases are publicly available on the SRA in total?**
 
 ## Metagenomic pathogen detection using MMseqs2
