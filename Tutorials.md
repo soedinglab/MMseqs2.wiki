@@ -94,26 +94,32 @@ the nucleotide reads to putative protein fragments, searches against a
 protein reference database and assigns taxonomic labels based on the
 found reference database hits.
 
-**Why might a protein-protein search be useful for finding bacterial or
+* **Why might a protein-protein search be useful for finding bacterial or
 viral pathogens? How does this compare with Kraken's approach?**
 
 ### Assigning taxonomic labels
 
-We already placed a FASTA file at `pathogens/reads.fasta` containing the
-reads.[^1]
+To not spoil the mystery to early, we prepared a FASTA file containing the reads.
+Download this file first:
 
-First, change to the exercise directory: `cd pathogens`. Here you will
-see the previously mentioned `reads.fasta` file and a couple files
+    wget http://wwwuser.gwdg.de/~compbiol/mmseqs2/tutorials/mystery_reads.fasta
+
+The sequencing machine returns paired-end reads where sequencing
+starts in opposite directions from two close-by points to cover the
+same genomic region. Some of these paired reads overlap enough to be
+merged into a single read with FLASH (Magoc and Salzberg 2011).
+
+And a couple files
 starting with `uniprot_sprot`. This contains all the reference proteins
 from Swiss-Prot which is the manually curated, high-quality part of the
-Uniprot(Consortium 2014) protein reference database. We are using this
+Uniprot (Consortium 2014) protein reference database. We are using this
 smaller subset of about 500,000 proteins, since the full Uniprot with
 over 175,000,000 sequences requires too many computational resources.
 Each protein in Uniprot has a taxonomic label. Through a similarity
 search we will transfer the annotation of the reference protein to our
 unknown reads.
 
-    mmseqs createdb reads.fasta reads
+    mmseqs createdb mystery_reads.fasta reads
     mmseqs taxonomy reads uniprot_sprot lca_result tmp -s 2
 
 MMseqs2 will create a result database in your current working directory.
@@ -130,8 +136,8 @@ offers a module to summarize the data into a single file `report.txt`:
 
     mmseqs taxonomyreport uniprot_sprot lca_result report.txt
 
-**What is the most common species in this dataset?**\
-**Why are there so many different eukaryotic sequences? Were they really
+* **What is the most common species in this dataset?**
+* **Why are there so many different eukaryotic sequences? Were they really
 in the spinal fluid sample?**
 
 ### Visualizing taxonomic results
@@ -162,9 +168,9 @@ Look up the following encephalitis causing agents in Wikipedia.
 
 6.  Angiostrongylus cantonensis
 
-**Based on the literature, which one is the most likely pathogen?**\
-**For which species do you find evidence in the metagenomic reads?**\
-**Approximately how many reads belong to the pathogen? Based on this
+* **Based on the literature, which one is the most likely pathogen?**
+* **For which species do you find evidence in the metagenomic reads?**
+* **Approximately how many reads belong to the pathogen? Based on this
 number, how would you determine if it is significant evidence for an
 actual presence of this agent?**
 
@@ -174,8 +180,9 @@ We now want to take a closer look only at the reads of the pathogen. To
 filter the result database, we will need the pathogen's numeric
 taxonomic identifier. Use the [NCBI Taxonomy Browser](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi) to find it, by searching for its name.
 
-**What is the taxon identifier of the pathogen? Did you find one or
-more?**\
+* **What is the taxon identifier of the pathogen? Did you find one or
+more?**
+
 Now we can call a different MMseqs2 module to retrieve only the reads
 that belong to this pathogen. Replace **XXX** with the number(s) you
 just found. If you found multiple, concatenate them with a comma
@@ -195,14 +202,15 @@ FASTA file:
 
     mmseqs convert2fasta reads_pathogen reads_pathogen.fasta
 
-**How many reads of the pathogen are in this resulting FASTA file?**
+* **How many reads of the pathogen are in this resulting FASTA file?**
 
 ### Assembling reads to proteins
 
 We want to try to recover the protein sequences of the pathogen.
 
-**Which proteins do you expect to find in the pathogen you discovered?
-Search the internet.**\
+* **Which proteins do you expect to find in the pathogen you discovered?
+Search the internet.**
+
 We will use the protein assembly method Plass (Steinegger, Mirdita, and
 Söding 2019) to find overlapping reads and generate whole proteins out
 of the best matching ones.
@@ -211,8 +219,8 @@ of the best matching ones.
 
 Take a look at the generated FASTA file `pathogen_assembly.fasta`.
 
-**How many sequences were assembled?**\
-**Do some of the sequences look similar to each other?**
+* **How many sequences were assembled?**
+* **Do some of the sequences look similar to each other?**
 
 ### Clustering to find representative proteins
 
@@ -234,8 +242,8 @@ Take a look at the last one `assembly_clustered_rep_seq.fasta`. This
 file contains all representative sequences, meaning the sequence that
 the algorithm chose as the most representative within this cluster.
 
-**How many sequences remain now? How well does this agree with what you
-expected according to your internet search?**
+* **How many sequences remain now?**
+* **How well does this agree with what you expected according to your internet search?**
 
 ### Annotating the proteins
 
@@ -246,7 +254,7 @@ FASTA file containing the representative sequences into the webserver
 and make sure to select all three target databases (PFAM, PDB,
 Uniclust): <https://search.mmseqs.com>
 
-**Which of the expected proteins do you find?**
+* **Which of the expected proteins do you find?**
 
 ## Aftermath
 
@@ -289,10 +297,6 @@ Wood, Derrick E, and Steven L Salzberg. 2014. "Kraken: ultrafast
 metagenomic sequence classification using exact alignments." *Genome
 Biology* 15 (3): R46.
 
-[^1]: The sequencing machine returns paired-end reads where sequencing
-    starts in opposite directions from two close-by points to cover the
-    same genomic region. Some of these paired reads overlap enough to be
-    merged into a single read with FLASH (Magoc and Salzberg 2011).
 
 # Writing large scale sequence analysis workflows
 We will show on a human gut metagenomic dataset (SRA run `ERR1384114`)
