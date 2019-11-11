@@ -34,12 +34,12 @@ MMseqs2 are over the more conventional pipeline with MegaHit(Li et al.
 
 ### Required software for the tutorial 
 
-You can take a look at the following commands:
+We will use [Conda](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html)
+to setup all required software for this tutorial. If you haven't setup
+Conda yet, please do so first and then execute:
 
-    plass
-    mmseqs
-    megahit -h
-    prodigal
+   conda create -n tutorial mmseqs2 plass megahit prodigal hmmer sra-tools
+   conda activate tutorial
 
 The generic syntax for `mmseqs` and `plass` calls is always the
 following:
@@ -48,10 +48,11 @@ following:
 
 The help text of `mmseqs` shows, by default, only the most important
 parameters and modules. To see a full list of parameters and modules use
-the `-h` flag. You can auto complete commands and parameters of `mmseqs`
-by using the tab-key.
+the `-h` flag.
 
-The FASTQ read file you are going to work on is in the `data` directory.
+If you are using Bash as your shell, you can activate tab-auto-completion of commands and parameters:
+
+    source $CONDA_PREFIX/util/bash-completion.sh
 
 ## Analysis of a human gut metagenomics dataset
 
@@ -62,22 +63,28 @@ the reads, without the nucleic assembly step. It recovers 2 to 10 times
 more protein sequences from complex metagenomes than other
 state-of-the-art methods and can assemble huge datasets.
 
+First we will load the dataset from the SRA with `prefetch` from
+(`sra-tools`)[https://github.com/ncbi/sra-tools/wiki/HowTo:-Access-SRA-Data]:
+
+   prefetch ERR1384114
+   fasterq-dump ERR1384114
+
 The standard genomic assemblies prevent many reads to assemble due to
-**low coverages** and **micro-diversity**. To run this protein-level
+**low coverage** and **micro-diversity**. To run this protein-level
 assembly, use the command
 
-    plass assemble ERR1384114.fastq plassProteins.faa tmpDir
+    plass assemble ERR1384114_1.fastq ERR1384114_2.fastq plass_proteins.fasta tmp
 
 or type `plass assemble -h` to see all available options.
 
 As a matter of comparison, run the usual pipeline using MegaHit for
 genomic assembly:
 
-    megahit -r ERR1384114.fastq -o megahitAssemblyOutput
+    megahit -1 ERR1384114_1.fastq -2 ERR1384114_2.fastq -o megahit_assembly
 
-Then extract the proteins using Prodigal:
+Then extract proteins using Prodigal in metagenomics mode:
 
-    prodigal -i megahitAssemblyOutput/final.contigs.fa -a prodigal.faa -p meta
+    prodigal -i megahit_assembly/final.contigs.fa -a prodigal_proteins.fasta -p meta
 
 Take a look at the FASTA files produced by Plass and Prodigal. To check
 the number of detected proteins, you can count the number of FASTA
@@ -94,8 +101,7 @@ representative sequence that cover at least 95% of the members. For
 this, you can either use the `easy-cluster` (sensitive clustering) or
 `easy-linclust` (linear time fast clustering) modules of MMseqs2:
 
-    mmseqs easy-cluster plassProteins.faa clusteredProts \
-        tmpDir --min-seq-id 0.9 -c 0.95 --cov-mode 1
+    mmseqs easy-cluster plass_proteins.fasta clustered_proteins tmp --min-seq-id 0.9 -c 0.95 --cov-mode 1
 
 Both the default MMseqs2 clustering and Linclust link two sequences by
 an edge based on three local alignment criteria:
@@ -120,9 +126,8 @@ an edge based on three local alignment criteria:
     to a certain sequence identity is obtained by a linear regression
     using thousands of local alignments as training set.
 
-You can count the number of entries in your clustered FASTA file 
-`clusteredProts_all_seqs.faa` again using the previous `grep`
-command.
+You can count the number of cluster representatives in the FASTA file 
+`clustered_proteins_rep_seqs.faa` again using the previous `grep` command.
 
 ### Learn how to deal with MMseqs2's indexed databases
 
@@ -135,10 +140,10 @@ tools.
 
 You can convert a FASTA file to the MMseqs2 database format using:
 
-    mmseqs createdb plassProteins.faa plassProteinsDb
+    mmseqs createdb plass_proteins.faa plass_proteins_db
 
-This generates several files: a *data* file `plassProteinsDb` together
-with an *index* file `plassProteinsDb.index`. The first file contains
+This generates several files: a *data* file `plass_proteins_db` together
+with an *index* file `plass_proteins_db.index`. The first file contains
 all the sequences separated by a null byte `\0`. We coin more generally
 any data record *an entry*, and each entry is associated with a unique
 *key* (integer number) that is stored in the *index* file.
@@ -150,7 +155,7 @@ MMseqs2 database format, through which all MMseqs2 modules can be easily
 and efficiently chained.
 
 The corresponding headers are stored in a separate database with a `_h`
-suffix (`plassProteinsDb_h`).
+suffix (`plass_proteins_db_h`).
 
 The `.dbtype` file helps to keep track of the database type (amino-acid,
 nucleic, profile, etc.).
@@ -164,26 +169,12 @@ and the length of the corresponding data (columns 2 and 3 respectively).
 As we will make use of the efficient structure later on in the tutorial,
 you can already take a look at the index file structure with:
 
-    head plassProteinsDb.index
-
-We provide a simple bash function to access a single entry of the file.
-
-With it, you can access data for *an entry* with the `getentry` command.
-This command takes the data filename (e.g. plassProteinsDb) and the
-`ENTRYOFFSET` (second column of the index) and the `ENTRYLENGTH` (third
-column of the index). Please try to access a single entry of the
-datafile.
-
-    getentry() {
-        tail -c+$2 "$1" | head -c$3
-    }
-    getentry FILENAME ENTRYOFFSET ENTRYLENGTH 
+    head plass_proteins_db.index
 
 Let's re-run the clustering of the catalogue database with our fresh
 database:
 
-    mmseqs cluster plassProteinsDb plassProteinsReduced tmpDir \
-        --min-seq-id 0.9 -c 0.95 --cov-mode 1 
+    mmseqs cluster plass_proteins_db plass_proteins_db_clu tmp --min-seq-id 0.9 -c 0.95 --cov-mode 1 
 
 This creates a *cluster database* where **each entry has the key of its
 representative sequence**, and whose data consists of the list of keys
@@ -191,12 +182,12 @@ of its members:
 
     # the index file contains entries whose
     # keys are of those of their representative sequence
-    head plassProteinsReduced.index 
+    head plass_proteins_db_clu.index 
 
     # you will see the keys belonging to different clusters
     # (one per line) and such that every cluster is
     # separated by a null byte shown as ^@ in less 
-    less plassProteinsReduced
+    less plass_proteins_db_clu.0
 
 *Note:* This is a general principle in MMseqs2: the keys are always
 consistent between databases (input and output, clustering and sequence
@@ -205,74 +196,79 @@ databases, and potentially intermediate files.
 Therefore, to count the number of clusters, you can count the number of
 lines in the *index* file using:
 
-    wc -l plassProteinsReduced.index
+    wc -l plass_proteins_db_clu.index
 
 ## Annotating the catalogue
 
 To get domain annotation for your protein catalogue, we search the
-sequences against a database of Pfam profiles:
+sequences against a database of Pfam profiles.
+
+To do this, we have to setup this profile database first:
+    # Download the latest Pfam from EBI servers
+    wget http://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.full.gz
+
+    # Convert Pfam stockholm format to an aligned FASTA database
+    mmseqs convertmsa Pfam-A.full.gz pfam_msa
+
+    # Convert to our MMseqs2 internal profile format
+    mmseqs msa2profile pfam_msa pfam_profile --match-mode 1 --msa-type 2
+
+Now we can annotate our sequences against this database:
 
     # first create a sequence database of the representative sequences
-    mmseqs createsubdb plassProteinsReduced.index plassProteinsDb  plassProteinsNr
+    mmseqs createsubdb plass_proteins_db_clu.index plass_proteins_db  plass_proteins_rep
 
     # -s 7 for high sensitivity
-    mmseqs search plassProteinsNr \
-        $HOME/mmseqs2tutorial/databases/pfamProfiles \
-        searchOutProfile.mmseqs tmp -s 7
+    mmseqs search plass_proteins_rep pfam_profile mmseqs_result_pfam tmp -s 7
 
     # you can make it human-readable in TSV format
-    mmseqs createtsv plassProteinsNr \
-        $HOME/mmseqs2tutorial/databases/pfamProfiles \
-        searchOutProfile.mmseqs searchOutProfile.mmseqs.tsv
+    mmseqs createtsv plass_proteins_rep pfam_profile mmseqs_result_pfam mmseqs_result_pfam.tsv
+
+    # and also return a FASTA file of representatives
+    mmseqs convert2fasta plass_proteins_rep plass_proteins_rep.fasta
 
 #### Learn how to filter databases
 
 You can post-process the annotation file to retrieve only annotations of
 high confidence:
 
-    # check that the e-values are shown in column 4
-    # of the search result file
-    head searchOutProfile.mmseqs
+    # check that the e-values are shown in column 4 of the search result database
+    head mmseqs_result_pfam.0
 
     # create a new database containing
     # only annotations of e-value <= 1e-5
-    mmseqs filterdb searchOutProfile.mmseqs \
-        strongPfamAnnotations --filter-column 4 \
-        --comparison-operator le --comparison-value 1e-5
+    mmseqs filterdb mmseqs_result_pfam strong_pfam_annotations \
+        --filter-column 4 --comparison-operator le --comparison-value 1e-5
 
 An advanced way to extract the entries that did not get a reliable
 annotation uses the fact that if no hit was found for a given sequence,
 the corresponding entry in the *data file* will be empty, resulting in a
 data length of 1 (for the null byte) in the *index file*:
 
-    # extract the keys of entries having
-    # no annotation better than 1e-5
-    awk '$3==1 {print $1}' strongPfamAnnotations.index \
-       > uncertainFunction.keys
+    # extract the keys of entries having no annotation better than 1e-5
+    awk '$3==1 {print $1}' strong_pfam_annotations.index > uncertain_function_keys
 
-    # create a FASTA file for further investigation
-    # in downstream tools (HHblits for instance)
-    # First extract sub-database containing
-    # the protein sequences of uncertain function
-    mmseqs createsubdb uncertainFunction.keys plassProteinsNr \
-        plassProteinsNr.uncertainFunc
+    # create a FASTA file for further investigation in downstream tools (HHblits for instance)
+    # First extract sub-database containing the protein sequences of uncertain function
+    mmseqs createsubdb uncertain_function_keys plass_proteins_rep plass_proteins_uncertain
 
     # convert it to a fasta file
-    mmseqs convert2fasta plassProteinsNr.uncertainFunc \
-        plassProteinsNr.uncertainFunc.faa
+    mmseqs convert2fasta plass_proteins_uncertain plass_proteins_uncertain.fasta
 
-#### What is the difference to standard annotation tools?
+### What is the difference to standard annotation tools?
 
-You can compare (time and number of annotation) with HMMER3:
+You can compare (time and number of annotation) with HMMER3.
+However, we have to again create the database first:
+
+    hmmbuild pfam_hmmer Pfam-A.full.gz
+    hmmpress pfam_hmmer
 
     time hmmscan --notextw --noali --tblout "hmmer.tblout" \
-        --domtblout "hmmer.domtblout" \
-        $HOME/mmseqs2tutorial/databases/Pfam-A.full_hmmer \
-        clusteredProts.faa 
+        --domtblout "hmmer.domtblout" pfam_hmmer plass_proteins_rep.fasta
 
     # check the number of annotated proteins
     #   for MMseqs2
-    awk '$3 > 1 {print $1}' searchOutProfile.mmseqs.index | wc -l
+    awk '$3 > 1 {print $1}' mmseqs_result_pfam.index | wc -l
     #   for HMMER
     tail -n+4 hmmer.tblout | cut -c 21-30 | sort -u | wc -l 
 
@@ -297,23 +293,23 @@ Try to code complete the following script:
     #!/bin/bash -e
 
     MAX_STEPS="3"
-    INPUT="plassProteinsReduced"
+    INPUT="plass_proteins_db"
     for step in $(seq 1 ${MAX_STEPS}); do
         # we do not use the cluster mmseqs command as it
         # already is a cascaded workflow clustering
-        mmseqs search "$INPUT" "$INPUT" searchStep${step} tmpDir
-        mmseqs clust "$INPUT" searchStep${step} clusteringStep$step
+        mmseqs search "$INPUT" "$INPUT" search_step_${step} tmp
+        mmseqs clust "$INPUT" search_step_${step} clu_step_$step
         mmseqs result2repseq ...
         inputdb=...
     done
 
     # Then merge the clustering steps
-    mmseqs mergeclusters plassProteinsReduced deepClusterDB ...
+    mmseqs mergeclusters plass_proteins_db deep_cluster_db ...
 
 Try your script with 3 steps, and check the clustering depth (number of
 clusters) at each step:
 
-    wc -l clusteringStep*.index
+    wc -l clu_step_*.index
 
 What do you notice?
 
@@ -332,10 +328,11 @@ Did you manage to cluster more deeply?
 You can get the distribution of your cluster sizes by calling:
 
     # get the size of every cluster
-    mmseqs result2stats plassProteinsReduced plassProteinsReduced \
-        deepClusterDB deepClusterDB.clusterSizes --stat linecount
-    # show the distribution
-    tr -d '\0' < deepClusterDB.clusterSizes | sort -n | uniq -c
+    mmseqs result2stats plass_proteins_db plass_proteins_db \
+        deep_cluster_db deep_cluster_sizes --stat linecount
+
+    # show the distribution, here we want to first get rid of all null bytes with tr
+    tr -d '\0' < deep_cluster_sizes | sort -n | uniq -c
 
 Compare this clustering to your first cascaded clustering.
 
@@ -358,8 +355,7 @@ Write an MMseqs2 workflow that:
     mapping calls for high sequence identity),
 
 -   score the prefilter hits with a gapless alignment (`rescorediagonal`
-    with option
-    `-c 1 –cov-mode 2 –min-seq-id 0.95 –rescore-mode 2 -e 0.000001 –sort-results 1`
+    with options `-c 1 –cov-mode 2 –min-seq-id 0.95 –rescore-mode 2 -e 0.000001 –sort-results 1`
     to have significant hits and fully covered by the protein sequence),
 
 -   keep the best mapping target (`filterdb` with flag
@@ -407,8 +403,6 @@ that you enjoy its modularity and flexibility for creating new
 workflows. Due to time and virtual machine constraints we chose a rather
 small metagenomic dataset, but using MMseqs2 on bigger datasets should
 convince you of its scalability.
-
-Please help us by giving critical feedback on this tutorial!
 
 Eddy, Sean R. 2009. "A New Generation of Homology Search Tools Based on
 Probabilistic Inference." In *Genome Informatics 2009: Genome
