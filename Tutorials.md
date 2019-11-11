@@ -11,7 +11,7 @@ Here you will learn the basic usage of MMseqs2 as well as expert tricks
 to take advantage of the ability of chaining different MMseqs2 modules
 to produce custom workflows.
 
-# Required software for the tutorials
+## Required software for the tutorials
 
 We will use [Conda](https://conda.io/projects/conda/en/latest/user-guide/getting-started.html)
 to setup all required software for this tutorial. If you haven't setup
