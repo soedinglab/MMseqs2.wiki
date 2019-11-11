@@ -643,6 +643,9 @@ workflows. Due to time and virtual machine constraints we chose a rather
 small metagenomic dataset, but using MMseqs2 on bigger datasets should
 convince you of its scalability.
 
+
+## References
+
 Eddy, Sean R. 2009. "A New Generation of Homology Search Tools Based on
 Probabilistic Inference." In *Genome Informatics 2009: Genome
 Informatics Series Vol. 23*, 205--11. World Scientific.
