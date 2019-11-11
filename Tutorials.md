@@ -1,3 +1,11 @@
+<!--- TOC START -->
+# Table of Contents
+
+   * [Introduction](#introduction)
+   * [Metagenomic Pathogen Detection](#metagenomic-pathogen-detection)
+   * [Writing large scale sequence analysis workflows](#writing-large-scale-sequence-analysis-workflows)
+<!--- TOC END -->
+
 # Introduction
 
 ![MMseqs2, Linclust and Plass](images/ThreeTools.png)
