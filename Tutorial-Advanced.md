@@ -64,10 +64,10 @@ more protein sequences from complex metagenomes than other
 state-of-the-art methods and can assemble huge datasets.
 
 First we will load the dataset from the SRA with `prefetch` from
-(`sra-tools`)[https://github.com/ncbi/sra-tools/wiki/HowTo:-Access-SRA-Data]:
+[`sra-tools`](https://github.com/ncbi/sra-tools/wiki/HowTo:-Access-SRA-Data):
 
-   prefetch ERR1384114
-   fasterq-dump ERR1384114
+    prefetch ERR1384114
+    fasterq-dump ERR1384114
 
 The standard genomic assemblies prevent many reads to assemble due to
 **low coverage** and **micro-diversity**. To run this protein-level
