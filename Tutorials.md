@@ -110,15 +110,24 @@ starts in opposite directions from two close-by points to cover the
 same genomic region. Some of these paired reads overlap enough to be
 merged into a single read with FLASH (Magoc and Salzberg 2011).
 
-And a couple files
-starting with `uniprot_sprot`. This contains all the reference proteins
-from Swiss-Prot which is the manually curated, high-quality part of the
+We will also need a reference database of proteins. For this we will use the
+Swiss-Prot which is the manually curated, high-quality part of the
 Uniprot (Consortium 2014) protein reference database. We are using this
 smaller subset of about 500,000 proteins, since the full Uniprot with
 over 175,000,000 sequences requires too many computational resources.
-Each protein in Uniprot has a taxonomic label. Through a similarity
-search we will transfer the annotation of the reference protein to our
-unknown reads.
+Each protein in Uniprot has a taxonomic label. Let us prepare this database:
+
+    # Download the database
+    wget http://wwwuser.gwdg.de/~compbiol/mmseqs2/tutorials/uniprot_sprot_2018_03.fasta.gz
+    wget http://wwwuser.gwdg.de/~compbiol/mmseqs2/tutorials/uniprot_sprot_2018_03_mapping.tsv.gz
+    gunzip uniprot_sprot_2018_03_mapping.tsv.gz
+
+    # Create a taxonomically annotated sequence database
+    mmseqs createdb uniprot_sprot_2018_03.fasta.gz uniprot_sprot
+    mmseqs createtaxdb uniprot_sprot tmp --tax-mapping-file uniprot_sprot_2018_03_mapping.tsv
+
+Through a similarity search we will transfer the annotation of the
+reference protein to our unknown reads.
 
     mmseqs createdb mystery_reads.fasta reads
     mmseqs taxonomy reads uniprot_sprot lca_result tmp -s 2
