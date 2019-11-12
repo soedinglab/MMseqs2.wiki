@@ -269,11 +269,33 @@ export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 #### Compile from source under macOS
-:exclamation: Please install the `gcc@8 zlib bzip2 vim cmake` packages from Homebrew. The default MacOS `clang` compiler does not support OpenMP and MMseqs2 will not be able to run multithreaded. Use the following `cmake` call:
+
+##### Compiling under Clang
+To compile MMseqs2 with (Apple-)Clang you need to install either XCode or the Command Line Tools.
+You also need `libomp`. We recommend installing it using Homebrew:
+
 ```
-CC="gcc-8" CXX="g++-8" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+brew install cmake libomp zlib bzip2
 ```
 
+CMake currently does not correctly identify paths to `libomp`. Use the script in `util/build_osx.sh` to compile MMseqs2:
+
+```
+./util/build_osx.sh PATH_TO_MMSEQS2_REPO OUTPUT_DIR
+``` 
+
+##### Compiling using GCC
+
+Please install the following packages with Homebrew:
+
+```
+brew install cmake gcc@9 zlib bzip2
+```
+
+Use the following `cmake` call:
+```
+CC="gcc-9" CXX="g++-9" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+```
 
 ### Install MMseqs2 for Windows (preview)
 
