@@ -2320,7 +2320,7 @@ mmseqs createsubdb clu1 sequenceDB cluSequenceDB
 # cluster representative sequences
 mmseqs cluster cluSequenceDB clu2 tmp2
 # merge two clusterings into one result database
-mmseqs mergecluster sequenceDB final_clu clu1 clu2
+mmseqs mergeclusters sequenceDB final_clu clu1 clu2
 ```
 
 ### How to cluster using profiles
