@@ -1564,6 +1564,9 @@ The following field are supported
 * **qcov**        Fraction of query sequence covered by alignment
 * **tcov**        Fraction of target sequence covered by alignment
 * **empty**       Dash column '-'
+* **taxid**       Taxonomical identifier (needs mmseqs tax db)
+* **taxname**     Taxon Name (needs mmseqs tax db)
+* **taxlineage**  Taxonomical lineage (needs mmseqs tax db)
 
 We support the SAM format using `--format-mode 1`, the AS tag contains the raw score, NM is the miss match count. 
 
