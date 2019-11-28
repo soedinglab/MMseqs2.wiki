@@ -326,6 +326,13 @@ You can pull the official docker image by running:
 docker pull soedinglab/mmseqs2
 ```
 
+To use the MMseqs2 Docker container you have to mount a folder from the host system into the container with the `-v` argument. The following call mounts the current working directory under `/app` inside the container and then calls `easy-search`:
+
+```
+docker run -v "$(pwd):/app" soedinglab/mmseqs2 mmseqs easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
+```
+
+#### Building the Docker image
 If you want to build the docker image from the git repository, execute:
 ```
 git clone https://github.com/soedinglab/MMseqs2.git
