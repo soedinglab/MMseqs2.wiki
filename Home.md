@@ -1021,7 +1021,7 @@ If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SIL
 ```
 # build name.dmp, node.dmp from SILVA taxonomy
 mkdir taxonomy/ && cd "$_"
-wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.txt
+wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.txt.gz
 buildNCBITax=$(cat << 'EOF'
 BEGIN{
   ids["root"]=1; 
@@ -1042,7 +1042,7 @@ BEGIN{
 }
 EOF
 )
-awk -F'\t' "$buildNCBITax" tax_slv_ssu_*.txt
+awk -F'\t' "$buildNCBITax" <(gunzip -c tax_slv_ssu_*.txt.gz)
 touch merged.dmp 
 cd .. 
 
