@@ -2509,7 +2509,7 @@ target database.
 
 **Options:**
 
-`-s [float] Target sensitivity in the range [1:8.5] (default=4).`
+`-s [float] Target sensitivity in the range [1:7.5] (default=5.7).`
 
 Adjusts the sensitivity of the prefiltering and influences the
 prefiltering run time. 
