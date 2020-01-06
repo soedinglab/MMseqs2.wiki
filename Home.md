@@ -2537,11 +2537,18 @@ cascaded clustering, the e.g. sequence identity of the representative
 with the members of the to be merged cluster, might fall under the given
 sequence identity threshold.
 
-`-s [float] Target sensitivity in the range [2:9] (default=4).`
+`-s [float] Target sensitivity in the range  [1:7.5] (default= depended on the sequence identity).`
+
 
 Adjusts the sensitivity of the prefiltering and influences the
-prefiltering run time. For detailed explanation see section
-[Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
+clustering run time. For detailed explanation see section
+[Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter). If `-s` is not set then we determin it automatically based on `--min-seq-id`. 
+```
+How MMseqs2 sets -s sensitivity based on --min-seq-id
+minSeqId <= 0.3 =  6.0
+minSeqId <= 0.8 && minSeqId > 0.3  = 1.0 + (1.0 * (0.7 - minSeqId) * 10)
+minSeqId > 0.8 =  1.0
+```
 
 `--min-seq-id [float] list matches above this sequence identity [0.0:1.0] (default=0.0).`
 Read more about how MMseqs2 computes sequence identity in section 
