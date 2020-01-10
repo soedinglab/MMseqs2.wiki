@@ -919,7 +919,7 @@ An MMseqs2 database `seqTaxDB` is a sequence database augmented with taxonomic i
 `seqTaxDB, seqTaxDB.index, seqTaxDB.dbtype, seqTaxDB.lookup, seqTaxDB_h, seqTaxDB_h.index, seqTaxDB_h.dbtype, seqTaxDB_mapping, seqTaxDB_nodes.dmp, seqTaxDB_names.dmp, seqTaxDB_merged.dmp`.
 
 
-There are several ways to create and manipulate a `seqTaxDB` (detailed in XXX). Once created, `seqTaxDB` can be used by various MMseqs2 modules (detailed in YYY) to assign taxonomic labels to sequences based on their similarities to the sequences of `seqTaxDB`. The result database of searching sequences against a `seqTaxDB` is referred to as `taxonomyResult`.
+As detailed in the following sections, there are several ways to create and manipulate a `seqTaxDB`. Once created, `seqTaxDB` can be used by various MMseqs2 modules to assign taxonomic labels to sequences based on their similarities to the sequences of `seqTaxDB`. The result database of searching sequences against a `seqTaxDB` is referred to as `taxonomyResult`.
 
 #### Creating a seqTaxDB
 
