@@ -35,9 +35,12 @@ Table of Contents
     - [Linear time clustering using `mmseqs linclust`](#linear-time-clustering-using-mmseqs-linclust)
         - [Run Linclust](#run-linclust)
     - [Updating a Database Clustering using `mmseqs clusterupdate`](#updating-a-database-clustering-using-mmseqs-clusterupdate)
-    - [Taxonomy assignment using `mmseqs taxonomy`](#taxonomy-assignment-using-mmseqs-taxonomy)
-        - [Prerequisites](#prerequisites)
-        - [Classification](#classification)
+    - [Taxonomy assignment](#taxonomy-assignment)
+        - [Terminology](#terminology)
+        - [Creating a seqTaxDB](#creating-a-seqtaxdb)
+        - [Filtering a seqTaxDB](#filtering-a-seqtaxdb)
+        - [The concept of LCA](#the-concept-of-lca)
+        - [Using seqTaxDB for taxonomy assignment](#using-seqTaxDB-for-taxonomy-assignment)
     - [Reciprocal Best Hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
 - [Description of Core Modules](#description-of-core-modules)
     - [Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
@@ -908,11 +911,56 @@ removed in the new database. Sequences which are not similar enough to any exist
 
 `clusterupdate` creates a new sequence database `newDB_updated` that has consistent identifiers with the previous sequence databases. Meaning, the same sequences in both sets will have the same numeric identifier. All modules afterwards (for example `convertalis`) expect this sequence database to be passed.
 
-### Taxonomy assignment using `mmseqs taxonomy`
+### Taxonomy assignment
 
-By identifying homologs through searches with taxonomy annotated reference databases, MMseqs2 can compute the lowest common ancestor. This lowest common ancestor is a robust taxonomic label for unknown sequences.
+#### Terminology
 
-MMseqs2 assigns taxonomical labels based on the lowest common ancestor of all equal scoring top hits `--lca-mode 4` (default). However, we implemented several assignment strategies like the 2bLCA protocol [(Hingamp et. al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) with `--lca-mode 2` for choosing a robust LCA.
+An MMseqs2 database `seqTaxDB` is a sequence database augmented with taxonomic information and a mapping file from each database key to its taxon id. Such a database includes the following files:
+`seqTaxDB, seqTaxDB.index, seqTaxDB.dbtype, seqTaxDB.lookup, seqTaxDB_h, seqTaxDB_h.index, seqTaxDB_h.dbtype, seqTaxDB_mapping, seqTaxDB_nodes.dmp, seqTaxDB_names.dmp, seqTaxDB_merged.dmp`.
+
+
+There are several ways to create and manipulate a `seqTaxDB` (detailed in XXX). Once created, `seqTaxDB` can be used by various MMseqs2 modules (detailed in YYY) to assign taxonomic labels to sequences based on their similarities to the sequences of `seqTaxDB`. The result database of searching sequences against a `seqTaxDB` is referred to as `taxonomyResult`.
+
+#### Creating a seqTaxDB
+
+First, create a sequence database:
+```
+mmseqs createdb seqTax.fasta seqTaxDB
+```
+
+Next, augment it with taxonomic information.
+
+If your seqTaxDB **contains Uniprot ids**, the easiest way to do so is to call:
+```
+mmseqs createtaxdb seqTaxDB tmp
+```
+This module will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `seqTaxDB` to NCBI taxonomic identifier. By default, `createtaxdb` downloads the Uniprot id mapping file ([idmapping.dat.gz](ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/idmapping/idmapping.dat.gz)), and thus only supports Uniprot identifiers.
+
+If your seqTaxDB **does not contain Uniprot ids** or you wish to provide an alternative source for the taxonomic information, please follow the instructions here:
+
+* To create a seqTaxDB from an existing NCBI BLAST database (such as nr or nt), see the section [Create a seqTaxDB from an existing BLAST database](#create-a-seqtaxdb-from-an-existing-blast-database). 
+* For the SILVA database see [Create a seqTaxDB for SILVA](#create-a-seqtaxdb-for-silva). 
+* For other database types, the mapping must be created manually, as described in section [Create a seqTaxDB by manual annotation of a sequence database](#create-a-seqtaxdb-by-manual-annotation-of-a-sequence-database).
+
+#### Filtering a seqTaxDB
+
+Once you have a seqTaxDB, you can use `filtertaxseqdb` to retain (or exclude) sequences based on their taxonomic labels. For example, if you wish to retain only sequences of eukaryotic origin:
+
+```
+mmseqs filtertaxseqdb seqTaxDB seqTaxOnlyEuksDB --taxon-list 2759
+```
+
+or to exclude any human sequences:
+
+```
+mmseqs filtertaxseqdb seqTaxDB seqTaxNoHumanDB --taxon-list '!9606'
+```
+
+#### The concept of LCA
+
+By identifying homologs through searches against a seqTaxDB, MMseqs2 can compute the lowest common ancestor. This lowest common ancestor is a robust taxonomic label for unknown sequences.
+
+MMseqs2 assigns taxonomic labels based on the lowest common ancestor of all equal scoring top hits `--lca-mode 4` (default). However, we implemented several assignment strategies like the 2bLCA protocol [(Hingamp et. al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) with `--lca-mode 2` for choosing a robust LCA.
 
 ![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
 
@@ -920,36 +968,23 @@ The second search can be disabled with `--lca-mode 1`. The LCA will then be only
 
 The LCA implementation is based on the Go implementation of [blast2lca](https://github.com/emepyc/Blast2lca) software on GitHub. It implements the LCA computation efficiently through _Range Minimum Queries_ through a dynamic programming approach. 
 
-#### Prerequisites
+#### Using seqTaxDB for taxonomy assignment
 
-MMseqs2 needs the NCBI taxonomy information (merged.dmp, names.dmp, nodes.dmp) and a mapping from taxTargetDB sequences to the taxonomic identifier (targetDB_mapping).
-The `createtaxdb` module will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `targetDB` to NCBI taxonomic identifier. 
-
-```
-mmseqs createdb target.fasta targetDB
-mmseqs createtaxdb targetDB tmp
-```
-
-By default, `createtaxdb` downloads the Uniprot id mapping file ([idmapping.dat.gz](ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/idmapping/idmapping.dat.gz)), and thus only support Uniprot identifiers. To create a taxonomy database from an existing NCBI BLAST database (such as nr or nt), see the section [Create a sequence database with taxonomic information from an existing BLAST database](#create-a-sequence-database-with-taxonomic-information-from-an-existing-blast-database). For the SILVA database see [Create a sequence database with taxonomic information for SILVA](#create-a-sequence-database-with-taxonomic-information-for-silva). For other database types, the mapping must be created manually, as described in section 
-[Manually annotate a sequence database with taxonomic information](#manually-annotate-a-sequence-database-with-taxonomic-information).
-
-#### Classification
-
-Once the prerequisites are generated, the taxonomy classification can be executed:
+The MMseqs2 module `taxonomy` implements an LCA assignment for sequences by querying them against a seqTaxDB:
 
 ```
-mmseqs taxonomy queryDB targetDB taxonomyResult tmp
+mmseqs taxonomy queryDB seqTaxDB taxonomyResult tmp
 mmseqs createtsv queryDB taxonomyResult taxonomyResult.tsv
 ```
 
 Each line of the result file `taxonomyResult.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
 
-The `--lca-ranks` parameter can be supplied with a semicolon (`;`) separated string of taxonomic ranks. For example, `--lca-ranks genus;family;order;superkingdom` will resolve the respective ranks of the LCA and return a semicolon concatenated string of taxa as the fifth column of the result file.
+The `--lca-ranks` parameter can be supplied with a comma (`,`) separated string of taxonomic ranks. For example, `--lca-ranks genus,family,order,superkingdom` will resolve the respective ranks of the LCA and return a semicolon concatenated string of taxa as the fifth column of the result file.
 
 The taxonomy result can be summarized in a Kraken-style report using the `taxonomyreport` module. 
 
 ```
-mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
+mmseqs taxonomyreport seqTaxDB taxonomyResult taxonomyResult_report
 ```  
 
 The report shows a taxon tree with read counts and mapped fractions. 
@@ -968,7 +1003,7 @@ The report shows a taxon tree with read counts and mapped fractions.
 13.3124 848     0       subphylum   89593                     Craniata  
 ```
 
-The column are (1) the percent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name. 
+The column are (1) the percent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomic label. 
 
 This report can be visualized using the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian):
 
@@ -976,25 +1011,25 @@ This report can be visualized using the interactive metagenomics data explorer [
 
 With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
 
-     mmseqs taxonomyreport targetDB taxonomyResult report.html --report-mode 1
+     mmseqs taxonomyreport seqTaxDB taxonomyResult report.html --report-mode 1
 
 The resulting `report.html` file can be opened in any modern web browser. It will look similar to the following screenshot: 
 
 ![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
 
-We implemented modules to work with taxonomical databases e.g. `filtertaxdb` can be used to extract taxas, `addtaxonomy` adds the taxonomy information to a result database. 
+Other MMseqs2 modules work with taxonomyResult databases e.g. `filtertaxdb` can be used to extract taxa, `addtaxonomy` to augment a result database with taxonomic information. 
 
-E.g. it is possible to extract all sequences from a specific part of the taxonomic tree. Here is an example that  extract all sequence that are part of the viral branch of taxonomical tree
+Here is an example for using `filtertaxdb` to extract only results whose taxonomic assignment is any kind of virus (i.e., in the superkingdom "viruses").
 
 ```
-mmseqs filtertaxdb targetDB taxonomyResult taxonomyResult.virus --taxon-list 10239
+mmseqs filtertaxdb seqTaxDB taxonomyResult taxonomyResult.virus --taxon-list 10239
 awk '$3 != 1 {print}' taxonomyResult.virus > taxonomyResult.virus.id
 mmseqs createsubdb taxonomyResult.virus.id queryDB queryDB.virus
 mmseqs createsubdb taxonomyResult.virus.id queryDB_h queryDB.virus_h
 ```
 
-##### Create a sequence database with taxonomic information from an existing BLAST database
-It is easy to create  MMSeqs2 search databases with taxonomic information from pre-existing local BLAST databases, if BLAST+ is installed. The following example creates a MMSeqs2 database from NCBI's nt database, but it also works with any of the other BLAST databases including the nr protein database.
+##### Create a seqTaxDB from an existing BLAST database
+It is easy to create a seqTaxDB from a pre-existing local BLAST databases, if BLAST+ is installed. The following example creates an MMSeqs2 database from NCBI's nt database, but it also works with any of the other BLAST databases including the nr protein database.
 
 First, manually download the NCBI taxonomy database dump:
 ```
@@ -1015,7 +1050,7 @@ mmseqs createdb nt.fna nt.fnaDB
 mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.fna.taxidmapping
 ```
 
-##### Create a sequence database with taxonomic information for SILVA
+##### Create a seqTaxDB for SILVA
 If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SILVA](https://www.arb-silva.de/) database then you need to create NCBI like taxonomy from the SILVA database. The following script downloads the current SILVA database and builds a mmseqs taxonomy sequence database.
 
 ```
@@ -1055,7 +1090,7 @@ wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.acc_taxid
 mmseqs createtaxdb SILVA_DB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file tax_slv_ssu_*.acc_taxid
 ```
 
-##### Manually annotate a sequence database with taxonomic information
+##### Create a seqTaxDB by manual annotation of a sequence database
 Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
 
 As a first step turn the FAST[A/Q] file into a mmseqs sequence database using `createdb`
