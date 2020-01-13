@@ -708,10 +708,11 @@ iterative searches or if a target database will be reused several times.
 However reading the index can be bottle neck when using a network file
 systems (NFS). It is recommended to keep the index on a local hard
 drive. If storing the index file on a local hard drive is not possible
-and the NFS is a bottleneck than there are two solutions. (1) Load the index 
-into main memory using the module `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch), MMseqs2 can be forced to use the main memory 
-database by using the parameter `--db-load-mode 3`. (2) Do not create an 
-index, MMseqs2 will compute an index on the fly this reduces the IO 
+and the NFS is a bottleneck than there are two solutions:
+
+1. Load the index into main memory using the module `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch), MMseqs2 can be forced to use the main memory database by using the parameter `--db-load-mode 3`.
+
+2. Do not create an index, MMseqs2 will compute an index on the fly this reduces the IO 
 volume by roughly a factor of seven.
 
 More details to the underlying search algorithm can be found here:
