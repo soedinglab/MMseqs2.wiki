@@ -1159,22 +1159,6 @@ It is possible to inspect how many identifiers have an assigned taxon with the f
 awk 'FNR==NR{f[$1]=$2; next} $1 in f{ print $2" has taxid "f[$1];} !($1 in f){print $2" has no taxid";} ' sequenceDB_mapping sequenceDB.lookup
 ```
 
-##### Extract sequences of a specific taxon from database
-It is possible to extract sequences or results based on taxonomy from databases. Here is an example how to extract sequences: 
-
-```
-# create a taxDB from the taxonomy mapping file. 
-# we transfrom the sequenceDB_mapping, which is in TSV format, into an mmseqs taxDB 
-mmseqs tsv2db sequenceDB_mapping sequenceDB_mapping.taxdb --output-dbtype 8
-# now it is possible filter this database based on taoxons. E.g. here we extract only human
-mmseqs filtertaxdb sequenceDB sequenceDB_mapping.taxdb sequenceDB_mapping.human.taxdb --taxon-list 9606
-# just extract ids that passed the filter
-awk '$3 != 1{print}' sequenceDB_mapping.human.taxdb.index > sequenceDB_mapping.human.taxdb.ids
-mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB humanDB
-mmseqs createsubdb sequenceDB_mapping.human.taxdb.ids sequenceDB_h humanDB_h
-mmseqs convert2fasta humanDB humanDB.fasta
-```
-
 ### Reciprocal Best Hit using `mmseqs rbh`
 
 Given two protein sets 'A' and 'B', MMseqs2 can search in two directions and report pairs ('a','b'), such that 'b' is the highest scoring hit of 'a' and 'a' is the highest scoring hit of 'b':
