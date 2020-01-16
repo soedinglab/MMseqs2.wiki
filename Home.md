@@ -41,6 +41,9 @@ Table of Contents
         - [Filtering a seqTaxDB](#filtering-a-seqtaxdb)
         - [The concept of LCA](#the-concept-of-lca)
         - [Using seqTaxDB for taxonomy assignment](#using-seqTaxDB-for-taxonomy-assignment)
+        - [Taxonomy output and TSV](#taxonomy-output-and-tsv)
+        - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
+        - [Filtering taxonomy output](#filtering-taxonomy-output)
     - [Reciprocal Best Hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
 - [Description of Core Modules](#description-of-core-modules)
     - [Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
@@ -971,18 +974,48 @@ The LCA implementation is based on the Go implementation of [blast2lca](https://
 
 #### Using seqTaxDB for taxonomy assignment
 
-The MMseqs2 module `taxonomy` implements an LCA assignment for sequences by querying them against a seqTaxDB:
+The MMseqs2 module `taxonomy` calls an internal module `lca` that implements an LCA assignment for sequences by querying them against a seqTaxDB:
 
 ```
 mmseqs taxonomy queryDB seqTaxDB taxonomyResult tmp
+```
+
+#### Taxonomy output and TSV
+
+The taxonomy format produced by the `lca` module consists of a single taxonomy numeric identifier. The format can contain extra columns like taxonomic rank and name. Here is an example taxonomy classification of two sequences: 
+
+```
+1758121 subspecies      Limosa lapponica baueri
+\00       no rank unclassified
+```
+
+This format can be easily converted to TSV:
+
+```
 mmseqs createtsv queryDB taxonomyResult taxonomyResult.tsv
 ```
 
 Each line of the result file `taxonomyResult.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
 
-The `--lca-ranks` parameter can be supplied with a comma (`,`) separated string of taxonomic ranks. For example, `--lca-ranks genus,family,order,superkingdom` will resolve the respective ranks of the LCA and return a semicolon concatenated string of taxa as the fifth column of the result file.
+The `--lca-ranks` parameter can be supplied with a comma (`,`) separated string of taxonomic ranks. For example, `--lca-ranks genus,family,order,superkingdom` will resolve the respective ranks of the LCA and return a semicolon concatenated string of taxa as the fifth column of the result file. Here is an example output.
 
-The taxonomy result can be summarized in a Kraken-style report using the `taxonomyreport` module. 
+```
+
+    NB501858:55:HMHW7BGXB:1:23301:17888:3880        8932    species Columba livia
+    NB501858:55:HMHW7BGXB:3:12402:9002:13498        131567  no rank cellular organisms
+    NB501858:55:HMHW7BGXB:4:23405:2354:17246        299123  subspecies      Lonchura striata domestica
+    NB501858:55:HMHW7BGXB:4:11506:25310:7474        117571  no rank Euteleostomi
+    NB501858:55:HMHW7BGXB:1:21310:9510:6655 0       no rank unclassified
+    NB501858:55:HMHW7BGXB:1:11112:6821:9848 1758121 subspecies      Limosa lapponica baueri
+    NB501858:55:HMHW7BGXB:2:22303:18627:2744        2182385 species Brachybacterium endophyticum
+    NB501858:55:HMHW7BGXB:4:22410:13879:7449        8825    superorder      Neognathae
+    NB501858:55:HMHW7BGXB:3:13402:20359:7200        97097   species Phaethon lepturus
+
+```
+
+#### Taxonomy report in Kraken or Krona style
+
+The taxonomy result can also be summarized in a Kraken-style report using the `taxonomyreport` module. 
 
 ```
 mmseqs taxonomyreport seqTaxDB taxonomyResult taxonomyResult_report
@@ -1017,6 +1050,8 @@ With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wik
 The resulting `report.html` file can be opened in any modern web browser. It will look similar to the following screenshot: 
 
 ![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
+
+#### Filtering taxonomy output
 
 Other MMseqs2 modules work with taxonomyResult databases e.g. `filtertaxdb` can be used to extract taxa, `addtaxonomy` to augment a result database with taxonomic information. 
 
@@ -1696,59 +1731,13 @@ MCAT...Q
 
 ### Taxonomy format
 #### Internal taxonomy format
-The taxonomy format is produced by the `lca` module it consists of a single taxonomy numeric identifier. The format can contain extra columns like taxonomical rank and name. Here is an example taxonomy classification of two sequences file. 
-
-```
-1758121 subspecies      Limosa lapponica baueri
-\00       no rank unclassified
-```
+See: [Taxonomy output and TSV](#taxonomy-output-and-tsv)
 
 #### Taxonomy report in Kraken or Krona style
-The internal format can be summarized as Kraken-style report using the `taxonomyreport` module.
-
-     mmseqs taxonomyreport targetDB taxonomyResult taxonomyResult_report
-
-The report shows a taxon tree with read counts and mapped fractions. We recommend using [Pavian](https://ccb.jhu.edu/software/pavian/) to visualize this report or to compare multiple reports with each other.
-
-     5.6829  362     362       no rank       0  unclassified
-     94.3171 6008    43        no rank       1  root
-     87.8493 5596    126       no rank  131567    cellular organisms
-     42.5903 2713    79   superkingdom    2759      Eukaryota
-     32.8257 2091    38        no rank   33154        Opisthokonta
-     24.0502 1532    2         kingdom   33208          Metazoa
-     23.8776 1521    3         no rank    6072            Eumetazoa
-     23.2810 1483    49        no rank   33213              Bilateria
-     14.2857 910     2         no rank   33511                Deuterostomia
-     13.9560 889     3          phylum    7711                  Chordata
-     13.3124 848     0       subphylum   89593                     Craniata 
-
-The column are (1) the percent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomical name.
-
-With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
-
-     mmseqs taxonomyreport targetDB taxonomyResult report.html --report-mode 1
-
-The resulting `report.html` file can be opened in any modern web browser. It will look similar to the following screenshot: 
-
-![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
+See: [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
     
 #### LCA TSV
-The taxonomy format can be transformed into a TSV formatted output. Every line contains a taxonomical classification of input sequence.   
-
-     mmseqs createtsv targetDB taxonomyResult taxonomyResult.tsv
-
-Column (1) is the sequence name, (2) taxonomical identifier, (3) rank and (4) taxonomical name.
-Here is an example output.
-
-    NB501858:55:HMHW7BGXB:1:23301:17888:3880        8932    species Columba livia
-    NB501858:55:HMHW7BGXB:3:12402:9002:13498        131567  no rank cellular organisms
-    NB501858:55:HMHW7BGXB:4:23405:2354:17246        299123  subspecies      Lonchura striata domestica
-    NB501858:55:HMHW7BGXB:4:11506:25310:7474        117571  no rank Euteleostomi
-    NB501858:55:HMHW7BGXB:1:21310:9510:6655 0       no rank unclassified
-    NB501858:55:HMHW7BGXB:1:11112:6821:9848 1758121 subspecies      Limosa lapponica baueri
-    NB501858:55:HMHW7BGXB:2:22303:18627:2744        2182385 species Brachybacterium endophyticum
-    NB501858:55:HMHW7BGXB:4:22410:13879:7449        8825    superorder      Neognathae
-    NB501858:55:HMHW7BGXB:3:13402:20359:7200        97097   species Phaethon lepturus 
+See: [Taxonomy output and TSV](#taxonomy-output-and-tsv)
 
 ### Profile format
 The MMseqs2 internal profile format contains 23 values stored per position. The first 20 values are the linear probabilities without pseudo counts in the order `ACDEFGHIKLMNPQRSTVWY`. We compress the floats using the minifloat implementation with 5 mantissa and 3 exponent bits. Value 21, 22, 23 contains the query residue, consensus residue and the Neff value respectively. 
