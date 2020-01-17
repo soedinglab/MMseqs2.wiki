@@ -916,6 +916,10 @@ removed in the new database. Sequences which are not similar enough to any exist
 `clusterupdate` creates a new sequence database `newDB_updated` that has consistent identifiers with the previous sequence databases. Meaning, the same sequences in both sets will have the same numeric identifier. All modules afterwards (for example `convertalis`) expect this sequence database to be passed.
 
 ### Taxonomy assignment
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="taxonomy-assignment-using-mmseqs-taxonomy"></a>
+<a name="prerequisites"></a>
+<a name="classification"></a>
 
 #### Terminology
 
