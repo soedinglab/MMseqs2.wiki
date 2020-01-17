@@ -946,6 +946,8 @@ If your seqTaxDB **does not contain Uniprot ids** or you wish to provide an alte
 * For the SILVA database see [Create a seqTaxDB for SILVA](#create-a-seqtaxdb-for-silva). 
 * For other database types, the mapping must be created manually, as described in section [Create a seqTaxDB by manual annotation of a sequence database](#create-a-seqtaxdb-by-manual-annotation-of-a-sequence-database).
 
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="extract-sequences-of-a-specific-taxon-from-database"></a>
 #### Filtering a seqTaxDB
 
 Once you have a seqTaxDB, you can use `filtertaxseqdb` to retain (or exclude) sequences based on their taxonomic labels. For example, if you wish to retain only sequences of eukaryotic origin:
