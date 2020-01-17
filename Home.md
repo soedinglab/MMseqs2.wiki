@@ -2468,11 +2468,11 @@ As a first step create your sequence database by calling `createdb` on your inpu
 mmseqs createdb sequence.fasta sequence
 ```
 
-It is possible to transform an external TSV in m8 format (BLAST tab) into a result file database using `tsv2db`. The m8 or tsv file must contains a self hit "ID1 ID1 …." for each entry in the sequence.fasta. Also we need to overwrite the identifier (first and second column) with numerical identifier for the sequence database before calling `tsv2db`.
+It is possible to transform an external TSV in m8 format (BLAST tab) into a result file database using `tsv2db`. The m8 or tsv file must contains a self hit "ID1 ID1 …." for each entry in the sequence.fasta. Also we need to overwrite the identifier (first and second column) with numerical identifier for the sequence database before calling `tsv2db`. Additonally we provide the parameter `--output-dbtype 5` to indicate that the resulting database is a alignment result database.
 
 ```
 awk 'NR == FNR {  f[$2] = $1;  next} { line = f[$1]"\t"f[$2]; for(i = 3; i <= NF; i++){ line=line"\t"$i } print line }' sequence.lookup result.m8 > result.m8.newid
-mmseqs tsv2db result.m8.newid result
+mmseqs tsv2db result.m8.newid result --output-dbtype 5
 ```
 
 Now we should be able to use the internal clustering (greedy incremental, connected component, set cover) algorithm of MMseqs2 
