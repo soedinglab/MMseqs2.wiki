@@ -8,33 +8,33 @@ MMseqs2 User Guide
 Table of Contents
 -----------------
 - [Summary](#summary)
-- [System Requirements](#system-requirements)
+- [System requirements](#system-requirements)
 - [Installation](#installation)
     - [Install MMseqs2 for Linux](#install-mmseqs2-for-linux)
     - [Install MMseqs2 for macOS](#install-mmseqs2-for-macos)
     - [Install MMseqs2 for Windows](#install-mmseqs2-for-windows)
     - [Use the Docker image](#use-the-docker-image)
     - [Set up the BASH command completion](#set-up-the-bash-command-completion)
-- [Getting Started](#getting-started)
+- [Getting started](#getting-started)
     - [Usage of MMseqs2 Modules](#usage-of-mmseqs2-modules)
     - [Easy workflows](#easy-workflows)
     - [Searching](#searching)
     - [Clustering](#clustering)
     - [Linclust](#linclust)
     - [Updating a clustered database](#updating-a-clustered-database)
-- [Overview of Folders in MMseqs2](#overview-of-folders-in-mmseqs2)
-- [Overview of Important MMseqs2 Modules](#overview-of-important-mmseqs2-modules)
-- [Description of Workflows](#description-of-workflows)
-    - [Batch Sequence Searching using `mmseqs search`](#batch-sequence-searching-using-mmseqs-search)
-    - [Translated Sequence Searching](#translated-sequence-searching)
-    - [Mapping Very Similar Sequences using `mmseqs map`](#mapping-very-similar-sequences-using-mmseqs-map)
-    - [Clustering Databases using `mmseqs cluster` or `mmseqs linclust`](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
+- [Overview of folders in MMseqs2](#overview-of-folders-in-mmseqs2)
+- [Overview of important MMseqs2 modules](#overview-of-important-mmseqs2-modules)
+- [Description of workflows](#description-of-workflows)
+    - [Batch sequence searching using `mmseqs search`](#batch-sequence-searching-using-mmseqs-search)
+    - [Translated sequence searching](#translated-sequence-searching)
+    - [Mapping very similar sequences using `mmseqs map`](#mapping-very-similar-sequences-using-mmseqs-map)
+    - [Clustering databases using `mmseqs cluster` or `mmseqs linclust`](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
         - [Clustering criteria](#clustering-criteria)
         - [Cascaded clustering](#cascaded-clustering)
         - [Clustering modes](#clustering-modes)
     - [Linear time clustering using `mmseqs linclust`](#linear-time-clustering-using-mmseqs-linclust)
         - [Run Linclust](#run-linclust)
-    - [Updating a Database Clustering using `mmseqs clusterupdate`](#updating-a-database-clustering-using-mmseqs-clusterupdate)
+    - [Updating a clustering database using `mmseqs clusterupdate`](#updating-a-database-clustering-using-mmseqs-clusterupdate)
     - [Taxonomy assignment](#taxonomy-assignment)
         - [Terminology](#terminology)
         - [Creating a seqTaxDB](#creating-a-seqtaxdb)
@@ -44,11 +44,11 @@ Table of Contents
         - [Taxonomy output and TSV](#taxonomy-output-and-tsv)
         - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
         - [Filtering taxonomy output](#filtering-taxonomy-output)
-    - [Reciprocal Best Hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
-- [Description of Core Modules](#description-of-core-modules)
-    - [Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
+    - [Reciprocal best hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
+- [Description of core modules](#description-of-core-modules)
+    - [Computation of prefiltering scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
         - [Set sensitivity `-s` parameter](#set-sensitivity--s-parameter)
-    - [Local alignment of prefiltering sequences using `mmseqs align`](#local-alignment-of-prefiltering-sequences-using-mmseqs-align)
+    - [Local alignment of prefiltered sequence pairs using `mmseqs align`](#local-alignment-of-prefiltered-sequence-pairs-using-mmseqs-align)
     - [Clustering sequence database using `mmseqs clust`](#clustering-sequence-database-using-mmseqs-clust)
 - [File Formats](#file-formats)
     - [MMseqs2 database format](#mmseqs2-database-format)
@@ -68,25 +68,25 @@ Table of Contents
         - [LCA TSV](#lca-tsv)
     - [Profile format](#profile-format)
         - [Parameters that affect profile construction](#parameters-that-affect-profile-construction)
-        - [Convert an result database into a profile](#convert-an-result-database-into-a-profile)
+        - [Convert a result database into a profile](#convert-a-result-database-into-a-profile)
         - [Convert an external MSA into a profile](#convert-an-external-msa-into-a-profile)
         - [Extract consensus or sequence information from a profile](#extract-consensus-or-sequence-information-from-a-profile)
         - [Convert HHsuite HMMs into a profile](#convert-hhsuite-hmms-into-a-profile)
     - [Identifier parsing](#identifier-parsing)
-- [Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources)
-    - [Prefiltering Module](#prefiltering-module)
-        - [Memory Consumption](#memory-consumption)
+- [Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources)
+    - [Prefiltering module](#prefiltering-module)
+        - [Memory consumption](#memory-consumption)
         - [Runtime](#runtime)
-        - [Disk Space](#disk-space)
-        - [Important Options for Tuning the Memory, Runtime and Disk Space Usage](#important-options-for-tuning-the-memory-runtime-and-disk-space-usage)
-    - [Alignment Module](#alignment-module)
-        - [Memory Consumption](#memory-consumption-1)
+        - [Disk space](#disk-space)
+        - [Important options for tuning the memory, runtime and disk space usage](#important-options-for-tuning-the-memory-runtime-and-disk-space-usage)
+    - [Alignment module](#alignment-module)
+        - [Memory consumption](#memory-consumption-1)
         - [Runtime](#runtime-1)
-        - [Disk Space](#disk-space-1)
-    - [Clustering Module](#clustering-module)
-        - [Memory Consumption](#memory-consumption-2)
+        - [Disk space](#disk-space-1)
+    - [Clustering module](#clustering-module)
+        - [Memory consumption](#memory-consumption-2)
         - [Runtime](#runtime-2)
-        - [Disk Space](#disk-space-2)
+        - [Disk space](#disk-space-2)
     - [Workflows](#workflows)
 - [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
 - [How to run MMseqs2 on multiple servers using batch systems](#how-to-run-mmseqs2-on-multiple-servers-using-batch-systems)
@@ -105,16 +105,16 @@ Table of Contents
     - [How to cluster using profiles](#how-to-cluster-using-profiles)
     - [How to create a HHblits database](#how-to-create-a-hhblits-database)
     - [How to create a target profile database (from PFAM)](#how-to-create-a-target-profile-database-from-pfam)
-    - [How to cluster a graph given as tsv or m8 file](#how-to-cluster-a-graph-given-as-tsv-or-m8-file)
+    - [How to cluster a graph given as TSV or m8 file](#how-to-cluster-a-graph-given-as-tsv-or-m8-file)
     - [How to search small query sets fast](#how-to-search-small-query-sets-fast)
     - [What is the difference between the map and search workflow](#what-is-the-difference-between-the-map-and-search-workflow)
     - [How to build your own MMseqs2 compatible substitution matrices](#how-to-build-your-own-mmseqs2-compatible-substitution-matrices)
-- [Workflow Control Parameters](#workflow-control-parameters)
-    - [Search Workflow](#search-workflow)
-    - [Clustering Workflow](#clustering-workflow)
-    - [Updating Workflow](#updating-workflow)
-- [External Libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
-- [License Terms](#license-terms)
+- [Workflow control parameters](#workflow-control-parameters)
+    - [Search workflow](#search-workflow)
+    - [Clustering workflow](#clustering-workflow)
+    - [Updating workflow](#updating-workflow)
+- [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
+- [License terms](#license-terms)
 <!--- TOC END -->
 
 Summary
@@ -152,7 +152,7 @@ This database is available at
 [uniclust.mmseqs.com](https://uniclust.mmseqs.com).
 
 
-System Requirements
+System requirements
 -------------------
 
 MMseqs2 runs on modern UNIX operating systems and is tested on Linux
@@ -354,7 +354,7 @@ if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
 fi
 ```
 
-Getting Started
+Getting started
 ---------------
 
 Here we explain how to run a search for sequences matches in the query
@@ -595,7 +595,7 @@ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_new_updated DB_update_c
 Read more about the cluster updating [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
 
 
-Overview of Folders in MMseqs2
+Overview of folders in MMseqs2
 ------------------------------
 
 -   `bin`: `mmseqs`
@@ -664,12 +664,12 @@ And the five core modules:
 
 MMseqs2 has more than 96 modules in total. We provide modules for clustering, searching, alignments, taxonomy, and data transformation. For a complete list of all available modules, execute `mmseqs` without arguments.
 
-Description of Workflows
+Description of workflows
 ------------------------
 
 MMseqs2 workflows combine modules in shell scripts. The executed script can be found in the respective temporary directory.
 
-### Batch Sequence Searching using `mmseqs search`
+### Batch sequence searching using `mmseqs search`
 
 ![Search workflow](images/search-workflow.png)
 
@@ -722,7 +722,7 @@ More details to the underlying search algorithm can be found here:
 [Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the important parameter list can be found in
 section [Search Workflow](#search-workflow).
 
-### Translated Sequence Searching 
+### Translated sequence searching 
 The search workflow can perform translated searches with nucleotide databases on either query or target, or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX respectively. The search uses the `extractorfs` module to detect all open reading frames (ORFs) on all six frames and translates them into proteins. Per default, MMseqs2 extracts all ORFs per frame starting from any codon until a stop codon occurs (`--orf-start-mode 1`) that are longer than 30 amino acid residues (`--min-length 30`). All ORFs are translated by the `translatenucs` module using the canonical translation table (`--translation-table 1`). After the protein-protein search all alignments will be offset to the original nucleotide corrdinates by the `offsetalignment` module.
 	
 To perform a translated search, first prepare your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
@@ -751,7 +751,7 @@ mmseqs search genome_orfs_aa ecoli_genome alnDB tmp --search-type 2
 ````
 
 
-### Mapping Very Similar Sequences using `mmseqs map`
+### Mapping very similar sequences using `mmseqs map`
 The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
 
 ```
@@ -768,7 +768,7 @@ The format of `resultDB` is the same as in [alignment format](#alignment-format)
 
 If either `queryDB` or `targetDB` is a nucleotide sequence database, MMseqs2 will use the [translated sequence search mode](#translated-sequence-searching) described above.
 
-### Clustering Databases using `mmseqs cluster` or `mmseqs linclust`
+### Clustering databases using `mmseqs cluster` or `mmseqs linclust`
 
 To cluster a database, MMseqs2 needs a sequence database converted with
 `createdb` and an empty directory for temporary files. Then, you can run
@@ -895,7 +895,7 @@ Use the parameter `--kmer-per-seq` to set the number of k-mers selected per sequ
 
 The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering Format](#clustering-format).
 
-### Updating a Database Clustering using `mmseqs clusterupdate`
+### Updating a clustering database using `mmseqs clusterupdate`
 
 ![Update clustering](images/cluster-updating-workflow.png)
 
@@ -1200,7 +1200,7 @@ It is possible to inspect how many identifiers have an assigned taxon with the f
 awk 'FNR==NR{f[$1]=$2; next} $1 in f{ print $2" has taxid "f[$1];} !($1 in f){print $2" has no taxid";} ' sequenceDB_mapping sequenceDB.lookup
 ```
 
-### Reciprocal Best Hit using `mmseqs rbh`
+### Reciprocal best hit using `mmseqs rbh`
 
 Given two protein sets 'A' and 'B', MMseqs2 can search in two directions and report pairs ('a','b'), such that 'b' is the highest scoring hit of 'a' and 'a' is the highest scoring hit of 'b':
 
@@ -1223,7 +1223,7 @@ Importantly, no correction for composition bias nor low complexity masking is pe
 Finally, please note that E-values are not used to determine pairing but they are used as a cutoff for the searches (`rbh` uses the default value of `-e` and this can be changed, if needed).
 
  
-Description of Core Modules
+Description of core modules
 ---------------------------
 
 For advanced users, it is possible to skip the workflows and execute the
@@ -1235,7 +1235,7 @@ modules is provided in section [Detailed Parameter List](#detailed-parameter-lis
 MMseqs2 contains three core modules: prefiltering, alignment and
 clustering.
 
-### Computation of Prefiltering Scores using `mmseqs prefilter`
+### Computation of prefiltering scores using `mmseqs prefilter`
 
 The prefiltering module computes an ungapped alignment score for all
 consecutive k-mer matches between all query sequences and all database
@@ -1307,7 +1307,10 @@ matching should take most of the computation time, which is only the
 case for large databases. As default MMseqs2 ties to compute the optimal
 k-mer length based on the target database size.
 
-### Local alignment of prefiltering sequences using `mmseqs align`
+### Local alignment of prefiltered sequence pairs using `mmseqs align`
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="local-alignment-of-prefiltering-sequences-using-mmseqs-align"></a>
+
 
 In the alignment module, you can also specify either identical or
 different query and target databases. If you want to do a clustering in
@@ -1371,7 +1374,7 @@ clusters with more remote homologies. This algorithm adds all sequences
 to a cluster, that are reachable in a breadth first search starting at
 the representative with the most connections.
 
-File Formats
+File formats
 -------------------
 
 ### MMseqs2 database format
@@ -1784,7 +1787,10 @@ There are three ways to use external PSSM in MMseqs2.
 
 `--diff N`: Before a profile is computed, the sequences of the alignments are filtered and only the N most diverse are kept and used for profile computation. `--qid` and `--qsc` also give minimum thresholds for the filtering.
 
-#### Convert an result database into a profile 
+#### Convert a result database into a profile
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="convert-an-result-database-into-a-profile"></a>
+
    
 All MMseqs2 result database (like clustering, alignment, prefilter results ...) can be transformed into profiles with the `result2profile` module.
 
@@ -1875,7 +1881,7 @@ NCBI GI
 If none of the header supported could be detected than we extract everything from header start (excluding >) until the first whitespace.
   
 
-Optimizing Sensitivity and Consumption of Resources
+Optimizing sensitivity and consumption of resources
 ---------------------------------------------------
 
 This section discusses how to keep the run time, memory and disk space
@@ -1891,7 +1897,7 @@ The prefiltering module can use a lot of resources (memory consumption,
 total runtime and disk space), if the parameters are not set
 appropriately.
 
-#### Memory Consumption
+#### Memory consumption
 
 For maximum efficiency of the prefiltering, the entire database should
 be held in RAM. The major part of memory is required for the k-mer
@@ -1924,7 +1930,7 @@ from minutes in runtime to days by adjusting the sensitivity setting.
 Searching with 637000 protein sequences against 30 Mio Uniprot sequences
 took around 12 minutes on 16 cores.
 
-#### Disk Space
+#### Disk space
 
 The prefiltering results for very large databases can grow to
 considerable sizes (in the order of TB) of the disk space if very long
@@ -1940,7 +1946,7 @@ L is `--max-seqs`.
 S = (21 * N * L) byte
 ```
 
-#### Important Options for Tuning the Memory, Runtime and Disk Space Usage
+#### Important options for tuning the memory, runtime and disk space usage
 
 -   The option `-s` controls the sensitivity in the MMseqs2 prefiltering
     module. The lower the sensitivity, the faster the prefiltering
@@ -1956,12 +1962,12 @@ S = (21 * N * L) byte
     the run time of the prefilter. Decreasing can speed but alignment but might degrade the sensitivity 
     since the order of the prefilter can differ from the alignment.
 
-### Alignment Module
+### Alignment module
 
 In the alignment module, generally only the total runtime and disk space
 are the critical issues.
 
-#### Memory Consumption
+#### Memory consumption
 
 The major part of the memory is required for the three dynamic
 programming matrices, once per core. Since most sequences are quite
@@ -2005,19 +2011,19 @@ alignment module depends essentially on two parameters:
     Alignment mode 3: alignment start, end, seq.id score. It is roughly 2.5 times slower than mode 1.
     The option `-a` is as fast as alignment mode 3.
 
-#### Disk Space
+#### Disk space
 
 Since the alignment module takes the results of the prefiltering module
 as input, the size of the prefiltering module output is the point of
 reference. If all hits from the prefilter are accepted by the alignments than the disk space consumption is 1.75 times higher. 
 It needs roughly ~60 byte per record. The option `-a` adds the backtrace and there for increases the size to ~80 byte.
 
-### Clustering Module
+### Clustering module
 
 In the clustering module, only the memory consumption is a critical
 issue.
 
-#### Memory Consumption
+#### Memory consumption
 
 The clustering module can need large amounts of memory. The memory
 consumption for a database containing `N` sequences and an average of
@@ -2050,7 +2056,7 @@ Clustering is the fastest step. It needs less than an hour for the
 clustering of the whole UniProtKB. The core algorithm of cluster mode `--cluster-mode` 0, 1, 2 runs single threaded
 3 runs multi threaded. 
 
-#### Disk Space
+#### Disk space
 Since only one record is written per cluster, the memory usage is a
 small fraction of the memory usage in the prefiltering and alignment
 modules.
@@ -2510,10 +2516,10 @@ util/format_substitution_matrix.R < data/MATRIX.mat > data/MATRIX.out
 mmseqs search query db res tmp --sub-mat data/MATRIX.out
 ```
 
-Workflow Control Parameters
+Workflow control parameters
 -----------------------
 
-### Search Workflow
+### Search workflow
 
 Compares all sequences in the query database with all sequences in the
 target database.
@@ -2532,7 +2538,7 @@ prefiltering run time.
 For detailed explanation see section
 [Computation of Prefiltering Scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter).
 
-### Clustering Workflow
+### Clustering workflow
 
 Calculates the clustering of the sequences in the input database.
 
@@ -2574,7 +2580,7 @@ Read more about how MMseqs2 computes sequence identity in section
 Read more about how coverage is computed in section 
 [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster).
 
-### Updating Workflow
+### Updating workflow
 
 Updates the existing clustering of the previous database version with
 new sequences from the current version of the same database.
@@ -2590,7 +2596,7 @@ new sequences from the current version of the same database.
 Substitution matrices for different sequence diversities in the required
 format can be found in the MMseqs2 `data` folder.
 
-External Libraries used in MMseqs2
+External libraries used in MMseqs2
 -------------
 We would also like to thank the developers of the open source libraries used in MMseqs2:
 
@@ -2608,6 +2614,6 @@ We would also like to thank the developers of the open source libraries used in 
 *  [Krona](https://github.com/marbl/Krona/wiki)
 *  [xxhash](https://github.com/Cyan4973/xxHash)
 
-License Terms
+License terms
 -------------
 The software is made available under the terms of the GNU General Public License v3. Its contributors assume no responsibility for errors or omissions in the software.
