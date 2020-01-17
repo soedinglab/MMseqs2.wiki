@@ -2600,6 +2600,7 @@ We would also like to thank the developers of the open source libraries used in 
 *  [zstd](https://github.com/facebook/zstd)
 *  [tinyexpr](https://github.com/codeplea/tinyexpr)
 *  [Krona](https://github.com/marbl/Krona/wiki)
+*  [xxhash](https://github.com/Cyan4973/xxHash)
 
 License Terms
 -------------
