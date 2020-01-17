@@ -167,8 +167,8 @@ We offer an option for limiting the memory usage at the cost of longer
 runtimes. The database is split into chunks and the program only holds
 one chunk in memory at any time. For clustering large databases
 containing tens of millions of sequences, you should provide enough free
-disk space (~500 GB). In section 
-[Optimizing Sensitivity and Consumption of Resources](#optimizing-sensitivity-and-consumption-of-resources), 
+disk space (~500 GB). In the section 
+[Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources), 
 we will discuss the runtime, memory
 and disk space consumption of MMseqs2 and how to reduce resource
 requirements for large databases.
@@ -718,9 +718,9 @@ and the NFS is a bottleneck than there are two solutions:
 2. Do not create an index, MMseqs2 will compute an index on the fly this reduces the IO 
 volume by roughly a factor of seven.
 
-More details to the underlying search algorithm can be found here:
-[Computation of Prefiltering Scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the important parameter list can be found in
-section [Search Workflow](#search-workflow).
+More details to the underlying search algorithm can be found in the section 
+[Computation of prefiltering scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the important parameter list can be found in
+section [Search workflow](#search-workflow).
 
 ### Translated sequence searching 
 The search workflow can perform translated searches with nucleotide databases on either query or target, or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX respectively. The search uses the `extractorfs` module to detect all open reading frames (ORFs) on all six frames and translates them into proteins. Per default, MMseqs2 extracts all ORFs per frame starting from any codon until a stop codon occurs (`--orf-start-mode 1`) that are longer than 30 amino acid residues (`--min-length 30`). All ORFs are translated by the `translatenucs` module using the canonical translation table (`--translation-table 1`). After the protein-protein search all alignments will be offset to the original nucleotide corrdinates by the `offsetalignment` module.
