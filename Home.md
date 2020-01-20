@@ -562,8 +562,8 @@ mmseqs linclust DB DB_clu tmp
 To extract the representative sequences from the clustering result call:    
 
 ```    
-mmseqs result2repseq DB DB_clu DB_clu_rep
-mmseqs result2flat DB DB DB_clu_rep DB_clu_rep.fasta  --use-fasta-header
+mmseqs createsubdb DB_clu DB DB_clu_rep
+mmseqs convert2fasta DB_clu_rep DB_clu_rep.fasta
 ```
 
 ### Updating a clustered database
@@ -1725,8 +1725,8 @@ A new cluster is marked by two identical name lines of the representative sequen
 To extract the representative of a clustering use the following commands:
 
 ```
-mmseqs result2repseq DB clu clu_rep
-mmseqs result2flat DB DB clu_rep clu_rep.fasta --use-fasta-header    
+mmseqs createsubdb DB_clu DB DB_clu_rep
+mmseqs convert2fasta DB_clu_rep DB_clu_rep.fasta   
 ```
 
 The resulting fasta will contain all representative sequences: 
