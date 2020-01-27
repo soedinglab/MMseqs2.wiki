@@ -1139,9 +1139,8 @@ The Genome Taxonomy Database (GTDB) is a phylogenticly consistent database, whic
  
 ```
 # build name.dmp, node.dmp from GTDB taxonomy
-mkdir taxonomy/ && cd "$_"
 wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ssu.fna
-
+mkdir taxonomy/ && cd "$_"
 buildNCBITax=$(cat << 'EOF'
 BEGIN{
   ids["root"]=1; 
