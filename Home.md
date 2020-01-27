@@ -526,8 +526,7 @@ mmseqs createtsv DB DB DB_clu DB_clu.tsv
 ```
 
 You can adjust the sequence identity threshold with `--min-seq-id` and
-the alignment coverage with `-c` and `--cov-mode` (See [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)).
-. MMseqs2 will set the sensitivity
+the alignment coverage with `-c` and `--cov-mode` (See [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)). MMseqs2 will set the sensitivity
 parameters automatic based on target sequence identity ( `--min-seq-id`
 ), if it is not already specified through the `-s` or `--k-score`
 parameters.
