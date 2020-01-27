@@ -1121,6 +1121,7 @@ EOF
 )
 awk -F'\t' "$buildNCBITax" <(gunzip -c tax_slv_ssu_*.txt.gz)
 touch merged.dmp 
+touch delnodes.dmp
 cd .. 
 
 # create the database SILVA database from Nr99 fasta
