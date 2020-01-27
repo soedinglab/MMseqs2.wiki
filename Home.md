@@ -445,10 +445,12 @@ Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 - Resfinder           	Nucleotide	       -	https://cge.cbs.dtu.dk/services/ResFinder
 ```
 
-For example, run the following to download and setup the Swiss-Prot on your computer:
+For example, run the following to download and setup the Swiss-Prot at the output path `outpath/swissprot`:
 ```
 mmseqs databases UniProtKB/Swiss-Prot outpath/swissprot tmp
 ```
+
+The `databases` workflow will further more create a file with the `.version` suffix that indicates version number or - if not available - the date of the download.
 
 Please open a [GitHub issue](https://github.com/soedinglab/MMseqs2/issues/new) to request additional databases.
 
