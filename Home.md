@@ -948,6 +948,7 @@ If your seqTaxDB **does not contain Uniprot ids** or you wish to provide an alte
 
 * To create a seqTaxDB from an existing NCBI BLAST database (such as nr or nt), see the section [Create a seqTaxDB from an existing BLAST database](#create-a-seqtaxdb-from-an-existing-blast-database). 
 * For the SILVA database see [Create a seqTaxDB for SILVA](#create-a-seqtaxdb-for-silva). 
+* For the GTDB database see [Create a seqTaxDB for GTDB](#create-a-seqtaxdb-for-gtdb).
 * For other database types, the mapping must be created manually, as described in section [Create a seqTaxDB by manual annotation of a sequence database](#create-a-seqtaxdb-by-manual-annotation-of-a-sequence-database).
 
 <!--dummy anchor to make sure old URLs will not break-->
@@ -1131,6 +1132,61 @@ mmseqs createdb SILVA_*_SSURef_Nr99_tax_silva_full_align_trunc.fasta.gz SILVA_DB
 # add taxonomy to SILVA_DB
 wget ftp://ftp.arb-silva.de/current/Exports/taxonomy/tax_slv_ssu_*.acc_taxid
 mmseqs createtaxdb SILVA_DB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file tax_slv_ssu_*.acc_taxid
+```
+
+##### Create a seqTaxDB for GTDB
+The Genome Taxonomy Database (GTDB) is a phylogenticly consistent database, which redefines the taxonomic tree. MMseqs2 can search against the GTDB but it requires some preprocessing steps. 
+ 
+```
+# build name.dmp, node.dmp from GTDB taxonomy
+mkdir taxonomy/ && cd "$_"
+wget https://data.ace.uq.edu.au/public/gtdb/data/releases/latest/ssu.fna
+
+buildNCBITax=$(cat << 'EOF'
+BEGIN{
+  ids["root"]=1; 
+  rank["c"]="class"l
+  rank["d"]="superkingdom";
+  rank["f"]="family";
+  rank["g"]="genus";
+  rank["o"]="order";
+  rank["p"]="phylum";
+  rank["s"]="species";
+  taxCnt=1;
+  print "1\t|\t1\t|\tno rank\t|\t-\t|" > "nodes.dmp"
+  print "1\t|\troot\t|\t-\t|\tscientific name\t|" > "names.dmp";
+} 
+/^>/{
+  str=$2
+  for(i=3; i<=NF; i++){ str=str" "$i} 
+  n=split(str, a, ";"); 
+  prevTaxon=1;
+  for(i = 1; i<=n; i++){ 
+    if(a[i] in ids){
+      prevTaxon=ids[a[i]];
+    }else{
+      taxCnt++;
+      split(a[i],b,"_");
+      printf("%s\t|\t%s\t|\t%s\t|\t-\t|\n", taxCnt, prevTaxon, rank[b[1]]) > "nodes.dmp";
+      printf("%s\t|\t%s\t|\t-\t|\tscientific name\t|\n", taxCnt, b[3]) >"names.dmp"; 
+      ids[a[i]]=taxCnt;
+      prevTaxon=ids[a[i]];
+    }
+  }
+  gsub(">", "", $1);
+  printf("%s\t%s\n", $1, ids[a[n]]) > "mapping";
+}
+EOF
+)
+awk -F'\\[loc' '{ print $1}' ssu.fna | awk "$buildNCBITax" 
+touch merged.dmp 
+touch delnodes.dmp
+cd .. 
+
+mmseqs createdb ssu.fna ssu
+
+# add taxonomy to SILVA_DB
+mmseqs createtaxdb SILVA_DB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file taxonomy/mapping
 ```
 
 ##### Create a seqTaxDB by manual annotation of a sequence database
