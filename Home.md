@@ -18,6 +18,7 @@ Table of Contents
 - [Getting started](#getting-started)
     - [Usage of MMseqs2 Modules](#usage-of-mmseqs2-modules)
     - [Easy workflows](#easy-workflows)
+    - [Downloading databases](#downloading-databases)
     - [Searching](#searching)
     - [Clustering](#clustering)
     - [Linclust](#linclust)
@@ -415,7 +416,40 @@ mmseqs easy-linclust examples/DB.fasta clusterRes tmp
 ```
 
 These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files as input and output. MMseqs2 provides many modules to transform, filter, execute external programs and search. However, these modules use the MMseqs2 database formats, instead of the FASTA/FASTQ format. For optimal efficiency, we recommend using MMseqs2 workflows and modules directly.
-    
+
+### Downloading databases
+
+Finding and setting up databases for different use cases can be time-consuming
+step. To aid you in setting up databases for homology searches on protein, nucleotide
+and profile databases and taxonomic annotations we provide the `databases` module.
+Running `mmseqs databases` without any parameters will show a list of databases we
+prepared (add `-h` for extended descriptions and references for each database):
+
+```
+# mmseqs databases
+Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
+
+  Name                	Type      	Taxonomy	Url
+- UniRef100           	Aminoacid 	     yes	https://www.uniprot.org/help/uniref
+- UniRef90            	Aminoacid 	     yes	https://www.uniprot.org/help/uniref
+- UniRef50            	Aminoacid 	     yes	https://www.uniprot.org/help/uniref
+- UniProtKB           	Aminoacid 	     yes	https://www.uniprot.org/help/uniprotkb
+- UniProtKB/TrEMBL    	Aminoacid 	     yes	https://www.uniprot.org/help/uniprotkb
+- UniProtKB/Swiss-Prot	Aminoacid 	     yes	https://uniprot.org
+- NR                  	Aminoacid 	       -	https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA
+- NT                  	Nucleotide	       -	https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA
+- PDB                 	Aminoacid 	       -	https://www.rcsb.org
+- PDB70               	Profile   	       -	https://github.com/soedinglab/hh-suite
+- Pfam-A.full         	Profile   	       -	https://pfam.xfam.org
+- Pfam-A.seed         	Profile   	       -	https://pfam.xfam.org
+- Resfinder           	Nucleotide	       -	https://cge.cbs.dtu.dk/services/ResFinder
+```
+
+For example, run the following to download and setup the Swiss-Prot on your computer:
+```
+mmseqs databases UniProtKB/Swiss-Prot outpath/swissprot tmp
+```
+
 
 ### Searching
 
