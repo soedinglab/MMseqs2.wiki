@@ -1183,8 +1183,8 @@ cd ..
 
 mmseqs createdb ssu.fna ssu
 
-# add taxonomy to SILVA_DB
-mmseqs createtaxdb SILVA_DB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file taxonomy/mapping
+# add taxonomy to GTDB
+mmseqs createtaxdb ssu tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file taxonomy/mapping
 ```
 
 ##### Create a seqTaxDB by manual annotation of a sequence database
