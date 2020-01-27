@@ -450,6 +450,7 @@ For example, run the following to download and setup the Swiss-Prot on your comp
 mmseqs databases UniProtKB/Swiss-Prot outpath/swissprot tmp
 ```
 
+Please open a [GitHub issue](https://github.com/soedinglab/MMseqs2/issues/new) to request additional databases.
 
 ### Searching
 
@@ -959,10 +960,12 @@ removed in the new database. Sequences which are not similar enough to any exist
 An MMseqs2 database `seqTaxDB` is a sequence database augmented with taxonomic information and a mapping file from each database key to its taxon id. Such a database includes the following files:
 `seqTaxDB, seqTaxDB.index, seqTaxDB.dbtype, seqTaxDB.lookup, seqTaxDB_h, seqTaxDB_h.index, seqTaxDB_h.dbtype, seqTaxDB_mapping, seqTaxDB_nodes.dmp, seqTaxDB_names.dmp, seqTaxDB_merged.dmp`.
 
-
 As detailed in the following sections, there are several ways to create and manipulate a `seqTaxDB`. Once created, `seqTaxDB` can be used by various MMseqs2 modules to assign taxonomic labels to sequences based on their similarities to the sequences of `seqTaxDB`. The result database of searching sequences against a `seqTaxDB` is referred to as `taxonomyResult`.
 
 #### Creating a seqTaxDB
+
+The `databases` module provides a easy way to download and setup taxonomy
+databases that we predefined (see [Downloading databases](#downloading-databases)). Follow this section to learn how to manually create a seqTaxDB.
 
 First, create a sequence database:
 ```
@@ -975,7 +978,7 @@ If your seqTaxDB **contains Uniprot ids**, the easiest way to do so is to call:
 ```
 mmseqs createtaxdb seqTaxDB tmp
 ```
-This module will download the Uniprot taxMappingFile and ncbi-taxdump and map the identifier of the `seqTaxDB` to NCBI taxonomic identifier. By default, `createtaxdb` downloads the Uniprot id mapping file ([idmapping.dat.gz](ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/idmapping/idmapping.dat.gz)), and thus only supports Uniprot identifiers.
+This module will download the Uniprot idmapping and ncbi-taxdump and map the identifier of the `seqTaxDB` to NCBI taxonomic identifier. By default, `createtaxdb` downloads the Uniprot id mapping file ([idmapping.dat.gz](ftp://ftp.uniprot.org/pub/databases/uniprot/current_release/knowledgebase/idmapping/idmapping.dat.gz)), and thus only supports Uniprot identifiers.
 
 If your seqTaxDB **does not contain Uniprot ids** or you wish to provide an alternative source for the taxonomic information, please follow the instructions here:
 
