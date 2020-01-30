@@ -1323,8 +1323,7 @@ Description of core modules
 For advanced users, it is possible to skip the workflows and execute the
 core modules for maximum flexibility. Especially for the sequence search
 it can be useful to adjust the prefiltering and alignment parameters
-according to the needs of the user. The detailed parameter lists for the
-modules is provided in section [Detailed Parameter List](#detailed-parameter-list).
+according to the needs of the user.
 
 MMseqs2 contains three core modules: prefiltering, alignment and
 clustering.
@@ -1736,6 +1735,10 @@ The following field are supported
 * **taxid**       Taxonomical identifier (needs mmseqs tax db)
 * **taxname**     Taxon Name (needs mmseqs tax db)
 * **taxlineage**  Taxonomical lineage (needs mmseqs tax db)
+* **qset**        Query filename of FASTA/Q (useful if multiple files were passed to createdb)
+* **qsetid**      Numeric identifier for query filename
+* **tset**        Target filename of FASTA/Q (useful if multiple files were passed to createdb)
+* **tsetid**      Numeric identifier for target filename
 
 We support the SAM format using `--format-mode 1`, the AS tag contains the raw score, NM is the miss match count. 
 
