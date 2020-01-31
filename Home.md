@@ -868,14 +868,14 @@ process is repeated again with the final target sensitivity. At last,
 the clustering results are merged and the resulting clustering is
 written to the output database.
 
-Cascaded clustering yields more sensitive results than simple
-clustering. Also, it allows very large cluster sizes in the end
+Cascaded clustering is performed in default because of its increase in speed.
+Also, it allows very large cluster sizes in the end
 clustering resulting from cluster merging (note that cluster size can
 grow exponentially in the cascaded clustering workflow), which is not
 possible with the simple clustering workflow because of the limited
-maximum number of sequences passing the prefiltering and the alignment.
-Therefore, we strongly recommend to use cascaded clustering especially
-to cluster larger databases and to obtain maximum sensitivity.
+maximum number of sequences passing the prefiltering and the alignment. Computing an exhaustive all against all distance matrix would take too much hard-disk. However it is possible to perform a single step clustering using `--single-step-clustering`.
+
+Cascaded clustering has many advantages but comes with one caveat. Since the representative of a cluster can change with every iteration it can happen that some members that were already close to a clustering do not fulfill the clustering criteria anymore. However, we can correct this by reassigning the sequences. To active the reassignment use `--cluster-reassign`. This mode removes sequences from the cascaded cluster result that do not fulfill the cluster criteria and reassigns them (if possible) to a different cluster. 
 
 #### Clustering modes
 All clustering modes transform the alignment results into an undirected graph. In this graph notation, each vertex (i.e. node) represents a sequence, which is connected to other sequences by edges. An edge between a pair of sequences is introduced if the alignment criteria (e.g. `--min-seq-id`, `-c` and `-e`) are fulfilled.
