@@ -207,7 +207,7 @@ brew install mmseqs2
 ```
 (4) using bioconda
 ```
-conda install -c bioconda mmseqs2
+conda install -c conda-forge -c bioconda mmseqs2
 ```
 (5) or using [Docker](https://github.com/moby/moby).
 ```
