@@ -2466,10 +2466,10 @@ mmseqs databases UniRef50 refDB tmp
 
 (1) Enrich your sequences against a database of reference sequences:
 ```
-# enrich your database seqDB1 to cluster by searching it against a database refDB
-mmseqs search seqDB1 refDB resultDB1 tmp -a --num-iterations 2
-# turn seqDB1 into profiles
-mmseqs result2profile seqDB1 refDB resultDB1 profileDB1
+# enrich your database seqDB by searching against a reference database refDB
+mmseqs search seqDB refDB resultDB1 tmp -a --num-iterations 2
+# turn seqDB into profiles
+mmseqs result2profile seqDB refDB resultDB1 profileDB1
 ```
 
 (2) Cluster profiles by searching the profiles against its consensus sequences
