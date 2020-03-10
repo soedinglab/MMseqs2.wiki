@@ -2380,7 +2380,7 @@ Query sequences are handled by an amino acid local compositional bias correction
 
 Target sequences low-complexity regions are masked during the prefilter stage. We use TANTAN with a threshold of 90% probability for low complexity. Masking can be controlled with `--mask`.
 
-### How to redundancy filter sequences with identical length and 100% length overlap.
+### How to redundancy filter sequences with identical length and 100% length overlap
 
 To redundancy filter sequences of identical length and 100% overlap
 `mmseqs clusthash` can be used. It reduces each sequence to a
@@ -2395,7 +2395,7 @@ mmseqs clusthash sequenceDB resultDB --min-seq-id 0.9
 mmseqs clust sequenceDB resultDB clusterDB
 ```
 
-### How to add sequence identities and other alignment information to a clustering result.
+### How to add sequence identities and other alignment information to a clustering result
 
 We can add sequence identities and other alignment information to the
 clustering result `outDB` by running an additional align step:
@@ -2457,24 +2457,27 @@ mmseqs mergeclusters sequenceDB final_clu clu1 clu2
 
 ### How to cluster using profiles
 
-The following workflow is a profile consensus clustering.
+The following workflow describes a profile consensus clustering procedure.
 
-1.) Enrich the sequences: 
-
+(0) Optional: Download a database of reference sequences (or use an existing one instead).
 ```
-# enrich your database to cluster (seqDB1) by searching it against a database seqDb2
-mmseqs search seqDB1 seqDB2 resultDB1 tmp
+mmseqs databases UniRef50 refDB tmp
+```
+
+(1) Enrich your sequences against a database of reference sequences:
+```
+# enrich your database seqDB1 to cluster by searching it against a database refDB
+mmseqs search seqDB1 refDB resultDB1 tmp -a --num-iterations 2
 # turn seqDB1 into profiles
-mmseqs result2profile seqDB1 seqDB2 resultDB1 profileDB1
+mmseqs result2profile seqDB1 refDB resultDB1 profileDB1
 ```
 
-2.) Cluster profiles by searching the profiles against its consensus sequences
-
+(2) Cluster profiles by searching the profiles against its consensus sequences
 ```
-# extract consensus sequence from profile
+# extract consensus sequences from profiles
 mmseqs profile2consensus profileDB1 profileDB1_consensus
 # search with profiles against consensus sequences of seqDB1
-mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches  # Add your cluster criteria here
+mmseqs search profileDB1 profileDB1_consensus resultDB2 tmp --add-self-matches -a # Add your cluster criteria here
 # cluster the results 
 mmseqs clust profileDB1 resultDB2 profileDB1_clu
 ```
