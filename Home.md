@@ -2194,11 +2194,18 @@ sizes. If the number of chunks is larger than the number of servers,
 chunks will be distributed among servers and processed sequentially. By
 default, MMseqs2 automatically decides which mode to pick based on the
 available memory (assume that all machines have the same amount of
-memory). Make sure that MMseqs2 was compiled with MPI by using the
-`HAVE_MPI=1` flag
-(`cmake -DHAVE_MPI=1 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=. ..`).
-Our precompiled static version of MMseqs2 cannot use MPI. To search
-with multiple server just call the search and add the RUNNER variable.
+memory).
+
+❗️  Make sure that MMseqs2 was compiled with MPI support by using the
+`-DHAVE_MPI=1` flag during the `cmake` invocation. The precompiled versions of MMseqs2 cannot use MPI (including Conda, Brew, Apt, etc.):
+```
+mkdir build-mpi && cd build-mpi
+cmake -DHAVE_MPI=1 -DCMAKE_BUILD_TYPE=Release ..
+```
+
+If MMseqs2 was compiled correctly with MPI support you should see a `-MPI` suffix when you call `mmseqs version`.
+
+To search with multiple server just call the search and add the RUNNER variable.
 The TMP folder has to be shared between all nodes (e.g. NFS)
 
 ```
