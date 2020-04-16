@@ -2016,7 +2016,7 @@ million sequences with an average length 350 needs about 71 GB of main
 memory.
 
 If not enough memory is available to hold the whole database than it will automatically split the target database.
-This mechanism is triggered when no index `createindex` is used to search. Indexed databases will load the whole index at once. 
+This mechanism is triggered when no index `createindex` is used to search.
 
 The `--split-memory-limit` parameter can give MMseqs2 an upper limit of system RAM to use for the large prefiltering data structures. MMseqs2 will still use some additional memory for its database structures etc. In total, `--split-memory-limit` will be about `80%` of the total memory required. Order of magnitude suffices can be passed to `--split-memory-limit`, such as `10G` for ten gigabyte or `1T` for one terabyte of RAM.
 
