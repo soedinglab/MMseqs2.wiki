@@ -1299,15 +1299,7 @@ awk 'FNR==NR{f[$1]=$2; next} $1 in f{ print $2" has taxid "f[$1];} !($1 in f){pr
 Given two protein sets 'A' and 'B', MMseqs2 can search in two directions and report pairs ('a','b'), such that 'b' is the highest scoring hit of 'a' and 'a' is the highest scoring hit of 'b':
 
 ```
-mmseqs createdb Aproteins.fasta Adb
-mmseqs createdb Bproteins.fasta Bdb
-mmseqs rbh Adb Bdb ABrbh tmp
-```
-
-To obtain the results in m8 format:
-
-```
-mmseqs convertalis Adb Bdb ABrbh ABrbh.m8
+mmseqs easy-rbh Aproteins.fasta Bproteins.fasta ABrbh tmp
 ```
 
 ##### Behind the scenes
