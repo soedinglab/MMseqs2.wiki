@@ -2712,6 +2712,7 @@ We would also like to thank the developers of the open source libraries used in 
 *  [tinyexpr](https://github.com/codeplea/tinyexpr)
 *  [Krona](https://github.com/marbl/Krona/wiki)
 *  [xxhash](https://github.com/Cyan4973/xxHash)
+*  [microtar](https://github.com/rxi/microtar)
 
 License terms
 -------------
