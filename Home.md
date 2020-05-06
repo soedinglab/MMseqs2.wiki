@@ -35,7 +35,7 @@ Table of Contents
         - [Clustering modes](#clustering-modes)
     - [Linear time clustering using `mmseqs linclust`](#linear-time-clustering-using-mmseqs-linclust)
         - [Run Linclust](#run-linclust)
-    - [Updating a clustering database using `mmseqs clusterupdate`](#updating-a-database-clustering-using-mmseqs-clusterupdate)
+    - [Updating a clustering database using `mmseqs clusterupdate`](#updating-a-clustering-database-using-mmseqs-clusterupdate)
     - [Taxonomy assignment](#taxonomy-assignment)
         - [Terminology](#terminology)
         - [Creating a seqTaxDB](#creating-a-seqtaxdb)
@@ -628,7 +628,7 @@ mmseqs clusterupdate DB_trimmed DB_new DB_trimmed_clu DB_new_updated DB_update_c
 
 `DB_update_clu` contains now the freshly updated clustering of DB_new. Furthermore, the `clusterupdate` creates a new sequence database `DB_new_updated` that has consistent identifiers with the previous version. Meaning, the same sequences in both sets will have the same numeric identifier. All modules afterwards (for example `convertalis`) expect this sequence database to be passed.
 
-Read more about the cluster updating [here](#updating-a-database-clustering-using-mmseqs-clusterupdate).    
+Read more about the cluster updating [here](#updating-a-clustering-database-using-mmseqs-clusterupdate).    
 
 
 Overview of folders in MMseqs2
