@@ -931,6 +931,8 @@ Use the parameter `--kmer-per-seq` to set the number of k-mers selected per sequ
 
 The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering Format](#clustering-format).
 
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="updating-a-database-clustering-using-mmseqs-clusterupdate"></a>
 ### Updating a clustering database using `mmseqs clusterupdate`
 
 ![Update clustering](images/cluster-updating-workflow.png)
