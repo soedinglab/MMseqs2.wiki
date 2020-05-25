@@ -308,6 +308,8 @@ Use the following `cmake` call:
 CC="gcc-9" CXX="g++-9" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="install-mmseqs2-for-windows"></a>
 ### Install MMseqs2 for Windows (preview)
 
 #### Install static Windows version
