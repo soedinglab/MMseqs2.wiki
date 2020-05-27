@@ -58,6 +58,7 @@ Table of Contents
     - [Prefiltering format](#prefiltering-format)
     - [Alignment format](#alignment-format)
         - [Custom alignment format with convertalis](#custom-alignment-format-with-convertalis)
+        - [Internal alignment format](#internal-alignment-format)
     - [Clustering format](#clustering-format)
         - [Internal cluster format](#internal-cluster-format)
         - [Cluster TSV format](#cluster-tsv-format)
@@ -1637,6 +1638,9 @@ Q0KJ32  D6KVP9  15   8
 ```
 
 ### Alignment format
+Most of the time user will use the alignment format provided by `convertalis` (see [Custom alignment format with convertalis](#custom-alignment-format-with-convertalis)). Main difference between internal and external format is, the internal format is 0-indexed and the external is 1-indexed. To understand the internal alignment produced by the module `align`, `alignbykmer` or `rescorediagonal --rescore-mode 2` read the next section. 
+
+#### Internal alignment format
 
 Each data record consists of the alignment results for one query sequence. 
 The ID of the queries was assigned by `createdb`.
@@ -1645,16 +1649,18 @@ Each line in a data record reports on match, i.e., one database sequence
 aligned to the query. It has the following format (white space between columns contains one tab character):
 
 ```
-targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen  [alnCigar]
+targetID  alnScore  seqIdentity  eVal  qStart  qEnd  qLen  tStart  tEnd  tLen [queryOrfStart] [queryOrfEnd] [dbOrfStart] [dbOrfEnd] [alnCigar]
 ```
 
 Here, `targetID` is the database identifier of the matched sequence,
 `alnScore` is the bit score of the alignment in half bits, `seqIdentity`
 is the sequence identity [0:1], `eVal` is the e-value of the match,
-`qStart` is the start position of the alignment in the query, 
-`qEnd` is the end position of the alignment in the query, 
-`tStart` and `tEnd` are the start and end positions in the target (i.e. the database sequence), 
+`qStart` is the start position of the alignment (0-indexed) in the query, 
+`qEnd` is the end position of the alignment (0-indexed) in the query, 
+`qLen` is the length of the query, 
+`tStart` and `tEnd` are the start and end positions (0-indexed) in the target (i.e. the database sequence), 
 `tLen` is the target sequence length,
+`queryOrfStart`,`queryOrfEnd`,`dbOrfStart` and `dbOrfEnd` are the start and end position of the orf extracted by `extractorfs`. This fields added by `offsetalignment` 
 the optional `alnCigar` string encodes the alignment in compressed format and is
 only included in the results if the option `-a` was used in MMseqs2 search. The numbers preceding
 the three letters M, I, and D give the number of match positions in a block aligned without gaps, 
