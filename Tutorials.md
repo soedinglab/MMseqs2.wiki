@@ -275,7 +275,7 @@ after discharge, he was reportedly able to nod his head to questions and
 slightly move his upper extremities and toes.
 
 You can find the publication about this patient and dataset here
-(Piantadosi et al. 2017). Please look at it only after trying to answer the questions yourself.
+(Piantadosi et al. 2018). Please look at it only after trying to answer the questions yourself.
 
 ## References
 
@@ -291,7 +291,7 @@ Ondov, Brian D, Nicholas H Bergman, and Adam M Phillippy. 2011.
 Bioinformatics* 12 (1): 385.
 
 Piantadosi, Anne, Sanjat Kanjilal, Vijay Ganesh, Arjun Khanna, Emily P
-Hyle, Jonathan Rosand, Tyler Bold, et al. 2017. "Rapid Detection of
+Hyle, Jonathan Rosand, Tyler Bold, et al. 2018. "Rapid Detection of
 Powassan Virus in a Patient With Encephalitis by Metagenomic
 Sequencing." *Clinical Infectious Diseases* 66 (5): 789--92.
 
