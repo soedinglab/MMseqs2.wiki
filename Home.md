@@ -94,6 +94,7 @@ Table of Contents
 - [How to run MMseqs2 on multiple servers using batch systems](#how-to-run-mmseqs2-on-multiple-servers-using-batch-systems)
 - [Frequently Asked Questions](#frequently-asked-questions)
     - [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
+    - [How do parameters of CD-HIT relate to MMSeqs2](#how-do-parameters-of-cd-hit-relate-to-mmseqs2)
     - [How does MMseqs2 compute the sequence identity](#how-does-mmseqs2-compute-the-sequence-identity)
     - [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
     - [How to control the speed of the search](#how-to-control-the-speed-of-the-search)
@@ -2328,6 +2329,24 @@ t: MAVGTACRPA
 ```
 
 The query coverage would be `6/6=100%`.
+
+### How do parameters of CD-HIT relate to MMSeqs2 
+CD-HIT applies a greedy incremental clustering strategy (in MMseqs2 `--cluster-mode 2`) to cluster its sequences. MMSeqs2 automatically picks the optimal clustering strategy based on the coverage mode (`--cov-mode 0` = set cover, `--cov-mode 1,2` = greedy incremental). 
+CD-HIT in default computes the sequence identity globally (`-G 1`), while MMseqs2 computes it locally. But it is possible to mimic the results by applying alignment coverage `--cov-mode X -c 0.X` in CD-HIT `-aS, -aL, -A`.
+
+```
+-c 0.XX    -> --min-seq-id 0.XX 
+-T X       -> --threads X
+-M         -> --split-memory-limit 
+-G 0       -> MMseqs2 uses local alignments is the default, there is no way to make alignments global
+-n         -> -k (MMseqs2 optimizes the k-mer length automatically)
+-s 0.X     -> --cov-mode 4 -c 0.X
+-aL 0.X    -> --cov-mode 2 -c 0.X
+-aS 0.X    -> --cov-mode 1 -c 0.X
+-A 0.X     -> --cov-mode 0 -c 0.X
+-g 1       -> it is not possible with MMseqs2 using greedy incremental clustering (needed for --cov-mode 1/2). However, setcover assigns sequence to the best matching representative in default. 
+-r 1       -> MMseqs2 in default considers forward and reverse strand
+```
 
 ### How does MMseqs2 compute the sequence identity
 MMseqs2 computes the sequence identity in two different ways:
