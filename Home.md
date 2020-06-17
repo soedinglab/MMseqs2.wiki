@@ -1743,7 +1743,9 @@ The following field are supported
 * **tset**        Target filename of FASTA/Q (useful if multiple files were passed to createdb)
 * **tsetid**      Numeric identifier for target filename
 
-We support the SAM format using `--format-mode 1`, the AS tag contains the raw score, NM is the miss match count. 
+We support output in SAM format using `--format-mode 1`: the AS tag contains the raw score, NM is the mismatch count.
+
+`--format-mode 3` will return an interactive HTML document to visualize search results. The input alignment result needs to contain backtraces (i.e. the search must have been run with the `-a` parameter).
 
 ### Clustering format
 
