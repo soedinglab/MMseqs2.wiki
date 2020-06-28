@@ -2738,7 +2738,7 @@ We would also like to thank the developers of the open source libraries used in 
 *  [kseq](https://github.com/attractivechaos/klib/blob/master/kseq.h)
 *  [iota](https://github.com/miloyip/itoa-benchmark)
 *  [blast2lca](https://github.com/emepyc/Blast2lca)
-*  [sse2neon](https://github.com/jratcliff63367/sse2neon)+[DLTcollab fork](https://github.com/DLTcollab/sse2neon)
+*  [sse2neon](https://github.com/jratcliff63367/sse2neon)+[DLTcollab fork](https://github.com/DLTcollab/sse2neon)+[SIMDe](https://github.com/simd-everywhere/simde)
 *  [zstd](https://github.com/facebook/zstd)
 *  [tinyexpr](https://github.com/codeplea/tinyexpr)
 *  [Krona](https://github.com/marbl/Krona/wiki)
