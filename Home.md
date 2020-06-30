@@ -446,7 +446,10 @@ Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 - PDB70               	Profile   	       -	https://github.com/soedinglab/hh-suite
 - Pfam-A.full         	Profile   	       -	https://pfam.xfam.org
 - Pfam-A.seed         	Profile   	       -	https://pfam.xfam.org
+- eggNOG              	Profile   	       -	http://eggnog5.embl.de
+- dbCAN2              	Profile   	       -	http://bcb.unl.edu/dbCAN2
 - Resfinder           	Nucleotide	       -	https://cge.cbs.dtu.dk/services/ResFinder
+- Kalamari            	Nucleotide	     yes	https://github.com/lskatz/Kalamari
 ```
 
 For example, run the following to download and setup the Swiss-Prot at the output path `outpath/swissprot`:
