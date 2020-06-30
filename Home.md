@@ -446,6 +446,7 @@ Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 - PDB70               	Profile   	       -	https://github.com/soedinglab/hh-suite
 - Pfam-A.full         	Profile   	       -	https://pfam.xfam.org
 - Pfam-A.seed         	Profile   	       -	https://pfam.xfam.org
+- Pfam-B              	Profile   	       -	https://xfam.wordpress.com/2020/06/30/a-new-pfam-b-is-released
 - eggNOG              	Profile   	       -	http://eggnog5.embl.de
 - dbCAN2              	Profile   	       -	http://bcb.unl.edu/dbCAN2
 - Resfinder           	Nucleotide	       -	https://cge.cbs.dtu.dk/services/ResFinder
