@@ -1029,7 +1029,7 @@ The LCA implementation is based on the Go implementation of [blast2lca](https://
 
 #### Using seqTaxDB for taxonomy assignment
 
-The MMseqs2 module `taxonomy` calls an internal module `lca` that implements an LCA assignment for sequences by querying them against a seqTaxDB:
+The MMseqs2 module `taxonomy` calls an internal module `lca` that implements an LCA assignment for sequences by querying them against a seqTaxDB. You can control the information provided about the lineage by using the `tax-lineage` parameter. The default mode is `--tax-lineage 0` and does not include information about the ancestry of the assigned taxon. The mode `--tax-lineage 1` will add a column with the full lineage names, prefixed with their short rank (e.g., ```-_cellular organisms;d_Eukaryota;...;g_Saccharomyces;s_Saccharomyces cerevisiae```) and mode `--tax-lineage 2` will add a column with the full lineage NCBI taxids (e.g., ```131567;2759;...;4930;4932```):
 
 ```
 mmseqs taxonomy queryDB seqTaxDB taxonomyResult tmp
@@ -1037,7 +1037,7 @@ mmseqs taxonomy queryDB seqTaxDB taxonomyResult tmp
 
 #### Taxonomy output and TSV
 
-The taxonomy format produced by the `lca` module consists of a single taxonomy numeric identifier. The format can contain extra columns like taxonomic rank and name. Here is an example taxonomy classification of two sequences: 
+The taxonomy format produced by the `lca` module consists of a single taxonomy numeric identifier, followed by a taxonomic rank column and taxonomic name column. The format can contain extra columns, if for example, the lineage info is requested (`--tax-lineage 1` or `--tax-lineage 2`). Here is an example taxonomy classification of two sequences: 
 
 ```
 1758121 subspecies      Limosa lapponica baueri
@@ -1050,7 +1050,7 @@ This format can be easily converted to TSV:
 mmseqs createtsv queryDB taxonomyResult taxonomyResult.tsv
 ```
 
-Each line of the result file `taxonomyResult.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name.
+Each line of the result file `taxonomyResult.tsv` will contain a tab separated list of 1) query accession, 2) LCA NCBI taxon ID, 3) LCA rank name, and 4) LCA scientific name. Any requested additional taxonomy result columns will be included following these four fields.
 
 The `--lca-ranks` parameter can be supplied with a comma (`,`) separated string of taxonomic ranks. For example, `--lca-ranks genus,family,order,superkingdom` will resolve the respective ranks of the LCA and return a semicolon concatenated string of taxa as the fifth column of the result file. Here is an example output.
 
