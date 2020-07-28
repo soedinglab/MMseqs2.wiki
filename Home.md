@@ -1716,6 +1716,7 @@ The following field are supported
 * **evalue**      E-value
 * **gapopen**     Number of gap open events (note: this is NOT the number of gap characters)
 * **pident**      Percentage of identical matches
+* **fident**      Fraction of identical matches
 * **nident**      Number of identical matches
 * **qstart**      1-indexed alignment start position in query sequence
 * **qend**        1-indexed alignment end position in query sequence
