@@ -995,7 +995,7 @@ This module will download the Uniprot idmapping and ncbi-taxdump and map the ide
 If your seqTaxDB **does not contain Uniprot ids** or you wish to provide an alternative source for the taxonomic information, please follow the instructions here:
 
 * To create a seqTaxDB from an existing NCBI BLAST database (such as nr or nt), see the section [Create a seqTaxDB from an existing BLAST database](#create-a-seqtaxdb-from-an-existing-blast-database). 
-* For the SILVA database see [Create a seqTaxDB for SILVA](#create-a-seqtaxdb-for-silva). 
+* For the SILVA database use `mmseqs databases` or see [Create a seqTaxDB for SILVA](#create-a-seqtaxdb-for-silva) for an example how to build it yourself.
 * For the GTDB database see [Create a seqTaxDB for GTDB](#create-a-seqtaxdb-for-gtdb).
 * For other database types, the mapping must be created manually, as described in section [Create a seqTaxDB by manual annotation of a sequence database](#create-a-seqtaxdb-by-manual-annotation-of-a-sequence-database).
 
@@ -1142,7 +1142,13 @@ mmseqs createtaxdb nt.fnaDB tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file nt.
 ```
 
 ##### Create a seqTaxDB for SILVA
-If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SILVA](https://www.arb-silva.de/) database then you need to create NCBI like taxonomy from the SILVA database. The following script downloads the current SILVA database and builds a mmseqs taxonomy sequence database.
+If you want to classify ribosomal RNA (16S, 18S, SSU) sequences against the [SILVA](https://www.arb-silva.de/) database you can download it through the `databases` workflow:
+
+```
+mmseqs databases SILVA silvadb tmp
+```
+
+To understand how a SILVA MMseqs2 taxonomy sequence database is built take a look at the example script below. We first need to createa NCBI like taxonomy from the SILVA taxonomy. 
 
 ```
 # build name.dmp, node.dmp from SILVA taxonomy
