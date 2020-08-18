@@ -362,7 +362,7 @@ fi
 ```
 
 This completion can also be used with Zsh by loading the `bashcompinit` compatibility shim first.
-Add the following to yout `$HOME/.zshrc`:
+Add the following to your `$HOME/.zshrc`:
 
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
