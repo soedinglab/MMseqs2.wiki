@@ -14,7 +14,7 @@ Table of Contents
     - [Install MMseqs2 for macOS](#install-mmseqs2-for-macos)
     - [Install MMseqs2 for Windows](#install-mmseqs2-for-windows)
     - [Use the Docker image](#use-the-docker-image)
-    - [Set up the BASH command completion](#set-up-the-bash-command-completion)
+    - [Set up the Bash command completion](#set-up-the-bash-command-completion)
 - [Getting started](#getting-started)
     - [Usage of MMseqs2 Modules](#usage-of-mmseqs2-modules)
     - [Easy workflows](#easy-workflows)
@@ -351,10 +351,23 @@ cd MMseqs2
 docker build -t mmseqs2 .
 ```
 
-### Set up the BASH command completion 
-MMseqs2 comes with a bash command and parameter auto completion by pressing tab. The bash completion for subcommands and parameters can be installed by adding the following lines to your $HOME/.bash_profile:
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="set-up-the-bash-command-completion"></a>
+### Set up the Bash/Zsh command completion 
+MMseqs2 comes with a Bash command and parameter auto completion when pressing the tab key. The Bash completion for modules and parameters can be installed by adding the following lines to your $HOME/.bash_profile:
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
+    source /Path to MMseqs2/util/bash-completion.sh
+fi
+```
+
+This completion can also be used with Zsh by loading the `bashcompinit` compatibility shim first.
+Add the following to yout `$HOME/.zshrc`:
+
+```
+if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
+    autoload -U +X compinit && compinit
+    autoload -U +X bashcompinit && bashcompinit
     source /Path to MMseqs2/util/bash-completion.sh
 fi
 ```
