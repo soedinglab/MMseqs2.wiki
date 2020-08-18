@@ -369,7 +369,7 @@ docker build -t mmseqs2 .
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="set-up-the-bash-command-completion"></a>
 ### Set up the Bash/Zsh command completion 
-MMseqs2 comes with a Bash command and parameter auto completion when pressing the tab key. The Bash completion for modules and parameters can be installed by adding the following lines to your $HOME/.bash_profile:
+MMseqs2 comes with a Bash command and parameter auto completion when pressing the tab key. The Bash completion for modules and parameters can be installed by adding the following lines to your `$HOME/.bashrc`:
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
     source /Path to MMseqs2/util/bash-completion.sh
@@ -377,7 +377,7 @@ fi
 ```
 
 This completion can also be used with Zsh by loading the `bashcompinit` compatibility shim first.
-Add the following to your `$HOME/.zshrc`:
+Add the following lines to your `$HOME/.zshrc`:
 
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
