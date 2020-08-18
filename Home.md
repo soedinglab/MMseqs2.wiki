@@ -162,7 +162,7 @@ MMseqs2 runs on modern UNIX operating systems and is tested on Linux
 and macOS. Additionally, we are providing a preview version for Windows.
 
 The alignment and prefiltering modules are using with SSE4.1 (or optionally AVX2) and
-OpenMP, i.e. MMseqs2 can take advantage of multicore computers.
+OpenMP, i.e. MMseqs2 takes advantage of multi-core systems.
 
 When searching large databases, MMseqs2 may need a lot main memory 
 (see section memory requirements).
@@ -238,6 +238,13 @@ If your computer supports SSE4.1 use:
 ```
 wget https://mmseqs.com/latest/mmseqs-linux-sse41.tar.gz 
 tar xvzf mmseqs-linux-sse41.tar.gz
+export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
+
+MMseqs2 can also be used on very old systems with only support for SSE2:
+```
+wget https://mmseqs.com/latest/mmseqs-linux-sse2.tar.gz 
+tar xvzf mmseqs-linux-sse2.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
