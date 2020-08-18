@@ -302,12 +302,12 @@ CMake currently does not correctly identify paths to `libomp`. Use the script in
 Please install the following packages with Homebrew:
 
 ```
-brew install cmake gcc@9 zlib bzip2
+brew install cmake gcc@10 zlib bzip2
 ```
 
 Use the following `cmake` call:
 ```
-CC="gcc-9" CXX="g++-9" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+CC="gcc-10" CXX="g++-10" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
 <!--dummy anchor to make sure old URLs will not break-->
