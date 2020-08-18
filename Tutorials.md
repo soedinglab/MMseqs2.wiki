@@ -2,7 +2,7 @@
 # Table of Contents
 
    * [Introduction](#introduction)
-   * [Metagenomic Pathogen Detection](#metagenomic-pathogen-detection)
+   * [Metagenomic pathogen detection](#metagenomic-pathogen-detection)
    * [Writing large scale sequence analysis workflows](#writing-large-scale-sequence-analysis-workflows)
 <!--- TOC END -->
 
@@ -42,7 +42,7 @@ If you are using Bash as your shell, you can activate tab-auto-completion of com
     source $CONDA_PREFIX/util/bash-completion.sh
 
 
-# Metagenomic Pathogen Detection
+# Metagenomic pathogen detection
 
 ## The Patient
 
