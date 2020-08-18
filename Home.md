@@ -14,7 +14,7 @@ Table of Contents
     - [Install MMseqs2 for macOS](#install-mmseqs2-for-macos)
     - [Install MMseqs2 for Windows](#install-mmseqs2-for-windows)
     - [Use the Docker image](#use-the-docker-image)
-    - [Set up the Bash command completion](#set-up-the-bash-command-completion)
+    - [Set up the Bash/Zsh command completion](#set-up-the-bashzsh-command-completion)
 - [Getting started](#getting-started)
     - [Usage of MMseqs2 Modules](#usage-of-mmseqs2-modules)
     - [Easy workflows](#easy-workflows)
