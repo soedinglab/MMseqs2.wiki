@@ -112,7 +112,7 @@ merged into a single read with FLASH (Magoc and Salzberg 2011).
 
 We will also need a reference database of proteins. For this we will use the
 Swiss-Prot which is the manually curated, high-quality part of the
-Uniprot (Consortium 2014) protein reference database. We are using this
+Uniprot (UniProt Consortium 2014) protein reference database. We are using this
 smaller subset of about 500,000 proteins, since the full Uniprot with
 over 175,000,000 sequences requires too many computational resources.
 Each protein in Uniprot has a taxonomic label. Let us prepare this database:
@@ -279,7 +279,7 @@ You can find the publication about this patient and dataset here
 
 ## References
 
-Consortium, UniProt. 2014. "UniProt: A Hub for Protein Information."
+UniProt Consortium. 2014. "UniProt: A Hub for Protein Information."
 *Nucleic Acids Research* 43 (D1): D204--D212.
 
 Magoc, Tanja, and Steven L. Salzberg. 2011. "FLASH: Fast Length
