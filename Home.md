@@ -2237,7 +2237,7 @@ default, MMseqs2 automatically decides which mode to pick based on the
 available memory (assume that all machines have the same amount of
 memory).
 
-Warning: Make sure that MMseqs2 was compiled with MPI support by using the
+**Warning:** Make sure that MMseqs2 was compiled with MPI support by using the
 `-DHAVE_MPI=1` flag during the `cmake` invocation. The precompiled versions of MMseqs2 cannot use MPI (including Conda, Brew, Apt, etc.):
 ```
 mkdir build-mpi && cd build-mpi
