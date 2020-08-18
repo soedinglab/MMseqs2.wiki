@@ -161,8 +161,9 @@ System requirements
 MMseqs2 runs on modern UNIX operating systems and is tested on Linux
 and macOS. Additionally, we are providing a preview version for Windows.
 
-The alignment and prefiltering modules are using with SSE4.1 (or optionally AVX2) and
-OpenMP, i.e. MMseqs2 takes advantage of multi-core systems.
+MMseqs2 takes advantage of multi-core systems through OpenMP and uses the SIMD capabilities of the system.
+Optimal performance requires a system supporting the AVX2 instruction set, however SSE4.1 and very old systems with SSE2 are also supported.
+MMseqs2 also supports the PPC64LE and ARM64 processor architectures, these require support for the AltiVec or NEON SIMD instruction sets, respectively. 
 
 When searching large databases, MMseqs2 may need a lot main memory 
 (see section memory requirements).
@@ -181,15 +182,17 @@ To check if MMseqs2 supports your system execute the following commands, dependi
 #### Check system requirements under Linux
 ```
 [ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
-grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 grep -q avx2 /proc/cpuinfo && echo "AVX2: Yes" || echo "AVX2: No"
+grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
+# for very old systems which support neither SSE4.1 or AVX2
+grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
 ```
 
 #### Check system requirements under macOS
 ```
 [ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
-sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 sysctl machdep.cpu.leaf7_features | grep -q AVX2 && && echo "AVX2: Yes" || echo "AVX2: No"
+sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 ```
 
 #### Check system requirements under Windows
@@ -247,6 +250,8 @@ wget https://mmseqs.com/latest/mmseqs-linux-sse2.tar.gz
 tar xvzf mmseqs-linux-sse2.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
+
+Static binaries for ARM64 and PPC64LE can also be found at https://mmseqs.com/latest.
 
 #### Compile from source under Linux
 Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.9 or higher) and `cmake` (2.8.12 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
