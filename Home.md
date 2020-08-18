@@ -404,13 +404,13 @@ Additionally automatic setup of compilation flags can be disabled with `-DNATIVE
 We use the [ips4o](https://github.com/SaschaWitt/ips4o) sorting library which requires atomic compare exchange instrutions for 16-byte values.
 If your system does not have reliable support for this instruction you can disable the use of this library with `-DDISABLE_IPS4O=1`. Usually MMseqs2 automatically enabled/disabled ips4o depending on the system and this flag should not be changed.
 
-The MMseqs2 version string, which is printed in help texts and by the `version` module can be changed with the `-DVERSION_OVERRIDE` parameter. This is useful for packaging to e.g. set a custom suffix for the distribution.
+The MMseqs2 version string, which is printed in help texts and by the `version` module, can be changed with the `-DVERSION_OVERRIDE` parameter. This is useful for packaging to e.g. set a custom suffix for the distribution.
 
 The `-DHAVE_SANITIZER=1` parameter enables additional build types for debugging MMseqs2. Refer to the [developer guide](https://github.com/soedinglab/MMseqs2/wiki/MMseqs2-Developer-Guide#sanitizers) for additional information.
 
 The `-DHAVE_MPI=1` parameter builds the MPI version of MMseqs2. See the [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi) section for additional information.
 
-MMseqs2 usually refuses to compile without OpenMP support. To enable building an single-threaded only version of MMseqs2 pass the `-DREQUIRE_OPENMP=1` parameter.
+MMseqs2 refuses to compile without OpenMP support. To enable building a single-threaded only version of MMseqs2 pass the `-DREQUIRE_OPENMP=0` parameter to `cmake`.
 
 Getting started
 ---------------
