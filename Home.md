@@ -17,7 +17,7 @@ Table of Contents
     - [Set up the Bash/Zsh command completion](#set-up-the-bashzsh-command-completion)
     - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
-    - [Usage of MMseqs2 Modules](#usage-of-mmseqs2-modules)
+    - [Usage of MMseqs2 modules](#usage-of-mmseqs2-modules)
     - [Easy workflows](#easy-workflows)
     - [Downloading databases](#downloading-databases)
     - [Searching](#searching)
