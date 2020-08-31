@@ -219,6 +219,7 @@ conda install -c conda-forge -c bioconda mmseqs2
 ```
 docker pull soedinglab/mmseqs2 
 ```
+Alternatively use the [MMseqs2 Biocontainer](https://biocontainers.pro/#/tools/mmseqs2).
 
 ### Install MMseqs2 for Linux 
 
