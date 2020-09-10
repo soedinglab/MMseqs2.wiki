@@ -44,6 +44,7 @@ Table of Contents
         - [The concept of LCA](#the-concept-of-lca)
         - [Using seqTaxDB for taxonomy assignment](#using-seqTaxDB-for-taxonomy-assignment)
         - [Taxonomy output and TSV](#taxonomy-output-and-tsv)
+        - [Taxonomic ranks](#taxonomic-ranks)
         - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
         - [Filtering taxonomy output](#filtering-taxonomy-output)
     - [Reciprocal best hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
@@ -1121,6 +1122,11 @@ The `--lca-ranks` parameter can be supplied with a comma (`,`) separated string 
     NB501858:55:HMHW7BGXB:3:13402:20359:7200        97097   species Phaethon lepturus
 
 ```
+
+#### Taxonomic ranks
+
+The following taxonomic ranks can be used:
+> forma, varietas, subspecies, species, species subgroup, species group, subgenus, genus, subtribe, tribe, subfamily, family, superfamily, parvorder, infraorder, suborder, order, superorder, infraclass, subclass, class, superclass, subphylum, phylum, superphylum, subkingdom, kingdom, superkingdom
 
 #### Taxonomy report in Kraken or Krona style
 
