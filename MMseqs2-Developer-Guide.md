@@ -250,3 +250,11 @@ Replace ASan with MSan, UBsan or TSan for the other sanitizers. CMake will error
 ## Tests 
 
 Tests in the `src/test` folder are build if the `HAVE_TESTS` is set true
+
+## Create an Xcode project
+
+It can happen that cmake can not detect the correct architecture automatically. 
+
+```
+ cmake -D CMAKE_OSX_ARCHITECTURES=x86_64 -GXcode  ..
+```
