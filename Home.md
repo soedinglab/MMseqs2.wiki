@@ -114,6 +114,7 @@ Table of Contents
     - [How to search small query sets fast](#how-to-search-small-query-sets-fast)
     - [What is the difference between the map and search workflow](#what-is-the-difference-between-the-map-and-search-workflow)
     - [How to build your own MMseqs2 compatible substitution matrices](#how-to-build-your-own-mmseqs2-compatible-substitution-matrices)
+    - [How to create a fake prefiltering for all-vs-all alignments](#how-to-create-a-fake-prefiltering-for-all-vs-all-alignments)
 - [Workflow control parameters](#workflow-control-parameters)
     - [Search workflow](#search-workflow)
     - [Clustering workflow](#clustering-workflow)
@@ -2715,6 +2716,35 @@ You can use the (still Work in Progress) R script in `util/format_substitution_m
 ```
 util/format_substitution_matrix.R < data/MATRIX.mat > data/MATRIX.out
 mmseqs search query db res tmp --sub-mat data/MATRIX.out
+```
+
+### How to create a fake prefiltering for all-vs-all alignments
+
+The following shell function can be used to create a fake prefiltering result for all-vs-all-alignments. 
+This works since the target database index contains a list of all targets and the alignment module requires a tab separated list of lines beginning with target keys. A newly created index will then repeatedly point to the same list of target keys.
+However, this function will not work with nucleotide-nucleotide searches, since we need to have a valid diagonal for the banded alignment.
+
+```
+fake_pref() {
+    QDB="$1"
+    TDB="$2"
+    RES="$3"
+    
+    # create link to data file which contains a list of all targets that should be aligned
+    ln -s "${TDB}.index" "${RES}"
+    # create new index repeatedly pointing to same entry
+    INDEX_SIZE="$(echo $(wc -c < "${TDB}.index"))"
+    awk -v size=$INDEX_SIZE '{ print $1"\t0\t"size; }' "${QDB}.index" > "${RES}.index"
+    # create dbtype (7)
+    awk 'BEGIN { printf("%c%c%c%c",7,0,0,0); exit; }' > "${RES}.dbtype"
+}
+```
+
+Example usage:
+```
+fake_pref qdb tdb allvsallpref
+mmseqs align qdb tdb allvsallpref allvsallaln
+mmseqs convertalis qdb tdb allvsallaln allvsall.m8
 ```
 
 Workflow control parameters
