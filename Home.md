@@ -1153,7 +1153,7 @@ The report shows a taxon tree with read counts and mapped fractions.
 13.3124 848     0       subphylum   89593                     Craniata  
 ```
 
-The column are (1) the percent of mapped reads, (2) count of mapped reads, (3) rank, (4) taxonomy identifier, and (5) taxonomic label. 
+The column are (1) the percent of reads covered by the clade rooted at this taxon, (2) number of reads covered by the clade rooted at this taxon, (3) number of reads assigned directly to this taxon, (4) rank, (5) taxonomy identifier, and (6) scientific name. See [kraken documentation](https://ccb.jhu.edu/software/kraken/MANUAL.html#sample-reports).
 
 This report can be visualized using the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian):
 
