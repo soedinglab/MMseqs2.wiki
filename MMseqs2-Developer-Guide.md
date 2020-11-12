@@ -256,5 +256,5 @@ Tests in the `src/test` folder are build if the `HAVE_TESTS` is set true
 It can happen that cmake can not detect the correct architecture automatically. 
 
 ```
- cmake -D CMAKE_OSX_ARCHITECTURES=x86_64 -DREQUIRE_OPENMP=0 -GXcode  ..
+ cmake -DCMAKE_OSX_ARCHITECTURES=x86_64 -DREQUIRE_OPENMP=0 -GXcode  ..
 ```
