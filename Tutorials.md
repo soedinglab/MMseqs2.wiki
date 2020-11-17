@@ -309,23 +309,19 @@ metagenomic sequence classification using exact alignments." *Genome
 Biology* 15 (3): R46.
 
 # Contig taxonomic assignment and auxiliary modules
-## Work environment setup
-Create a work directory <work_dir>
 
-    mkdir <work_dir>
-    cd <work_dir>
+Download an example input contig and create a MMseqs2 database:
 
-## Download the input contig and create an MMseqs2 database
     wget https://raw.githubusercontent.com/soedinglab/metaeuk-regression/205bc3f26bfa335366e2f00dccbc6900306cd4a8/sacc_tax/NC_001133.9_100425_153163.fa .
 
     ls
     # NC_001133.9_100425_153163.fa
 
-Convert the file to an MMseqs2 database:
+Use `createdb` with the input contig file to create a MMseqs2 database:
 
     mmseqs createdb NC_001133.9_100425_153163.fa contig
 
-If you wish to examine the 19 annotated proteins coded on this contig, you can download them (they won't be used in the tutorial):
+If you wish to examine the 19 annotated proteins coded on this contig, you can download them too (they won't be used in the tutorial):
 
     wget https://raw.githubusercontent.com/soedinglab/metaeuk-regression/205bc3f26bfa335366e2f00dccbc6900306cd4a8/sacc_tax/sacc_prots_in_segment.fa .
 
@@ -333,36 +329,35 @@ If you wish to examine the 19 annotated proteins coded on this contig, you can d
 ## Download SwissProt and its associated taxonomic information 
 `mmseqs databases` allows downloading various sequences databases and any accompanying taxonomic information ([full details](https://github.com/soedinglab/MMseqs2/wiki#downloading-databases)). We will use this command to download SwissProt:
 
-    mkdir taxRef
-    mmseqs databases UniProtKB/Swiss-Prot taxRef/swissprot tmp
+    mmseqs databases UniProtKB/Swiss-Prot swissprot tmp
 
-As you can see by examining the files in the taxRef directory, the downloaded database is an MMseqs2 seqTaxDb ([read more about the format](https://github.com/soedinglab/MMseqs2/wiki#terminology)).
+As you can see by examining the files with the swissprot prefix, the downloaded database is an MMseqs2 seqTaxDb ([read more about the format](https://github.com/soedinglab/MMseqs2/wiki#terminology)).
 
-## Run TaxPerContig
-The following command runs the 4-step taxpercontig workflow. It extracts protein fragments in six frames and searches them against swissprot using the approximate (accelerated) 2bLCA metho (`--lca-mode 3`). It then conducts a vote among all assigned fragments, selecting the most specific taxonomic label, which has at least 50% support (`--majority 0.5`) of the -log(E-value) weights (`--vote-mode 1`). The parameter `--tax-lineage 2` indicates the output will include the full lineage information as NCBI taxids.
+## Run the MMseqs2 taxonomy
+The following command runs the 4-step contig taxonomy workflow. It extracts protein fragments in six frames and searches them against SwissProt using the accelerate) 2bLCA method (`--lca-mode 3`). It then conducts a vote among all assigned fragments, selecting the most specific taxonomic label, which has at least 50% support (`--majority 0.5`) of the `-log(E-value)` weights (`--vote-mode 1`). The parameter `--tax-lineage 2` indicates the output will include the full lineage information as NCBI taxids.
 
-    mmseqs taxpercontig contig taxRef/swissprot assignRes tmpFolder --tax-lineage 2 --majority 0.5 --vote-mode 1 --lca-mode 3 --orf-filter 1
+    mmseqs taxonomy contig swissprot assignments tmpFolder --tax-lineage 2 --majority 0.5 --vote-mode 1 --lca-mode 3 --orf-filter 1
 	
 ## Produce a TSV report
-The raw assignRes output can be converted to a tab separated file.
+The raw `assignments` database can be converted to a tab separated (tsk) file.
 
-    mmseqs createtsv contig assignRes assignRes.tsv
+    mmseqs createtsv contig assignments assignRes.tsv
 
-To learn of the assignment:
+Let's take a closer look at the assignment:
 
-    cat assignRes.tsv
+    cat assignments
     # NC_001133.9     4932    species Saccharomyces cerevisiae        32      32      30      0.890   131567;2759;33154;4751;451864;4890;716545;147537;4891;4892;4893;4930;4932
 
-The contig has been assigned at the **species** level to taxid **4932** (*Saccharomyces cerevisiae*). The assignment is based on 32 protein fragments, which passed the fast prefilter selction (step II of the TaxPerContig algorithm). Of these, all 32 fragments received a label and of these, 30 agree with the label assigned to the contig (i.e., they were assigned to species 4932 or to a strain below it). The fraction of -log(E-value) support of the label is 89%.
+The contig has been assigned at the **species** level to taxid **4932** (*Saccharomyces cerevisiae*). The assignment is based on 32 protein fragments, which passed the fast prefilter selction (step II of the TaxPerContig algorithm). Of these, all 32 fragments received a label and of these, 30 agree with the label assigned to the contig (i.e., they were assigned to species 4932 or to a strain below it). The fraction of `-log(E-value)` support of the label is 89%.
 
 ## Produce a Krona/Kraken visualization
 This visualization can be created for the contigs assignments as well as for the fragment assignments to see the distribution of labels among them. To create a Krona (`--report-mode 1`) visualization for the fragments: 
 
-    mmseqs taxonomyreport taxRef/swissprot tmpFolder/latest/orfs_tax fragmentsReport.html --report-mode 1
+    mmseqs taxonomyreport swissprot tmpFolder/latest/orfs_tax fragmentsReport.html --report-mode 1
 
-To create a Kraken (`--report-mode 0`) visualization for the contig: 
+To create a Kraken report (`--report-mode 0`) for the contig: 
 
-    mmseqs taxonomyreport taxRef/swissprot assignRes contigReport.txt --report-mode 0
+    mmseqs taxonomyreport swissprot assignRes contigReport.txt --report-mode 0
 
 ## Learn more...
 The [MMseqs2 Wiki](https://github.com/soedinglab/MMseqs2/wiki#taxonomy-assignment) provides further information about other taxonomic modules in MMseqs2 (e.g., creating subdbs of a seqTaxDb) and the various parameter values (e.g., controlling the LCA modes).
