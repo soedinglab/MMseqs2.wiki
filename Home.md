@@ -285,20 +285,14 @@ brew install mmseqs2
 This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
 
 #### Install static macOS version 
-Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have `wget` installed, install it using Homebrew `brew install wget`).
+Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have `wget` installed, install it using Homebrew `brew install wget`). The static binary contains both the SSE41 and AVX2 binary and the operating system will automatically choose the best version.
 
-If your computer supports AVX2, use:
 ```
-wget https://mmseqs.com/latest/mmseqs-osx-avx2.tar.gz
-tar xvzf mmseqs-osx-avx2.tar.gz
+wget https://mmseqs.com/latest/mmseqs-osx-universal.tar.gz
+tar xvzf mmseqs-osx-universal.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
-If your computer supports SSE4.1, use:
-```
-wget https://mmseqs.com/latest/mmseqs-osx-sse41.tar.gz
-tar xvzf mmseqs-osx-sse41.tar.gz
-export PATH=$(pwd)/mmseqs/bin/:$PATH
-```
+
 
 #### Compile from source under macOS
 
@@ -310,7 +304,8 @@ You also need `libomp`. We recommend installing it using Homebrew:
 brew install cmake libomp zlib bzip2
 ```
 
-CMake currently does not correctly identify paths to `libomp`. Use the script in `util/build_osx.sh` to compile MMseqs2:
+CMake currently does not correctly identify paths to `libomp`. Use the script in `util/build_osx.sh` to compile MMseqs2.
+The resulting binary will be placed in OUTPUT_DIR/mmseqs.
 
 ```
 ./util/build_osx.sh PATH_TO_MMSEQS2_REPO OUTPUT_DIR
