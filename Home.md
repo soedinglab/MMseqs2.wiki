@@ -119,6 +119,7 @@ Table of Contents
     - [Search workflow](#search-workflow)
     - [Clustering workflow](#clustering-workflow)
     - [Updating workflow](#updating-workflow)
+- [Environment variables used by MMseqs2](#environment-variables-used-by-mmseqs2)
 - [External libraries used in MMseqs2](#external-libraries-used-in-mmseqs2)
 - [License terms](#license-terms)
 <!--- TOC END -->
@@ -2826,6 +2827,14 @@ new sequences from the current version of the same database.
 
 Substitution matrices for different sequence diversities in the required
 format can be found in the MMseqs2 `data` folder.
+
+Environment variables used by MMseqs2
+-------------
+
+* `MMSEQS_FORCE_MERGE` Define to disallow MMseqs2 to produce split data files (`data.0`, ..., `data.N`) for databases output.
+* `MMSEQS_NUM_THREADS` Set maximum number of threads MMseqs2 will use. Overwrites `--threads`.
+* `RUNNER` See [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi).
+* `TTY` Undefined: MMseqs2 will automatically determine if it's running in an interactive session and enable color output and enhanced progress bars. 0: Force disable color output and enhanced progress bar. 1: Force enable color output and enhanced progress bar.
 
 External libraries used in MMseqs2
 -------------
