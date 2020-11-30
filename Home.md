@@ -1299,6 +1299,8 @@ mmseqs createdb ssu.fna ssu
 mmseqs createtaxdb ssu tmp --ncbi-tax-dump taxonomy/ --tax-mapping-file taxonomy/mapping
 ```
 
+When searching against the GTDB disable the default set blacklisted clades by specifying `--blacklist ""` parameters. Here the clades of all NCBI [unclassified sequences](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=12908) and [other sequences (plasmids, etc.)](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=28384) are ignored in LCA computation. As GTDB uses taxonomic IDs that are not compatible to the NCBI's, the default blacklist cannot be used.
+
 ##### Create a seqTaxDB by manual annotation of a sequence database
 Here is an example how to manually annotate a sequence database with taxonomic information. The example uses Uniprot identifiers.
 
