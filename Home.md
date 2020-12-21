@@ -115,6 +115,7 @@ Table of Contents
     - [What is the difference between the map and search workflow](#what-is-the-difference-between-the-map-and-search-workflow)
     - [How to build your own MMseqs2 compatible substitution matrices](#how-to-build-your-own-mmseqs2-compatible-substitution-matrices)
     - [How to create a fake prefiltering for all-vs-all alignments](#how-to-create-a-fake-prefiltering-for-all-vs-all-alignments)
+    - [How to compute the lowest common ancestor (LCA) of a given set of sequences](#how-to-compute-the-lowest-common-ancestor-lca-of-a-given-set-of-sequences)
 - [Workflow control parameters](#workflow-control-parameters)
     - [Search workflow](#search-workflow)
     - [Clustering workflow](#clustering-workflow)
@@ -2743,6 +2744,72 @@ Example usage:
 fake_pref qdb tdb allvsallpref
 mmseqs align qdb tdb allvsallpref allvsallaln
 mmseqs convertalis qdb tdb allvsallaln allvsall.m8
+```
+
+### How to compute the lowest common ancestor (LCA) of a given set of sequences
+If you already have sets of sequences that you want to compute LCAs of you can do that by following these steps.
+First we prepare all input (with examples given):
+1. FASTA file containing all sequences (`sequences.fasta`):
+```
+>sp|A7ZUJ8|RL10_ECO24 50S ribosomal protein L10 OS=Escherichia coli O139:H28 (strain E24377A / ETEC) OX=331111 GN=rplJ PE=3 SV=1
+MALNLQDKQAIVAEVSEVAKGALSAVVADSRGVTVDKMTELRKAGREAGVYMRVVRNTLL
+RRAVEGTPFECLKDAFVGPTLIAYSMEHPGAAARLFKEFAKANAKFEVKAAAFEGELIPA
+SQIDRLATLPTYEEAIARLMATMKEASAGKLVRTLAAVRDAKEAA
+>sp|P0A7J6|RL10_SHIFL 50S ribosomal protein L10 OS=Shigella flexneri OX=623 GN=rplJ PE=3 SV=2
+MALNLQDKQAIVAEVSEVAKGALSAVVADSRGVTVDKMTELRKAGREAGVYMRVVRNTLL
+RRAVEGTPFECLKDAFVGPTLIAYSMEHPGAAARLFKEFAKANAKFEVKAAAFEGELIPA
+SQIDRLATLPTYEEAIARLMATMKEASAGKLVRTLAAVRDAKEAA
+>sp|Q1C1T9|RL10_YERPA 50S ribosomal protein L10 OS=Yersinia pestis bv. Antiqua (strain Antiqua) OX=360102 GN=rplJ PE=3 SV=1
+MALNLQGKQAIVAEVKEVAKGALSAVVADSRGVTVDKMTELRRAGREAGVHMQVVRNTLL
+RRIVEGTPFECLKDTFVGPTLIAFSAEHPGAAARLFKAFAKDNAKFEVKAAAFEGELIPA
+AQIDRLATLPTYEEAIARLMGTMKEAAAGKLVRTLAALRDQKEAA
+```
+
+2. TSV file with accessions (see [Identifier parsing](#identifier-parsing)) in the first column and numeric NCBI taxon identifiers in the second column (`taxonomy.tsv`):
+```
+A7ZUJ8	331111
+P0A7J6	623
+Q1C1T9	360102
+```
+3. TSV file with adjecency list of sequences forming the sets (`sets.tsv`):
+```
+A7ZUJ8	A7ZUJ8
+A7ZUJ8	P0A7J6
+A7ZUJ8	Q1C1T9
+```
+
+Next, we create a sequence database with taxonomy information:
+```
+mmseqs createdb sequences.fasta seqdb
+mmseqs createtaxdb seqdb tmp --tax-mapping-file taxonomy.tsv
+```
+This will also download the latest taxonomy dump from the NCBI. You can specify your own with the `--ncbi-tax-dump` parameter.
+
+We replace the accessions with the internal MMseqs2 numeric entry keys:
+```
+awk 'NR == FNR { f[$2] = $1; next; } { line = f[$1]"\t"f[$2]; for(i = 3; i <= NF; i++) { line=line"\t"$i } print line; }' seqdb.lookup sets.tsv > sets_numerickeys.tsv
+```
+
+And turn this database into a kind of clustering result that can be read by other MMseqs2 modules:
+```
+mmseqs tsv2db sets_numerickeys.tsv setsdb --output-dbtype 6
+```
+
+With everything set up, we can compute lowest common ancestors of each given set (in this case a single set):
+
+```
+mmseqs lca seqdb setsdb lcadb
+```
+
+This database can now be converted back to a TSV file:
+
+```
+mmseqs createtsv seqdb lcadb lca.tsv
+```
+
+The resulting file contains for each set a line with a taxonomic assignment with the set representative accession in the first column (see [Taxonomy output and TSV](#taxonomy-output-and-tsv)):
+```
+A7ZUJ8	91347	order	Enterobacterales
 ```
 
 Workflow control parameters
