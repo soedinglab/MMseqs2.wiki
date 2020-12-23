@@ -1154,7 +1154,7 @@ The column are (1) the percent of reads covered by the clade rooted at this taxo
 
 This report can be visualized using the interactive metagenomics data explorer [Pavian](https://github.com/fbreitwieser/pavian):
 
-![Pavian Screenshot](https://user-images.githubusercontent.com/516060/57724972-fc62a180-7659-11e9-8378-d4ede7ab36be.png)
+![Pavian Screenshot](images/pavian.png)
 
 With `--report-mode 1` an interactive [Krona](https://github.com/marbl/Krona/wiki) based taxonomy report can be created:
 
