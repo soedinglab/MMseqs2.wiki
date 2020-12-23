@@ -96,7 +96,7 @@ Table of Contents
 - [How to run MMseqs2 on multiple servers using batch systems](#how-to-run-mmseqs2-on-multiple-servers-using-batch-systems)
 - [Frequently Asked Questions](#frequently-asked-questions)
     - [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
-    - [How do parameters of CD-HIT relate to MMSeqs2](#how-do-parameters-of-cd-hit-relate-to-mmseqs2)
+    - [How do parameters of CD-HIT relate to MMeqs2](#how-do-parameters-of-cd-hit-relate-to-mmseqs2)
     - [How does MMseqs2 compute the sequence identity](#how-does-mmseqs2-compute-the-sequence-identity)
     - [How to restart a search or clustering workflow](#how-to-restart-a-search-or-clustering-workflow)
     - [How to control the speed of the search](#how-to-control-the-speed-of-the-search)
@@ -2403,7 +2403,7 @@ t: MAVGTACRPA
 
 The query coverage would be `6/6=100%`.
 
-### How do parameters of CD-HIT relate to MMSeqs2 
+### How do parameters of CD-HIT relate to MMseqs2 
 CD-HIT applies a greedy incremental clustering strategy (in MMseqs2 `--cluster-mode 2`) to cluster its sequences. MMSeqs2 automatically picks the optimal clustering strategy based on the coverage mode (`--cov-mode 0` = set cover, `--cov-mode 1,2` = greedy incremental). 
 CD-HIT in default computes the sequence identity globally (`-G 1`), while MMseqs2 computes it locally. But it is possible to mimic the results by applying alignment coverage `--cov-mode X -c 0.X` in CD-HIT `-aS, -aL, -A`.
 
