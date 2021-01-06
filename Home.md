@@ -1176,8 +1176,7 @@ The columns are the following:
 (3) Unique coverage of target uniqueAlignedResidues / targetLength
 (4) Target coverage alignedResidues / targetLength
 (5) Average sequence identity
-(6) Taxonomical identifier of target
-(7) Taxonomical Linage 
+(6) Taxonomical information identifier, species, lineage 
 ```
 
 Here is an example output: 
