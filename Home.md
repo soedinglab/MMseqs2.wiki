@@ -1164,6 +1164,29 @@ The resulting `report.html` file can be opened in any modern web browser. It wil
 
 ![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
 
+#### Taxonomy top hit report 
+`easy-taxonomy` produces a top hit report, which summarizes the coverages over targets. This report should help to identify spurious alignments easier. If the average coverage is high but the unique coverage is low then this alignment could be spurious.
+
+The columns are the following: 
+
+```
+(1) Target identifier 
+(2) Number of sequences aligning to target
+(3) Unique coverage of target uniqueAlignedResidues / totalLength
+(4) Target coverage alignedResidues / totalLength
+(5) Average sequence identity
+(6) Taxonomical identifier of target
+(7) Linage 
+```
+
+Here is an example output: 
+
+```
+A0A6B9SVR4 6 0.744 1.026 0.419 112596 species Wolbachia phage WO d_Viruses;-_Duplodnaviria;-_Heunggongvirae;p_Uroviricota;c_Caudoviricetes;o_Caudovirales;f_Myoviridae;-_unclassified Myoviridae;s_Wolbachia phage WO
+```
+
+This means that `A0A6B9SVR4` has six independent queries alignment to it. A total of 74.4% of its residues are covered by at least one resiude and the total coverage is 1.026. The alignments align at an average sequence identity of 41.9%. 
+
 #### Filtering taxonomy output
 
 Other MMseqs2 modules work with taxonomyResult databases e.g. `filtertaxdb` can be used to extract taxa, `addtaxonomy` to augment a result database with taxonomic information. 
