@@ -1165,7 +1165,7 @@ The resulting `report.html` file can be opened in any modern web browser. It wil
 ![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
 
 #### Taxonomy top hit report 
-`easy-taxonomy` produces a top hit report, which summarizes the coverages over targets. This report should help to identify spurious alignments easier. If the average coverage is high but the unique coverage is low then this alignment could be spurious.
+`easy-taxonomy` produces a top hit report (suffix `tophit_report`), which summarizes the coverages over targets. This report should help to identify spurious alignments easier. If the average coverage is high but the unique coverage is low then this alignment could be spurious.
 
 The columns are the following: 
 
