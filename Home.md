@@ -1166,18 +1166,18 @@ The resulting `report.html` file can be opened in any modern web browser. It wil
 ![Screenshot of a Krona based taxonomy report](images/krona_screenshot.png)
 
 #### Taxonomy top hit report 
-`easy-taxonomy` produces a top hit report (suffix `tophit_report`), which summarizes the coverages over targets. This report should help to identify spurious alignments easier. If the average coverage is high but the unique coverage is low then this alignment could be spurious.
+`easy-taxonomy` produces a top hit report (suffix `tophit_report`), which summarizes the coverages over targets. This report should help to identify spurious alignments. Alignments with high average coverage but low unique coverage have a high chance to be spurious.
 
 The columns are the following: 
 
 ```
 (1) Target identifier 
 (2) Number of sequences aligning to target
-(3) Unique coverage of target uniqueAlignedResidues / totalLength
-(4) Target coverage alignedResidues / totalLength
+(3) Unique coverage of target uniqueAlignedResidues / targetLength
+(4) Target coverage alignedResidues / targetLength
 (5) Average sequence identity
 (6) Taxonomical identifier of target
-(7) Linage 
+(7) Taxonomical Linage 
 ```
 
 Here is an example output: 
@@ -1186,7 +1186,7 @@ Here is an example output:
 A0A6B9SVR4 6 0.744 1.026 0.419 112596 species Wolbachia phage WO d_Viruses;-_Duplodnaviria;-_Heunggongvirae;p_Uroviricota;c_Caudoviricetes;o_Caudovirales;f_Myoviridae;-_unclassified Myoviridae;s_Wolbachia phage WO
 ```
 
-This means that `A0A6B9SVR4` has six independent queries alignment to it. A total of 74.4% of its residues are covered by at least one resiude and the total coverage is 1.026. The alignments align at an average sequence identity of 41.9%. 
+Six independent queries align to `A0A6B9SVR4`. A total of 74.4% of its residues are covered by at least one residue, while the average coverage is 1.026. The average sequence identity is 41.9%. 
 
 #### Filtering taxonomy output
 
