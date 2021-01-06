@@ -46,6 +46,7 @@ Table of Contents
         - [Taxonomy output and TSV](#taxonomy-output-and-tsv)
         - [Taxonomic ranks](#taxonomic-ranks)
         - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
+        - [Taxonomy top hit report](#taxonomy-top-hit-report)
         - [Filtering taxonomy output](#filtering-taxonomy-output)
     - [Reciprocal best hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
 - [Description of core modules](#description-of-core-modules)
