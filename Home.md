@@ -329,12 +329,17 @@ CC="gcc-10" CXX="g++-10" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="install-mmseqs2-for-windows"></a>
 ### Install MMseqs2 for Windows (preview)
+If you are using Windows 10 you should [install the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+After installing WSL2 and rebooting you can continue with following the [Linux instructions above](#install-mmseqs2-for-linux).
+
+The WSL2 based MMseqs2 should be faster than the Cygwin based MMseqs2 described below.
 
 #### Install static Windows version
-The latest version is always available on:
+If you cannot use WSL2, you can download either a stable release from our [GitHub Releases](https://github.com/soedinglab/MMseqs2/releases) page or download a statically compiled version from the latest Git commit at:
 ```
 https://mmseqs.com/latest/mmseqs-win64.zip
 ```
+
 Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please keep the `mmseqs.bat` script always one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
 
 The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
