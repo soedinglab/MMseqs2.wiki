@@ -48,7 +48,7 @@ Table of Contents
         - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
         - [Taxonomy top hit report](#taxonomy-top-hit-report)
         - [Filtering taxonomy output](#filtering-taxonomy-output)
-        - [Taxonomy annotation of search/cluster results](#taxonomy-annotation-of-search-cluster-results)
+        - [Taxonomy annotation of search/cluster results](#taxonomy-annotation-of-searchcluster-results)
     - [Reciprocal best hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
 - [Description of core modules](#description-of-core-modules)
     - [Computation of prefiltering scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
