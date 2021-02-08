@@ -48,6 +48,7 @@ Table of Contents
         - [Taxonomy report in Kraken or Krona style](#taxonomy-report-in-kraken-or-krona-style)
         - [Taxonomy top hit report](#taxonomy-top-hit-report)
         - [Filtering taxonomy output](#filtering-taxonomy-output)
+        - [Taxonomy annotation of search/cluster results](#taxonomy-annotation-of-search-cluster-results)
     - [Reciprocal best hit using `mmseqs rbh`](#reciprocal-best-hit-using-mmseqs-rbh)
 - [Description of core modules](#description-of-core-modules)
     - [Computation of prefiltering scores using `mmseqs prefilter`](#computation-of-prefiltering-scores-using-mmseqs-prefilter)
@@ -1204,6 +1205,14 @@ awk '$3 != 1 {print}' taxonomyResult.virus > taxonomyResult.virus.id
 mmseqs createsubdb taxonomyResult.virus.id queryDB queryDB.virus
 mmseqs createsubdb taxonomyResult.virus.id queryDB_h queryDB.virus_h
 ```
+
+#### Taxonomy annotation of search/cluster results
+
+Taxonomic annotations of target sequences can be easily added to result files in multiple ways:
+
+(1) `convertalis` supports multiple taxonomy related output fields (`--format-output taxid,taxname,taxlineage`).
+(2) `addtaxonomy` appends taxonomy annotation columns to an existing taxonomy result database. This is useful for downstream processing (e.g. after conversion to TSV with `createtsv` or `prefixid --tsv` and with external software with `apply`.
+(3) `taxonomyreport` also supports creating reports based on all target database hits found from search results (or cluster members, if given a clustering of seqTaxDB input) or on all sequences in a sequence database.
 
 ##### Create a seqTaxDB from an existing BLAST database
 It is easy to create a seqTaxDB from a pre-existing local BLAST databases, if BLAST+ is installed. The following example creates an MMSeqs2 database from NCBI's nt database, but it also works with any of the other BLAST databases including the nr protein database.
