@@ -82,6 +82,7 @@ Table of Contents
 - [Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources)
     - [Prefiltering module](#prefiltering-module)
         - [Memory consumption](#memory-consumption)
+            - [Database splitting runtime slowdown](#database-splitting-runtime-slowdown)
         - [Runtime](#runtime)
         - [Disk space](#disk-space)
         - [Important options for tuning the memory, runtime and disk space usage](#important-options-for-tuning-the-memory-runtime-and-disk-space-usage)
@@ -176,7 +177,7 @@ When searching large databases, MMseqs2 may need a lot main memory
 (see section memory requirements).
 We offer an option for limiting the memory usage at the cost of longer
 runtimes. The database is split into chunks and the program only holds
-one chunk in memory at any time. For clustering large databases
+one chunk in memory at any time (see [Database splitting runtime slowdown](#database-splitting-runtime-slowdown)). For clustering large databases
 containing tens of millions of sequences, you should provide enough free
 disk space (~500 GB). In the section 
 [Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources), 
@@ -547,7 +548,7 @@ identifiers.
 
 For the next step, an index file of the `targetDB` is computed for a
 fast read-in. It is recommended to compute the index if the `targetDB` is
-reused for several searches.
+reused for several searches. If only few searches against this database will be done, this step should be skipped.
 
 ```
 mmseqs createindex targetDB tmp
@@ -2120,10 +2121,15 @@ Therefore, the UniProtKB database version of April 2014 containing 55
 million sequences with an average length 350 needs about 71 GB of main
 memory.
 
-If not enough memory is available to hold the whole database than it will automatically split the target database.
-This mechanism is triggered when no index `createindex` is used to search.
+If not enough memory is available to hold the whole database MMseqs2 will automatically split the target database.
 
 The `--split-memory-limit` parameter can give MMseqs2 an upper limit of system RAM to use for the large prefiltering data structures. MMseqs2 will still use some additional memory for its database structures etc. In total, `--split-memory-limit` will be about `80%` of the total memory required. Order of magnitude suffices can be passed to `--split-memory-limit`, such as `10G` for ten gigabyte or `1T` for one terabyte of RAM.
+
+##### Database splitting runtime slowdown
+
+![Effect of target database split count on prefilter runtime](mmseqs2-split-runtime.png)
+
+Target database splitting primarily affects MMseqs2's runtime by introducing an additional result merging stage. The slowdown is less noticable on higher sensitivity levels, where the actual prefiltering dominates runtime and most noticable on lower sensitivity levels.
 
 #### Runtime
 
