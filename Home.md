@@ -2127,9 +2127,10 @@ The `--split-memory-limit` parameter can give MMseqs2 an upper limit of system R
 
 ##### Database splitting runtime slowdown
 
-![Effect of target database split count on prefilter runtime](images/mmseqs2-split-runtime.png)
-
 Target database splitting primarily affects MMseqs2's runtime by introducing an additional result merging stage. The slowdown is less noticable on higher sensitivity levels, where the actual prefiltering dominates runtime and most noticable on lower sensitivity levels.
+
+![Effect of target database split count on prefilter runtime](images/mmseqs2-split-runtime.png)
+We measured the search time with query sets containing 10000 and 100000 sequences through the UniProt database (Release 2017_03 with 80204488 sequences) using four sensitivity settings (faster, fast, default, and sensitive) and splitting the database into 1, 2, and 4 chunks. The  peak memory consumption of the index table for the split levels of 1, 2, and 4 was 190GB, 101GB, and 57GB respectively. All searches ran on a 2×14-core server with 768GB main memory.
 
 #### Runtime
 
