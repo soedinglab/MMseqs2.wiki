@@ -2127,7 +2127,7 @@ The `--split-memory-limit` parameter can give MMseqs2 an upper limit of system R
 
 ##### Database splitting runtime slowdown
 
-![Effect of target database split count on prefilter runtime](mmseqs2-split-runtime.png)
+![Effect of target database split count on prefilter runtime](images/mmseqs2-split-runtime.png)
 
 Target database splitting primarily affects MMseqs2's runtime by introducing an additional result merging stage. The slowdown is less noticable on higher sensitivity levels, where the actual prefiltering dominates runtime and most noticable on lower sensitivity levels.
 
