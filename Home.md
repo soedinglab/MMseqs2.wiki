@@ -545,14 +545,6 @@ FASTA headers. The `queryDB.lookup` file contains a list of tab
 separated fields that map from the internal identifier to the FASTA
 identifiers.
 
-##### Important:
-
-`createdb` splits long sequences into multiple separate entries
-automatically. This avoids excessive resource requirements for later
-steps. The default value is to split sequences after 65535 residues. The
-identifiers of the new entries are suffixed with `_0` to `_(n-1)` for
-`N` splits.
-
 For the next step, an index file of the `targetDB` is computed for a
 fast read-in. It is recommended to compute the index if the `targetDB` is
 reused for several searches.
@@ -1634,7 +1626,7 @@ awk 'BEGIN { printf("%c%c%c%c",12,0,0,0); exit; }' > seqDb.dbtype
 
 The MMseqs2 modules `createdb` converts from FASTA/FASTQ[.gz|.bz] to the MMseqs2 database format. `createdb`
 generates an MMseqs2 database from a FASTA sequence database. It assigns
-each sequence in the file a numerical identifier and shuffles the database. Sequences that are longer than `--max-seq-len` (default 65535) letters are split.
+each sequence in the file a numerical identifier and shuffles the database.
 MMseqs2 sequence database can be converted back to a fasta database by `convert2fasta`. 
 
 However, for fast access in very large databases it is advisable 
