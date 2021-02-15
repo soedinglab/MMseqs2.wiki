@@ -420,6 +420,8 @@ The `-DHAVE_MPI=1` parameter builds the MPI version of MMseqs2. See the [How to 
 
 MMseqs2 refuses to compile without OpenMP support. To enable building a single-threaded only version of MMseqs2 pass the `-DREQUIRE_OPENMP=0` parameter to `cmake`.
 
+MMseqs2 requires [zstd](https://github.com/facebook/zstd) to compile. To use the system provided zstd instead of the bundled one use `-DUSE_SYSTEM_ZSTD=1` during the `cmake` invocation.
+
 Getting started
 ---------------
 
