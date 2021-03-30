@@ -2626,7 +2626,7 @@ One can turn the output of a search (or clustering) into a HHblits database. You
 
 ```
 mmseqs search DBquery DBtarget searchOut tmp -a
-mmseqs result2msa DBquery DBtarget searchOut searchMsa --compress
+mmseqs result2msa DBquery DBtarget searchOut searchMsa --msa-format-mode 1
 # MPI version 
 mpirun -np 2 cstranslate_mpi -i searchMsa -o searchMsa_cs219 -x 0.3 -c 4 -I ca3m -b
 # no MPI version 
@@ -2639,7 +2639,7 @@ For creating an HHblits database from a clustering, the procedure is almost the 
 
 ```
 mmseqs cluster DB clu tmp
-mmseqs result2msa DB DB clu cluMsa --compress
+mmseqs result2msa DB DB clu cluMsa --msa-format-mode 1
 ln -s DB_h cluMsa_header.ffdata
 ln -s DB_h.index cluMsa_header.ffindex
 ln -s DB cluMsa_sequence.ffdata
