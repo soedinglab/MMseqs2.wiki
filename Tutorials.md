@@ -339,7 +339,7 @@ The following command runs the 4-step contig taxonomy workflow. It extracts prot
     mmseqs taxonomy contig swissprot assignments tmpFolder --tax-lineage 2 --majority 0.5 --vote-mode 1 --lca-mode 3 --orf-filter 1
 	
 ## Produce a TSV report
-The raw `assignments` database can be converted to a tab separated (tsk) file.
+The raw `assignments` database can be converted to a tab separated (tsv) file.
 
     mmseqs createtsv contig assignments assignRes.tsv
 
