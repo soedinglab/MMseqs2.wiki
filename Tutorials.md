@@ -101,7 +101,7 @@ viral pathogens? How does this compare with Kraken's approach?**
 
 ### Assigning taxonomic labels
 
-To not spoil the mystery to early, we prepared a FASTA file containing the reads.
+To not spoil the mystery too early, we prepared a FASTA file containing the reads.
 Download this file first:
 
     wget http://wwwuser.gwdg.de/~compbiol/mmseqs2/tutorials/mystery_reads.fasta
@@ -348,7 +348,7 @@ Let's take a closer look at the assignment:
     cat assignments
     # NC_001133.9     4932    species Saccharomyces cerevisiae        32      32      30      0.890   131567;2759;33154;4751;451864;4890;716545;147537;4891;4892;4893;4930;4932
 
-The contig has been assigned at the **species** level to taxid **4932** (*Saccharomyces cerevisiae*). The assignment is based on 32 protein fragments, which passed the fast prefilter selction (step II of the TaxPerContig algorithm). Of these, all 32 fragments received a label and of these, 30 agree with the label assigned to the contig (i.e., they were assigned to species 4932 or to a strain below it). The fraction of `-log(E-value)` support of the label is 89%.
+The contig has been assigned at the **species** level to taxid **4932** (*Saccharomyces cerevisiae*). The assignment is based on 32 protein fragments, which passed the fast prefilter selection (step II of the TaxPerContig algorithm). Of these, all 32 fragments received a label and of these, 30 agree with the label assigned to the contig (i.e., they were assigned to species 4932 or to a strain below it). The fraction of `-log(E-value)` support of the label is 89%.
 
 ## Produce a Krona/Kraken visualization
 This visualization can be created for the contigs assignments as well as for the fragment assignments to see the distribution of labels among them. To create a Krona (`--report-mode 1`) visualization for the fragments: 
@@ -587,7 +587,7 @@ However, we have to again create the database first:
     #   for HMMER
     tail -n+4 hmmer.tblout | cut -c 21-30 | sort -u | wc -l 
 
-## Build you own workflows
+## Build your own workflows
 
 ### Cascaded profile clustering (deep clustering)
 
