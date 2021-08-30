@@ -486,9 +486,9 @@ These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files a
 
 ### Downloading databases
 
-Finding and setting up databases for different use cases can be time-consuming
+Finding and setting up databases for different use cases can be a time-consuming
 step. To aid you in setting up databases for homology searches on protein, nucleotide
-and profile databases and taxonomic annotations we provide the `databases` module.
+and profile databases and for taxonomic annotation we provide the `databases` module.
 Running `mmseqs databases` without any parameters will show a list of databases we
 prepared (add `-h` for extended descriptions and references for each database):
 
@@ -520,6 +520,8 @@ For example, run the following to download and setup the Swiss-Prot at the outpu
 ```
 mmseqs databases UniProtKB/Swiss-Prot outpath/swissprot tmp
 ```
+
+In this case, since Swiss-Prot has a value `yes` in the `Taxonomy` column above, all necessary files to use it as a valid [seqTaxDB](https://github.com/soedinglab/MMseqs2/wiki#terminology) will be downloaded and prepared by the `databases` command.
 
 The `databases` workflow will further more create a file with the `.version` suffix that indicates version number or - if not available - the date of the download.
 
