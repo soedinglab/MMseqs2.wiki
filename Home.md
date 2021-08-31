@@ -1076,7 +1076,7 @@ mmseqs filtertaxseqdb seqTaxDB seqTaxNoHumanDB --taxon-list '!9606'
 
 By identifying homologs through searches against a seqTaxDB, MMseqs2 can compute the lowest common ancestor. This lowest common ancestor is a robust taxonomic label for unknown sequences.
 
-MMseqs2 assigns taxonomic labels based on the lowest common ancestor of all equal scoring top hits `--lca-mode 4` (default). However, we implemented several assignment strategies like the 2bLCA protocol [(Hingamp et. al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) with `--lca-mode 2` for choosing a robust LCA.
+MMseqs2 assigns taxonomic labels based on an accelerated approximation [(Supp. Material in Mirdita et al., 2021)](https://academic.oup.com/bioinformatics/advance-article/doi/10.1093/bioinformatics/btab184/6178277) of the 2bLCA protocol [(Hingamp et al., 2013)](https://dx.doi.org/10.1038%2Fismej.2013.59) `--lca-mode 3` (default). However, we implemented several assignment strategies like the lowest common ancestor of all equal scoring top hits `--lca-mode 4`.
 
 ![2bLCA protcol (Hingamp et. al, 2013)](images/taxonomy-2blca-protocol.png)
 
