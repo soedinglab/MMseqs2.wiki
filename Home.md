@@ -814,7 +814,7 @@ systems (NFS). It is recommended to keep the index on a local hard
 drive. If storing the index file on a local hard drive is not possible
 and the NFS is a bottleneck than there are two solutions:
 
-1. Load the index into main memory using the module `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch), MMseqs2 can be forced to use the main memory database by using the parameter `--db-load-mode 3`.
+1. Load the index into main memory using the module `touchdb` or `vmtouch` (https://github.com/hoytech/vmtouch), MMseqs2 can be forced to use the main memory database by using the parameter `--db-load-mode 2`.
 
 2. Do not create an index, MMseqs2 will compute an index on the fly this reduces the IO 
 volume by roughly a factor of seven.
@@ -828,8 +828,8 @@ The search workflow can perform translated searches with nucleotide databases on
 	
 To perform a translated search, first prepare your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
 
-```         
-mmseqs createdb ecoli.fna ecoli_genome 
+```
+mmseqs createdb ecoli.fna ecoli_genome
 mmseqs createdb ecoli.faa ecoli_proteins
 ```
 
@@ -853,6 +853,7 @@ mmseqs search genome_orfs_aa ecoli_genome alnDB tmp --search-type 2
 
 
 ### Mapping very similar sequences using `mmseqs map`
+
 The `map` workflow of MMseqs2 finds very similar sequence matches in a sequence database. First it calls the prefilter module (with a low sensitivity setting) to detect high scoring diagonals and then computes an ungapped alignment with the rescorediagonal module. In contrast to the normal search, for maximum speed no gapped alignment is computed, query sequences are not masked for low complexity regions and no compositional bias correction is applied.
 
 ```
