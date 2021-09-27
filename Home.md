@@ -29,6 +29,7 @@ Table of Contents
 - [Description of workflows](#description-of-workflows)
     - [Batch sequence searching using `mmseqs search`](#batch-sequence-searching-using-mmseqs-search)
     - [Translated sequence searching](#translated-sequence-searching)
+    - [Expanded cluster searches](#expanded-cluster-searches)
     - [Mapping very similar sequences using `mmseqs map`](#mapping-very-similar-sequences-using-mmseqs-map)
     - [Clustering databases using `mmseqs cluster` or `mmseqs linclust`](#clustering-databases-using-mmseqs-cluster-or-mmseqs-linclust)
         - [Clustering criteria](#clustering-criteria)
@@ -823,7 +824,66 @@ More details to the underlying search algorithm can be found in the section
 [Computation of prefiltering scores using mmseqs prefilter](#computation-of-prefiltering-scores-using-mmseqs-prefilter), and the important parameter list can be found in
 section [Search workflow](#search-workflow).
 
-### Translated sequence searching 
+### Expanded cluster searches
+
+    This section is work in progress. Expandable searches will be made more easy to setup and to use.
+
+To better handle the rapidly increasing size of protein databases, we introduce a cluster-centroid search mode that then expands the centroid search hits to the respective cluster members.
+
+#### Downloading precomputed expandable profile databases
+
+Download one of the three provided expandable profile databases from https://colabfold.mmseqs.com and convert it to the MMseqs2 databases format with `tsv2exprofiledb`:
+
+```
+wget http://wwwuser.gwdg.de/~compbiol/colabfold/uniref30_2103.tar.gz
+tar xzvf uniref30_2103.tar.gz
+mmseqs tsv2exprofiledb uniref30_2103 uniref30_2103_db
+```
+
+This set of databases consists of four databases:
+* `<db>` The centroid sequences. In the provided ColabFold databases, these are cluster consensus sequences.
+* `<db>_seq` `<db>_h/<db>_seq_h` Sequence and header databases for all cluster member sequences.
+* `<db>_aln` Alignment database of cluster centroids to the respective cluster members.
+
+#### Searching against expandable profile databases
+
+The `expandaln` module expands for each centroid hit the cluster members. Here, we add an additional realignment step to increase alignment quality. `expandaln` doesn't perform alignments and projects the alignment of query to member sequences based on the alignment of centroid to member sequence (details in the upcoming manuscript).
+
+```
+mmseqs search queryDB uniref30_2103_db res tmp
+mmseqs expandaln queryDB uniref30_2103_db res uniref30_2103_db_aln res_expanded
+mmseqs align queryDB uniref30_2103_db_seq res_expanded res_expanded_realign
+mmseqs convertalis queryDB uniref30_2103_db_seq res_expanded res_expanded_realign.m8
+```
+
+`res_expanded_realign.m8` will contain the BLAST-tab formatted alignment results (see [Searching section](#searching].
+
+Sensitivity of the centroid search can be increased with the usual parameters (e.g. `-s` and `--num-iterations`).
+
+#### Using a precomputed index with expandable profile databases
+
+A precomputed index can be created to enable many rapid searches against an expandable profile database. 
+
+```
+mmseqs tsv2exprofiledb uniref30_2103 uniref30_2103_db
+mmseqs createindex uniref30_2103_db tmp --split 1
+```
+
+A precomputed index is only helpful if enough system RAM is available to keep the created index file fully resident in RAM. You can ensure that the precomputed index is fully in RAM with e.g. vmtouch (https://github.com/hoytech/vmtouch):
+```
+sudo vmtouch -t -l -d -w uniref30_2103_db.idx
+```
+
+`uniref30_2103_db.idx` will contain all the databases mentioned above and can be searched as follows:
+
+```
+mmseqs search queryDB uniref30_2103_db res tmp --db-load-mode 2
+mmseqs expandaln queryDB uniref30_2103_db.idx res uniref30_2103_db.idx res_expanded --db-load-mode 2
+mmseqs align queryDB uniref30_2103_db.idx res_expanded res_expanded_realign --db-load-mode 2
+mmseqs convertalis queryDB uniref30_2103_db.idx res_expanded res_expanded_realign.m8 --db-load-mode 2
+```
+
+### Translated sequence searching
 The search workflow can perform translated searches with nucleotide databases on either query or target, or both sides. It will trigger a search similar to BLASTX, TBLASTN and TBLASTX respectively. The search uses the `extractorfs` module to detect all open reading frames (ORFs) on all six frames and translates them into proteins. Per default, MMseqs2 extracts all ORFs per frame starting from any codon until a stop codon occurs (`--orf-start-mode 1`) that are longer than 30 amino acid residues (`--min-length 30`). All ORFs are translated by the `translatenucs` module using the canonical translation table (`--translation-table 1`). After the protein-protein search all alignments will be offset to the original nucleotide corrdinates by the `offsetalignment` module.
 	
 To perform a translated search, first prepare your database using `createdb`. It can automatically detect if the input are amino acids or nucleotides.
