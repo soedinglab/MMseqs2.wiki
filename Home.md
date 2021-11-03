@@ -1881,6 +1881,8 @@ and (12) bit score.
 
 The option `--format-output` defines a custom output format. For example, the format string `--format-output "query,target,evalue,qaln,taln"` prints the query and target identifiers, e-value of the alignment and the alignments. 
 
+Column headers can be added to the output with `--format-mode 4`. This mode also supports chosing a custom output format.
+
 The following field are supported
 
 * **query**       Query sequence identifier 
