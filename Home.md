@@ -200,7 +200,7 @@ grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
 #### Check system requirements under macOS
 ```
 [ $(uname -m) = "x86_64" ] && echo "64bit: Yes" || echo "64bit: No"
-sysctl machdep.cpu.leaf7_features | grep -q AVX2 && && echo "AVX2: Yes" || echo "AVX2: No"
+sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
 sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 ```
 
