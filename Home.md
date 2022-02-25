@@ -504,15 +504,19 @@ Usage: mmseqs databases <name> <o:sequenceDB> <tmpDir> [options]
 - UniProtKB           	Aminoacid 	     yes	https://www.uniprot.org/help/uniprotkb
 - UniProtKB/TrEMBL    	Aminoacid 	     yes	https://www.uniprot.org/help/uniprotkb
 - UniProtKB/Swiss-Prot	Aminoacid 	     yes	https://uniprot.org
-- NR                  	Aminoacid 	       -	https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA
+- NR                  	Aminoacid 	     yes	https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA
 - NT                  	Nucleotide	       -	https://ftp.ncbi.nlm.nih.gov/blast/db/FASTA
+- GTDB                  Aminoacid	     yes	https://gtdb.ecogenomic.org
 - PDB                 	Aminoacid 	       -	https://www.rcsb.org
 - PDB70               	Profile   	       -	https://github.com/soedinglab/hh-suite
 - Pfam-A.full         	Profile   	       -	https://pfam.xfam.org
 - Pfam-A.seed         	Profile   	       -	https://pfam.xfam.org
 - Pfam-B              	Profile   	       -	https://xfam.wordpress.com/2020/06/30/a-new-pfam-b-is-released
+- CDD                   Profile                -        https://www.ncbi.nlm.nih.gov/Structure/cdd/cdd.shtml
 - eggNOG              	Profile   	       -	http://eggnog5.embl.de
+- VOGDB                 Profile                -        https://vogdb.org
 - dbCAN2              	Profile   	       -	http://bcb.unl.edu/dbCAN2
+- SILVA                 Nucleotide           yes        https://www.arb-silva.de
 - Resfinder           	Nucleotide	       -	https://cge.cbs.dtu.dk/services/ResFinder
 - Kalamari            	Nucleotide	     yes	https://github.com/lskatz/Kalamari
 ```
