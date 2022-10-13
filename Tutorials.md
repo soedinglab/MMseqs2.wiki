@@ -388,6 +388,8 @@ Alternatively, the reads can be downloaded directly from the [European Nucleotid
 
     wget https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR138/004/ERR1384114/ERR1384114_1.fastq.gz
     wget https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR138/004/ERR1384114/ERR1384114_2.fastq.gz
+    gunzip ERR1384114_1.fastq.gz
+    gunzip ERR1384114_2.fastq.gz
 
 The standard genomic assemblies prevent many reads to assemble due to
 **low coverage** and **micro-diversity**. To run this protein-level
