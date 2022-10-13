@@ -334,7 +334,7 @@ If you wish to examine the 19 annotated proteins coded on this contig, you can d
 As you can see by examining the files with the swissprot prefix, the downloaded database is an MMseqs2 seqTaxDb ([read more about the format](https://github.com/soedinglab/MMseqs2/wiki#terminology)).
 
 ## Run the MMseqs2 taxonomy
-The following command runs the 4-step contig taxonomy workflow. It extracts protein fragments in six frames and searches them against SwissProt using the accelerate) 2bLCA method (`--lca-mode 3`). It then conducts a vote among all assigned fragments, selecting the most specific taxonomic label, which has at least 50% support (`--majority 0.5`) of the `-log(E-value)` weights (`--vote-mode 1`). The parameter `--tax-lineage 2` indicates the output will include the full lineage information as NCBI taxids.
+The following command runs the 4-step contig taxonomy workflow. It extracts protein fragments in six frames and searches them against SwissProt using the accelerate 2bLCA method (`--lca-mode 3`). It then conducts a vote among all assigned fragments, selecting the most specific taxonomic label, which has at least 50% support (`--majority 0.5`) of the `-log(E-value)` weights (`--vote-mode 1`). The parameter `--tax-lineage 2` indicates the output will include the full lineage information as NCBI taxids.
 
     mmseqs taxonomy contig swissprot assignments tmpFolder --tax-lineage 2 --majority 0.5 --vote-mode 1 --lca-mode 3 --orf-filter 1
 	
@@ -345,7 +345,7 @@ The raw `assignments` database can be converted to a tab separated (tsv) file.
 
 Let's take a closer look at the assignment:
 
-    cat assignments
+    cat assignRes.tsv
     # NC_001133.9     4932    species Saccharomyces cerevisiae        32      32      30      0.890   131567;2759;33154;4751;451864;4890;716545;147537;4891;4892;4893;4930;4932
 
 The contig has been assigned at the **species** level to taxid **4932** (*Saccharomyces cerevisiae*). The assignment is based on 32 protein fragments, which passed the fast prefilter selection (step II of the TaxPerContig algorithm). Of these, all 32 fragments received a label and of these, 30 agree with the label assigned to the contig (i.e., they were assigned to species 4932 or to a strain below it). The fraction of `-log(E-value)` support of the label is 89%.
