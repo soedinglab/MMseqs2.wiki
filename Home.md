@@ -3045,6 +3045,7 @@ We would also like to thank the developers of the open source libraries used in 
 *  [xxhash](https://github.com/Cyan4973/xxHash)
 *  [microtar](https://github.com/rxi/microtar)
 *  [nedmalloc](https://github.com/git/git/tree/03670c8b2375062a5bcc50ce8891a4406fbc88e2/compat/nedmalloc)
+*  [ips4o](https://github.com/ips4o/ips4o)
 
 License terms
 -------------
