@@ -13,7 +13,7 @@ Table of Contents
     - [Install MMseqs2 for Linux](#install-mmseqs2-for-linux)
     - [Install MMseqs2 for macOS](#install-mmseqs2-for-macos)
     - [Install MMseqs2 for Windows](#install-mmseqs2-for-windows)
-    - [Use the Docker image](#use-the-docker-image)
+    - [Use the Docker container](#use-the-docker-container)
     - [Set up the Bash/Zsh command completion](#set-up-the-bashzsh-command-completion)
     - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
@@ -225,14 +225,14 @@ conda install -c conda-forge -c bioconda mmseqs2
 ```
 (5) or using [Docker](https://github.com/moby/moby).
 ```
-docker pull soedinglab/mmseqs2 
+docker pull ghcr.io/soedinglab/mmseqs2
 ```
 Alternatively use the [MMseqs2 Biocontainer](https://biocontainers.pro/#/tools/mmseqs2).
 
 ### Install MMseqs2 for Linux 
 
 #### Install with Linuxbrew
-You can use [Linuxbrew](https://github.com/Linuxbrew/brew) for installation:
+You can use also use [Homebrew](https://github.com/Homebrew/brew) on Linux:
 ```
 brew install mmseqs2
 ```
@@ -355,20 +355,25 @@ bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
 Afterwards, use a workflow similar to the `util/build_windows.sh` script to build MMseqs2 on Windows.
 
 
-### Use the Docker image
-You can pull the official docker image by running:
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="use-the-docker-image"></a>
+### Use the Docker container
+You can pull the official docker container from the [our Github Container Registry](https://github.com/soedinglab/MMseqs2/pkgs/container/mmseqs2) by running:
+
 ```
-docker pull soedinglab/mmseqs2
+docker pull ghcr.io/soedinglab/mmseqs2
 ```
 
 To use the MMseqs2 Docker container you have to mount a folder from the host system into the container with the `-v` argument. The following call mounts the current working directory under `/app` inside the container and then calls `easy-search`:
 
 ```
-docker run -v "$(pwd):/app" soedinglab/mmseqs2 mmseqs easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
+docker run -v "$(pwd):/app" ghcr.io/soedinglab/mmseqs2 mmseqs easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
 ```
 
-#### Building the Docker image
-If you want to build the docker image from the git repository, execute:
+<!--dummy anchor to make sure old URLs will not break-->
+<a name="building-the-docker-image"></a>
+#### Building the Docker container
+If you want to build the docker container from the Git repository, execute:
 ```
 git clone https://github.com/soedinglab/MMseqs2.git
 cd MMseqs2
