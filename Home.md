@@ -196,6 +196,7 @@ grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 # for very old systems which support neither SSE4.1 or AVX2
 grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
 ```
+Note: Linux systems running on ARM64 (aarch64) are supported, disregard the commands above for these systems.
 
 #### Check system requirements under macOS
 ```
@@ -203,6 +204,7 @@ grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
 sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
 sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 ```
+Note: all macOS ARM (m1/m2) cpus are supported, disregard the commands above for these systems.
 
 #### Check system requirements under Windows
 The `mmseqs.bat` script will print a message if it is run on an unsupported system. On a supported system, it will execute the correct MMseqs2 version and forward all parameters.
@@ -231,7 +233,7 @@ Alternatively use the [MMseqs2 Biocontainer](https://biocontainers.pro/#/tools/m
 
 ### Install MMseqs2 for Linux 
 
-#### Install with Linuxbrew
+#### Install with Homebrew
 You can use also use [Homebrew](https://github.com/Homebrew/brew) on Linux:
 ```
 brew install mmseqs2
