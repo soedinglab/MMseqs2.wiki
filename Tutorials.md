@@ -384,6 +384,11 @@ First we will load the dataset from the SRA with [`sra-tools`](https://github.co
     prefetch ERR1384114
     fasterq-dump ERR1384114
 
+Alternatively, the reads can be downloaded directly from the [European Nucleotide Archives's](https://www.ebi.ac.uk/ena/browser/view/ERR1384114) download server:
+
+    wget https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR138/004/ERR1384114/ERR1384114_1.fastq.gz
+    wget https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR138/004/ERR1384114/ERR1384114_2.fastq.gz
+
 The standard genomic assemblies prevent many reads to assemble due to
 **low coverage** and **micro-diversity**. To run this protein-level
 assembly, use the command
