@@ -321,12 +321,12 @@ The resulting binary will be placed in OUTPUT_DIR/mmseqs.
 Please install the following packages with Homebrew:
 
 ```
-brew install cmake gcc@10 zlib bzip2
+brew install cmake gcc@12 zlib bzip2
 ```
 
 Use the following `cmake` call:
 ```
-CC="gcc-10" CXX="g++-10" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+CC="gcc-12" CXX="g++-12" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
 ```
 
 <!--dummy anchor to make sure old URLs will not break-->
