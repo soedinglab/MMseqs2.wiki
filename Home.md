@@ -377,8 +377,10 @@ If you want to build the docker container from the Git repository, execute:
 ```
 git clone https://github.com/soedinglab/MMseqs2.git
 cd MMseqs2
-docker build -t mmseqs2 .
+docker buildx build -t mmseqs2 .
 ```
+
+MMseqs2's Dockerfile requires [`docker buildx`](https://github.com/docker/buildx), which should already be installed with a normal Docker installation (>= 19.03).
 
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="set-up-the-bash-command-completion"></a>
