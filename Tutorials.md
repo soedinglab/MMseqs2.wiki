@@ -449,7 +449,7 @@ an edge based on three local alignment criteria:
     using thousands of local alignments as training set.
 
 You can count the number of cluster representatives in the FASTA file 
-`clustered_proteins_rep_seqs.faa` again using the previous `grep` command.
+`clustered_proteins_rep_seqs.fasta` again using the previous `grep` command.
 
 ### Learn how to deal with MMseqs2's indexed databases
 
