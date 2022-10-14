@@ -526,6 +526,7 @@ To get domain annotation for your protein catalogue, we search the
 sequences against a database of Pfam profiles.
 
 To do this, we have to setup this profile database first:
+
     # Download the latest Pfam from EBI servers
     wget http://ftp.ebi.ac.uk/pub/databases/Pfam/current_release/Pfam-A.full.gz
 
