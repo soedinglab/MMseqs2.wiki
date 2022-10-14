@@ -462,7 +462,7 @@ tools.
 
 You can convert a FASTA file to the MMseqs2 database format using:
 
-    mmseqs createdb plass_proteins.faa plass_proteins_db
+    mmseqs createdb plass_proteins.fasta plass_proteins_db
 
 This generates several files: a *data* file `plass_proteins_db` together
 with an *index* file `plass_proteins_db.index`. The first file contains
