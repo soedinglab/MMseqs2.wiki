@@ -133,60 +133,25 @@ Summary
 -------
 MMseqs2 (Many-against-Many searching) is a software suite to search and
 cluster huge sequence sets. MMseqs2 is open source GPL-licensed software
-implemented in C++ for Linux, Mac OS and Windows. The software is designed to run on multiple cores and servers and exhibits very good scalability.
-MMseqs2 reaches the same sensitivity as BLAST magnitude faster and which
-can also perform profile searches like PSI-BLAST but also 400 times faster.
+implemented in C++ for Linux, Mac OS and Windows. MMseqs2 is designed to run
+on multiple cores and servers, making it highly scalable.
+MMseqs2 matches the sensitivity of BLAST, but with several orders of magnitude faster speed. It can perform profile searches, like PSI-BLAST, but with a speed advantage of up to 400 times faster.
 
-At the core of MMseqs2 are two modules for the comparison of two
-sequence sets with each other - the prefiltering and the alignment
-modules. The first, prefiltering module computes the similarities
-between all sequences in one query database with all sequences a target
-database based on a very fast and sensitive k-mer matching stage
-followed by an ungapped alignment. The alignment module implements a
-vectorized Smith-Waterman alignment of all sequences that pass a cut-off
-for the ungapped alignment score in the first module. Both modules are
-parallelized to use all cores of a computer to full capacity. Due to its
-unparalleled combination of speed and sensitivity, searches of all
-predicted ORFs in large metagenomics data sets through the entire
-UniProtKB or NCBI-NR databases are feasible. This allows for
-assigning to functional clusters and taxonomic clades many reads that
-are too diverged to be mappable by current software.
+While MMseqs2 includes many more modules, the prefiltering and alignment modules are the core modules that underpin its algorithm. The prefiltering module performs a rapid and sensitive double consecutive k-mer matching-based calculation of similarities between sequences in a query database and a target database, followed by an ungapped alignment. The alignment module then performs a vectorized Smith-Waterman alignment of sequences that pass a cut-off score in the prefiltering module. Both modules are parallelized to use all available computer cores, resulting in a highly efficient software suite. With its combination of sensitivity and speed, MMseqs2 can effectively search predicted ORFs in vast metagenomics datasets against the entire UniProtKB or NCBI-NR databases and assign functional clusters and taxonomic clades to reads that other software may be unable to map.
 
-MMseqs2 clustering module can cluster sequence sets efficiently into
-groups of similar sequences. It takes as input the similarity graph
-obtained from the comparison of the sequence set with itself in the
-prefiltering and alignment modules. MMseqs2 further supports an updating
-mode in which sequences can be added to an existing clustering with
-stable cluster identifiers and without the need to recluster the entire
-sequence set. We are using MMseqs2 to regularly update versions of the
-UniProtKB database clustered down to 30% sequence similarity threshold.
-This database is available at
-[uniclust.mmseqs.com](https://uniclust.mmseqs.com).
+MMseqs2's clustering module is highly efficient at grouping similar sequences into clusters. It takes the similarity graph generated from the comparison of a sequence set with itself in the prefiltering or alignment modules as its input. Furthermore, MMseqs2 provides an updating workflow that allows for the addition of new sequences to an existing clustering while maintaining stable cluster identifiers, eliminating the need to recluster the entire sequence set. We use MMseqs2 to regularly update versions of the UniProtKB database, which have been clustered down to a 30% sequence similarity threshold. This database is accessible at [uniclust.mmseqs.com](https://uniclust.mmseqs.com).
 
 
 System requirements
 -------------------
 
-MMseqs2 runs on modern UNIX operating systems and is tested on Linux
-and macOS. Additionally, we are providing a preview version for Windows.
+MMseqs2 is compatible with modern UNIX-based operating systems and has been thoroughly tested on Linux and macOS.  While we do provide a version of MMseqs2 for Windows, we recommend that users utilize the Linux version through [Windows Subsystem for Linux (WSL)](https://docs.microsoft.com/en-us/windows/wsl/install) for the best performance and stability.
 
-MMseqs2 takes advantage of multi-core systems through OpenMP and uses the SIMD capabilities of the system.
-Optimal performance requires a system supporting the AVX2 instruction set, however SSE4.1 and very old systems with SSE2 are also supported.
-MMseqs2 also supports the PPC64LE and ARM64 processor architectures, these require support for the AltiVec or NEON SIMD instruction sets, respectively. 
+MMseqs2 utilizes OpenMP to enable multi-core processing and takes advantage of the SIMD capabilities of the host system. For optimal performance, we recommend a system with the AVX2 instruction set, although MMseqs2 can also run on systems with SSE4.1 or even SSE2. Additionally, MMseqs2 is compatible with the PPC64LE and ARM64 processor architectures, which require support for the AltiVec and NEON SIMD instruction sets, respectively.
 
-When searching large databases, MMseqs2 may need a lot main memory 
-(see section memory requirements).
-We offer an option for limiting the memory usage at the cost of longer
-runtimes. The database is split into chunks and the program only holds
-one chunk in memory at any time (see [Database splitting runtime slowdown](#database-splitting-runtime-slowdown)). For clustering large databases
-containing tens of millions of sequences, you should provide enough free
-disk space (~500 GB). In the section 
-[Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources), 
-we will discuss the runtime, memory
-and disk space consumption of MMseqs2 and how to reduce resource
-requirements for large databases.
+When searching large databases, MMseqs2 may require a significant amount of main memory (see section memory requirements). To address this issue, we offer an option for limiting memory usage at the expense of longer runtimes. The database is split into chunks, with the program only retaining one chunk in memory at a time (see [Database splitting runtime slowdown](#database-splitting-runtime-slowdown)). If clustering large databases containing tens of millions of sequences, ensure that you have sufficient free disk space (~500 GB). In the section [Optimizing sensitivity and consumption of resources](#optimizing-sensitivity-and-consumption-of-resources), we will explore the runtime, memory, and disk space requirements of MMseqs2 and discuss ways to optimize resource usage for large databases.
 
-To check if MMseqs2 supports your system execute the following commands, depending on your operating system:
+To determine if MMseqs2 is supported on your system, run the following commands based on your operating system:
 
 #### Check system requirements under Linux
 ```
@@ -196,7 +161,7 @@ grep -q sse4_1 /proc/cpuinfo && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 # for very old systems which support neither SSE4.1 or AVX2
 grep -q sse2 /proc/cpuinfo && echo "SSE2: Yes" || echo "SSE2: No"
 ```
-Note: Linux systems running on ARM64 (aarch64) are supported, disregard the commands above for these systems.
+Note: MMseqs2 also supports Linux systems running on ARM64 (aarch64), so disregard the commands above for these systems.
 
 #### Check system requirements under macOS
 ```
@@ -204,28 +169,28 @@ Note: Linux systems running on ARM64 (aarch64) are supported, disregard the comm
 sysctl machdep.cpu.leaf7_features | grep -q AVX2 && echo "AVX2: Yes" || echo "AVX2: No"
 sysctl machdep.cpu.features | grep -q SSE4.1 && echo "SSE4.1: Yes" || echo "SSE4.1: No"
 ```
-Note: all macOS ARM (m1/m2) cpus are supported, disregard the commands above for these systems.
+Note: MMseqs2 supports all macOS ARM (M1/M2) CPUs, so disregard the commands above for these systems.
 
 #### Check system requirements under Windows
-The `mmseqs.bat` script will print a message if it is run on an unsupported system. On a supported system, it will execute the correct MMseqs2 version and forward all parameters.
+If MMseqs2 is executed on an unsupported Windows system, the `mmseqs.bat` script will print an error message. On a supported system, the script will execute the appropriate MMseqs2 version and forward all parameters.
 
 Installation
 ------------
-MMseqs2 can be installed for Linux, macOS, or Windows by
+MMseqs2 can be installed on Linux, macOS, or Windows by:
 
-(1) downloading a statically compiled version (see below),
+(1) Downloading a statically compiled version (see below).
 
-(2) compiling the from source (see below), 
+(2) Compiling from source (see below).
 
-(3) using [Homebrew](https://github.com/Homebrew/brew) (for macOS) or [Linuxbrew](https://github.com/Linuxbrew/brew) 
+(3) Using [Homebrew](https://github.com/Homebrew/brew) (on macOS or Linux:
 ```
 brew install mmseqs2
 ```
-(4) using bioconda
+(4) Using bioconda:
 ```
 conda install -c conda-forge -c bioconda mmseqs2
 ```
-(5) or using [Docker](https://github.com/moby/moby).
+(5) Using [Docker](https://github.com/moby/moby).
 ```
 docker pull ghcr.io/soedinglab/mmseqs2
 ```
@@ -240,33 +205,39 @@ brew install mmseqs2
 ```
 
 #### Install static Linux version
-The following commands will download the latest MMseqs2 version, extract it and sets the `PATH` variable. 
+To install the latest MMseqs2 version on Linux, follow these steps:
 
-If your computer supports AVX2 use:
+Download the appropriate static binary package for your system based on the available instruction sets. For systems supporting AVX2, use the following command:
+
 ```
 wget https://mmseqs.com/latest/mmseqs-linux-avx2.tar.gz 
-tar xvzf mmseqs-linux-avx2.tar.gz
-export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-If your computer supports SSE4.1 use:
+For systems supporting SSE4.1, use this command:
 ```
 wget https://mmseqs.com/latest/mmseqs-linux-sse41.tar.gz 
-tar xvzf mmseqs-linux-sse41.tar.gz
-export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
-MMseqs2 can also be used on very old systems with only support for SSE2:
+For very old systems with only support for SSE2, use this command:
 ```
 wget https://mmseqs.com/latest/mmseqs-linux-sse2.tar.gz 
-tar xvzf mmseqs-linux-sse2.tar.gz
+```
+
+Extract the downloaded archive:
+
+```
+tar xvzf mmseqs-linux-*.tar.gz
+```
+
+Add the MMseqs2 binary directory to your `PATH` environment variable by running the following command:
+```
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
 Static binaries for ARM64 and PPC64LE can also be found at https://mmseqs.com/latest.
 
 #### Compile from source under Linux
-Compiling MMseqs2 from source has the advantage that it will be optimized to the specific system, which should improve its performance. To compile MMseqs2 `git`, `g++` (4.9 or higher) and `cmake` (2.8.12 or higher) are needed. Afterwards, the MMseqs2 binary will be located in `build/bin/`.
+Compiling MMseqs2 from source can improve its performance by optimizing it for your specific system. To compile MMseqs2 from source, follow these steps:
 
 ```
 git clone https://github.com/soedinglab/MMseqs2.git
@@ -279,7 +250,8 @@ make install
 export PATH=$(pwd)/bin/:$PATH
 ```
 
-See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you compile MMseqs2 on a different system than the one where it will eventually reun.
+Please note that you will need `git`, `g++` (version 4.9 or higher), and `cmake` (version 2.8.12 or higher) installed on your system to compile MMseqs2 from source. See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you want to customize the compilation process, including cross-compiling.
+<!-- revised until here -->
 
 ### Install MMseqs2 for macOS
 
