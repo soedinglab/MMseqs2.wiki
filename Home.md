@@ -844,7 +844,7 @@ mmseqs align queryDB uniref30_2103_db_seq res_expanded res_expanded_realign
 mmseqs convertalis queryDB uniref30_2103_db_seq res_expanded res_expanded_realign.m8
 ```
 
-`res_expanded_realign.m8` will contain the BLAST-tab formatted alignment results (see [Searching section](#searching].
+`res_expanded_realign.m8` will contain the BLAST-tab formatted alignment results (see [Searching](#searching) section).
 
 Sensitivity of the centroid search can be increased with the usual parameters (e.g. `-s` and `--num-iterations`).
 
