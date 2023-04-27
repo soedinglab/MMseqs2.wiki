@@ -251,94 +251,100 @@ export PATH=$(pwd)/bin/:$PATH
 ```
 
 Please note that you will need `git`, `g++` (version 4.9 or higher), and `cmake` (version 2.8.12 or higher) installed on your system to compile MMseqs2 from source. See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you want to customize the compilation process, including cross-compiling.
-<!-- revised until here -->
 
 ### Install MMseqs2 for macOS
 
 #### Install with Homebrew
-
-You can install the latest stable version of MMseqs2 for macOS with [Homebrew](https://github.com/Homebrew/brew) by executing
+To install the latest stable version of MMseqs2 on macOS, you can use [Homebrew](https://github.com/Homebrew/brew) by executing the following command:
 ```
 brew install mmseqs2
 ```
-This will also automatically install the bash completion (you might have to execute `brew install bash-completion` first). 
+This command will also install the bash completion for MMseqs2, although you may need to execute `brew install bash-completion` first.
 
 #### Install static macOS version 
-Alternatively, you can download and install the newest commit using our statically compiled binaries. (If you do not have `wget` installed, install it using Homebrew `brew install wget`). The static binary contains both the SSE41 and AVX2 binary and the operating system will automatically choose the best version.
+To install a static version of MMseqs2 on macOS, you can download the newest commit using our statically compiled binaries. If you do not have wget installed, you can install it using Homebrew with brew install wget. The static binary includes versions for both SSE4.1, AVX2, and ARM (for M1/M2 Macs), and macOS will automatically select the appropriate version.
 
+To install MMseqs2 on macOS, follow these steps:
 ```
 wget https://mmseqs.com/latest/mmseqs-osx-universal.tar.gz
 tar xvzf mmseqs-osx-universal.tar.gz
 export PATH=$(pwd)/mmseqs/bin/:$PATH
 ```
 
+This will download and extract the latest version of MMseqs2 and set the `PATH` variable so that the `mmseqs` command is available from the command line.
 
 #### Compile from source under macOS
 
 ##### Compiling under Clang
-To compile MMseqs2 with (Apple-)Clang you need to install either XCode or the Command Line Tools.
-You also need `libomp`. We recommend installing it using Homebrew:
+To compile MMseqs2 with (Apple-)Clang, you need to install either Xcode or the Command Line Tools. You also need `libomp`. We recommend installing it using Homebrew:
 
 ```
 brew install cmake libomp zlib bzip2
 ```
 
-CMake currently does not correctly identify paths to `libomp`. Use the script in `util/build_osx.sh` to compile MMseqs2.
-The resulting binary will be placed in OUTPUT_DIR/mmseqs.
+Currently, CMake does not correctly identify paths to `libomp`. To compile MMseqs2, use the script in `util/build_osx.sh`. The resulting binary will be placed in `OUTPUT_DIR/mmseqs`.
+
+To compile MMseqs2 with Clang, follow these steps:
 
 ```
 ./util/build_osx.sh PATH_TO_MMSEQS2_REPO OUTPUT_DIR
-``` 
+```
+
+Replace `PATH_TO_MMSEQS2_REPO` with the path to the MMseqs2 repository on your computer, and replace `OUTPUT_DIR` with the desired output directory.
 
 ##### Compiling using GCC
 
-Please install the following packages with Homebrew:
+To compile MMseqs2 using GCC, please install the following packages with Homebrew:
 
 ```
 brew install cmake gcc@12 zlib bzip2
 ```
 
-Use the following `cmake` call:
+After installing the necessary packages, use the following `cmake` command:
 ```
-CC="gcc-12" CXX="g++-12" cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
+CC="gcc-12" CXX="g++-12" cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=. ..
+make
 ```
+
+This command sets the `CC` and `CXX` environment variables to use the `gcc-12` and `g++-12` compilers, respectively. It also sets the build type to `Release` and the installation prefix to the current directory.
 
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="install-mmseqs2-for-windows"></a>
 ### Install MMseqs2 for Windows (preview)
-If you are using Windows 10 you should [install the Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
-After installing WSL2 and rebooting you can continue with following the [Linux instructions above](#install-mmseqs2-for-linux).
+If you are using Windows 10 or later, we recommend installing the Windows Subsystem for Linux (WSL) to use MMseqs2. To install WSL, please refer to [Microsoft's documentation](https://docs.microsoft.com/en-us/windows/wsl/install).
 
-The WSL2 based MMseqs2 should be faster than the Cygwin based MMseqs2 described below.
+After installing WSL2 and rebooting, you can follow the [Linux instructions above](#install-mmseqs2-for-linux) to install and use MMseqs2 on Windows. Please note that the WSL2-based MMseqs2 should be faster than the Cygwin-based MMseqs2 described below.
 
 #### Install static Windows version
-If you cannot use WSL2, you can download either a stable release from our [GitHub Releases](https://github.com/soedinglab/MMseqs2/releases) page or download a statically compiled version from the latest Git commit at:
+If you cannot use WSL2, you can download either a stable release from our  page or download a statically compiled version from the latest Git commit at:
+
+If you cannot use WSL2, you can download a stable release from our [GitHub Releases](https://github.com/soedinglab/MMseqs2/releases) page or a statically compiled version from the latest Git commit at:
 ```
 https://mmseqs.com/latest/mmseqs-win64.zip
 ```
 
 Download and unzip it at a convenient location. Inside you will find the `mmseqs.bat` wrapper script, which should be used to substitute all calls to `mmseqs` in the remainder of this document, and a `bin` folder with all dependencies of the MMseqs2 Windows version. Please keep the `mmseqs.bat` script always one folder above the `bin` folder, or it will not be able to correctly identify its dependencies anymore.
 
-The windows build also contains both the SSE4.1 and the AVX2 version. The `mmseqs.bat` script will automatically choose the correct one.
+The Windows build also contains the SSE4.1, and AVX2 versions. The `mmseqs.bat` script will automatically choose the correct one.
 
 #### Compile from source under Windows
-The windows build process is more involved due to MMseqs2's dependency on an installed shell. We use the Cygwin environment and Busybox to provide all necessary dependencies and bundle them all together. If you want to compile MMseqs2 on your own, install the following packages from Cygwin:
+To compile MMseqs2 on Windows, you will need to use the Cygwin environment and Busybox to provide all the necessary dependencies. First, you need to install the following packages from Cygwin:
 ```
 bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
 ```
-Afterwards, use a workflow similar to the `util/build_windows.sh` script to build MMseqs2 on Windows.
-
+After installing the packages, you can use a similar workflow as the `util/build_windows.sh` script to build MMseqs2 on Windows.
 
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="use-the-docker-image"></a>
 ### Use the Docker container
 You can pull the official docker container from the [our Github Container Registry](https://github.com/soedinglab/MMseqs2/pkgs/container/mmseqs2) by running:
+The MMseqs2 Docker container can be pulled from the [Github Container Registry](https://github.com/soedinglab/MMseqs2/pkgs/container/mmseqs2) using the following command:
 
 ```
 docker pull ghcr.io/soedinglab/mmseqs2
 ```
 
-To use the MMseqs2 Docker container you have to mount a folder from the host system into the container with the `-v` argument. The following call mounts the current working directory under `/app` inside the container and then calls `easy-search`:
+To use the MMseqs2 Docker container, you must mount a folder from the host system into the container using the `-v` argument. The following command mounts the current working directory under `/app` inside the container and runs the easy-search command:
 
 ```
 docker run -v "$(pwd):/app" ghcr.io/soedinglab/mmseqs2 mmseqs easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
@@ -347,27 +353,25 @@ docker run -v "$(pwd):/app" ghcr.io/soedinglab/mmseqs2 mmseqs easy-search /app/Q
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="building-the-docker-image"></a>
 #### Building the Docker container
-If you want to build the docker container from the Git repository, execute:
+The Dockerfile used to build the MMseqs2 Docker container requires `docker buildx`, which should be installed with a regular Docker installation (version 19.03 or higher). To build the Docker container from the Git repository, follow these steps:
 ```
 git clone https://github.com/soedinglab/MMseqs2.git
 cd MMseqs2
 docker buildx build -t mmseqs2 .
 ```
-
-MMseqs2's Dockerfile requires [`docker buildx`](https://github.com/docker/buildx), which should already be installed with a normal Docker installation (>= 19.03).
+This will create a new Docker image with the tag mmseqs2 that you can use to run MMseqs2 in a containerized environment.
 
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="set-up-the-bash-command-completion"></a>
 ### Set up the Bash/Zsh command completion 
-MMseqs2 comes with a Bash command and parameter auto completion when pressing the tab key. The Bash completion for modules and parameters can be installed by adding the following lines to your `$HOME/.bashrc`:
+MMseqs2 comes with a Bash command and parameter auto completion feature, which makes it easy to navigate and execute MMseqs2 modules, workflows and parameters by providing a list of available parameters or completing partially typed module/workflow names. To enable this feature, add the following lines to your `$HOME/.bashrc`:
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
     source /Path to MMseqs2/util/bash-completion.sh
 fi
 ```
 
-This completion can also be used with Zsh by loading the `bashcompinit` compatibility shim first.
-Add the following lines to your `$HOME/.zshrc`:
+The Bash completion can also be used with Zsh by loading the `bashcompinit` compatibility shim first. Add the following lines to your `$HOME/.zshrc`:
 
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
@@ -378,31 +382,28 @@ fi
 ```
 
 ### Customizing compilation through CMake
-Compiling MMseqs2 from source will result in binaries that take advantage of and are optimized for the system where MMseqs2 was compiled on.
-Running these binaries on another system might result in `Invalid instruction` errors or degraded performance. We provide multiple options to CMake to customize for what system MMseqs2 should be compiled.
+Compiling MMseqs2 from source results in binaries that are optimized for the system on which MMseqs2 was compiled. Using these binaries on another system may lead to errors (e.g., `Invalid instruction`) or degraded performance. You can customize the compilation process by specifying the appropriate flags during the cmake call for your system. The following flags are available:
 
-Specify one of the following flags during the `cmake` call to compile MMseqs2 with predefined compilations flags for one of the following systems:
-* `-DHAVE_AVX2=1` AMD/Intel x64 systems with support for AVX2 instructions
-* `-DHAVE_SSE4_1=1` AMD/Intel x64 systems with support for SSE4.1 instructions
-* `-DHAVE_SSE2=1` Old AMD/Intel x64 systems with support for SSE2 instructions
-* `-DHAVE_POWER9=1` PPC64LE systems with support for POWER9 AltiVec instructions
-* `-DHAVE_POWER8=1` PPC64LE systems with support for POWER8 AltiVec instructions
-* `-DHAVE_ARM8=1` ARM64 systems with support for NEON instructions
+* `-DHAVE_AVX2=1`: for AMD/Intel x64 systems with support for AVX2 instructions.
+* `-DHAVE_SSE4_1=1`: for AMD/Intel x64 systems with support for SSE4.1 instructions
+* `-DHAVE_SSE2=1`: for old AMD/Intel x64 systems with support for SSE2 instructions.
+* `-DHAVE_POWER9=1`: for PPC64LE systems with support for POWER9 AltiVec instructions.
+* `-DHAVE_POWER8=1`: for PPC64LE systems with support for POWER8 AltiVec instructions.
+* `-DHAVE_ARM8=1`: for ARM64 systems with support for NEON instructions.
 
-Additionally, automatic setup of architecture specific compilation flags can be disabled with `-DNATIVE_ARCH=0`. Use `-DCMAKE_C_FLAGS` and `-DCMAKE_CXX_FLAGS` to set the flags for your system. This can be useful in combination with the `-mtune/-march/-mcpu` flags of GCC/Clang if you know exactly what system your binary will later run on.
+You can also disable the automatic setup of architecture-specific compilation flags with `-DNATIVE_ARCH=0`. Use `-DCMAKE_C_FLAGS` and `-DCMAKE_CXX_FLAGS` to set the flags for your system. This is useful in combination with the `-mtune/-march/-mcpu` flags of GCC/Clang if you know exactly what system your binary will later run on.
 
-We use the [ips4o](https://github.com/SaschaWitt/ips4o) sorting library, which requires atomic compare exchange instructions for 16-byte/128-bit values (`cmpxchg16b` on x64).
-If your system does not have reliable support for this instruction you can disable the use of this library with `-DDISABLE_IPS4O=1`. Usually MMseqs2 automatically enables/disables ips4o depending on the system and this flag should not be changed.
+To disable the use of the [ips4o](https://github.com/SaschaWitt/ips4o) sorting library, which requires atomic compare exchange instructions for 16-byte/128-bit values, you can use `-DDISABLE_IPS4O=1`. Usually, MMseqs2 automatically enables/disables ips4o depending on the system, and this flag should not be changed.
 
-The MMseqs2 version string, which is printed in help texts and by the `version` module, can be changed with the `-DVERSION_OVERRIDE` parameter. This is useful for packaging MMseqs2 to e.g. set a custom suffix for the distribution name. Please use this parameter, if you are packaging MMseqs2 for distribution. This will help us troubleshoot potential issues. 
+You can change the MMseqs2 version string, which is printed in help texts and by the version module, with the `-DVERSION_OVERRIDE` parameter. This is useful for packaging MMseqs2 to set a custom version string for the distribution name.
 
-The `-DHAVE_SANITIZER=1` parameter enables additional build types for debugging MMseqs2. Refer to the [developer guide](https://github.com/soedinglab/MMseqs2/wiki/MMseqs2-Developer-Guide#sanitizers) for additional information.
+The `-DHAVE_SANITIZER=1 `parameter enables additional build types for debugging MMseqs2. Refer to the [developer guide](https://github.com/soedinglab/MMseqs2/wiki/MMseqs2-Developer-Guide#sanitizers) for more information.
 
-The `-DHAVE_MPI=1` parameter builds the MPI version of MMseqs2. See the [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi) section for additional information.
+The `-DHAVE_MPI=1` parameter builds the MPI version of MMseqs2. See the [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi) section for more information.
 
-MMseqs2 refuses to compile without OpenMP support. To enable building a single-threaded only version of MMseqs2 pass the `-DREQUIRE_OPENMP=0` parameter to `cmake`.
+MMseqs2 requires OpenMP support for compilation, and it will refuse to compile without it. To build a single-threaded version of MMseqs2, use the `-DREQUIRE_OPENMP=0` parameter during the `cmake` invocation.
 
-MMseqs2 requires [zstd](https://github.com/facebook/zstd) to compile. To use the system provided zstd instead of the bundled one use `-DUSE_SYSTEM_ZSTD=1` during the `cmake` invocation.
+MMseqs2 requires [zstd](https://github.com/facebook/zstd) to compile. You can use the system-provided zstd instead of the bundled one by using `-DUSE_SYSTEM_ZSTD=1` during the `cmake` invocation.
 
 Getting started
 ---------------
@@ -410,18 +411,20 @@ Getting started
 Here we explain how to run a search for sequences matches in the query
 database against a target database and how to cluster a sequence
 database. Test data (a query and a target database for the sequence
-search and a database for the clustering) are stored in the `examples`
+search and a database for the clustering) are provided in the `examples`
 folder.
 
 ### Usage of MMseqs2 modules
 
-Calls to MMseqs2 modules and workflows have the structure:
+Calls to MMseqs2 modules and workflows follow the structure:
 
 ```
 mmseqs module input_db output_db args [options]
 ```
 
-`module` stands for one of many modules or workflows such as `search`, `easy-search`, `createdb`, etc. `args` stands for other obligatory paths/filenames the module needs, and `options` can be optionally given to change parameter settings or modify the behavior of the module in some way. Workflows and modules are the same from the user perspective. Internally, workflows are shell scripts chaining elementary MMseqs2 module and other workflows together. A list of all available modules can be printed with `mmseqs -h`.
+The `module` parameter specifies one of the many available modules or workflows, such as `search`, `easy-search`, `createdb`, and more. The args parameter specifies other obligatory paths or filenames that the module needs, and `options` can be provided to modify the behavior of the module or change parameter settings. Workflows and modules are the same from the user perspective; workflows are shell scripts that chain together elementary MMseqs2 modules and other workflows. A complete list of available modules can be obtained by running `mmseqs -h`.
+
+<!-- revised until here -->
 
 You can get information about any MMseqs2 module by simply calling it without arguments and options, e.g.
 
