@@ -581,6 +581,7 @@ file (option `-m 8` in legacy blast, `-outfmt 6` in blast+):
 mmseqs convertalis queryDB targetDB resultDB resultDB.m8
 ```
 
+#### `convertalis` columns
 The file is formatted as a tab-separated list with 12 columns: (1,2)
 identifiers for query and target sequences/profiles, (3) sequence identity, (4) alignment
 length, (5) number of mismatches, (6) number of gap openings, (7-8, 9-10)
