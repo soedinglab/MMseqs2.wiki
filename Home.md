@@ -424,15 +424,13 @@ mmseqs module input_db output_db args [options]
 
 The `module` parameter specifies one of the many available modules or workflows, such as `search`, `easy-search`, `createdb`, and more. The args parameter specifies other obligatory paths or filenames that the module needs, and `options` can be provided to modify the behavior of the module or change parameter settings. Workflows and modules are the same from the user perspective; workflows are shell scripts that chain together elementary MMseqs2 modules and other workflows. A complete list of available modules can be obtained by running `mmseqs -h`.
 
-<!-- revised until here -->
-
 You can get information about any MMseqs2 module by simply calling it without arguments and options, e.g.
 
 ```
 mmseqs createdb
 ```
 
-It will give a short description, the usage, and a list of the most important options. The usage explains the syntax of the module. For example, `mmseqs createdb` will give you its usage as:
+This will give a short description, the usage text, and a list of the most important options. The usage explains the syntax of the module. For example, `mmseqs createdb` will give you its usage string as:
 
 ```
 Usage: <i:fastaFile1[.gz]> ... <i:fastaFileN[.gz]> <o:sequenceDB> [options]
@@ -446,28 +444,40 @@ An extended list of parameters can be shown by adding the `-h` flag to the MMseq
 mmseqs createdb -h
 ```
 
-### Easy workflows
-We provide `easy` workflows to search and cluster. The `easy-search` searches directly with a FASTA/FASTQ file against a either another FASTA/FASTQ file or an already existing MMseqs2 target database.
+MMseqs2 workflows combine and chain these single-purpose modules into larger tasks, such as searching, clustering or taxonomic annotation. When you pass `-h` to a workflow it will show a combined list of parameters of all individual modules. Some parameter combinations might be non-sensical or conflicting. Generally, be careful when you change parameters from `-h`.
 
-```        
-mmseqs easy-search examples/QUERY.fasta examples/DB.fasta alnResult.m8 tmp 
+### Easy Workflows in MMseqs2
+
+MMseqs2 includes `easy` workflows like `easy-search`, `easy-cluster`, and `easy-linclust`, which are designed to simplify common tasks like searching and clustering using FASTA/FASTQ file formats. 
+
+#### Easy-Search
+The `easy-search` workflow enables searching with a FASTA/FASTQ file against another FASTA/FASTQ file or a pre-built MMseqs2 target database.
+
 ```
-
-For clustering, MMseqs2 `easy-cluster` and `easy-linclust` are available.
-
-`easy-cluster` by default clusters the entries of a FASTA/FASTQ file using a cascaded clustering algorithm.
- 
-```       
-mmseqs easy-cluster examples/DB.fasta clusterRes tmp    
+mmseqs easy-search examples/QUERY.fasta examples/DB.fasta alnResult.m8 tmp
 ```
+In this command, `examples/QUERY.fasta` is the query file, `examples/DB.fasta` is the target database (either FASTA/FASTQ file or MMseqs2 database), `alnResult.m8` is the file for alignment results, and `tmp` is a temporary directory for intermediate files.
 
-`easy-linclust` clusters the entries of a FASTA/FASTQ file. The runtime scales linearly with input size. This mode is recommended for huge datasets.
+#### Easy-Cluster
+`easy-cluster` clusters entries from a FASTA/FASTQ file using the cascaded clustering algorithm.
 
-```                
-mmseqs easy-linclust examples/DB.fasta clusterRes tmp     
 ```
+mmseqs easy-cluster examples/DB.fasta clusterRes tmp
+```
+Here, `examples/DB.fasta` is the input file, `clusterRes` is the output, and `tmp` is for temporary files.
 
-These `easy` workflows are a shorthand to deal directly with FASTA/FASTQ files as input and output. MMseqs2 provides many modules to transform, filter, execute external programs and search. However, these modules use the MMseqs2 database formats, instead of the FASTA/FASTQ format. For optimal efficiency, we recommend using MMseqs2 workflows and modules directly.
+#### Easy-Linclust
+For larger datasets, `easy-linclust` offers an efficient clustering workflow, scaling linearly with input size.
+
+```
+mmseqs easy-linclust examples/DB.fasta clusterRes tmp
+```
+Similar to `easy-cluster`, but more suitable for handling very large datasets efficiently.
+
+### Using MMseqs2 Workflows and Modules
+While these `easy` workflows simplify tasks by directly working with common file formats like FASTA/FASTQ, MMseqs2 also offers a wide range of modules for more specialized operations like data transformation, filtering, and external program execution. These modules typically work with MMseqs2's internal database formats. For better performance and flexibility, it's often recommended to use MMseqs2's workflows and modules directly, especially for complex or large-scale bioinformatics analyses.
+
+<!-- revised until here -->
 
 ### Downloading databases
 
