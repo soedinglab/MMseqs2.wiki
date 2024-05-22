@@ -2132,8 +2132,8 @@ It is possible to convert the HH-suite HMM format to MMseqs2 profiles with the `
 The HMMs need to be in a MMseqs2 database format. This can be done using `ffindex_build` (https://github.com/soedinglab/ffindex_soedinglab). 
 
 ```
-hhmake -i 1TIM.a3m -o 1TIM.hmm 
-hhmake -i 6IGF.a3m -o 6IGF.hmm 
+hhmake -i 1TIM.a3m -o 1TIM.hmm -pc_hhm_nocontxt_mode 0
+hhmake -i 6IGF.a3m -o 6IGF.hmm -pc_hhm_nocontxt_mode 0
 ffindex_build hmm hmm.index 1TIM.hmm 6IGF.hmm
 mmseqs2 convertprofiledb hmm profileDb
 ```
