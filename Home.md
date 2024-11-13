@@ -413,6 +413,8 @@ You can change the MMseqs2 version string, which is printed in help texts and by
 
 The `-DHAVE_SANITIZER=1 `parameter enables additional build types for debugging MMseqs2. Refer to the [developer guide](https://github.com/soedinglab/MMseqs2/wiki/MMseqs2-Developer-Guide#sanitizers) for more information.
 
+The `-DENABLE_CUDA=1` parameter builds the GPU version of MMseqs2.
+
 The `-DHAVE_MPI=1` parameter builds the MPI version of MMseqs2. See the [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi) section for more information.
 
 MMseqs2 requires OpenMP support for compilation, and it will refuse to compile without it. To build a single-threaded version of MMseqs2, use the `-DREQUIRE_OPENMP=0` parameter during the `cmake` invocation.
