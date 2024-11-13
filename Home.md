@@ -21,6 +21,7 @@ Table of Contents
     - [Easy workflows](#easy-workflows)
     - [Downloading databases](#downloading-databases)
     - [Searching](#searching)
+      - [GPU-accelerated search](#gpu-accelerated-search)
     - [Clustering](#clustering)
     - [Linclust](#linclust)
     - [Updating a clustered database](#updating-a-clustered-database)
@@ -615,6 +616,29 @@ domain start and end-position in query and in target, (11) E-value,
 and (12) bit score.
 
 Read more about searching [here](#batch-sequence-searching-using-mmseqs-search).
+
+#### GPU-accelerated search
+MMseqs2 has a GPU-accelerated search backend since release 16. To utilize GPU accerleration,
+you need for format the target database for GPU use with the `makepaddedseqdb` module and pass the `--gpu 1` parameter to `search` or `easy-search`.
+
+```
+mmseqs makepaddedseqdb targetDB targetDB_gpu
+mmseqs search queryDB targetDB_gpu resultDB tmp --gpu 1
+```
+
+GPU-databases can be indexed with `createindex` to reduce overheads. The `--index-subset 2` parameter is here useful to omit the large k-mer data structures required for the default MMseqs2 k-mer-based search. However, this index will only work for GPU-based searches (or CPU-based searches with the `ungappedprefilter`, which is also accessed in `search`/`easy-search` through `--prefilter-mode 1`). To additionally reduce process spawning overhead, the GPU database can be held resident on GPUs through the `gpuserver` module.
+
+```
+mmseqs createindex targetDB_gpu tmp --index-subset 2
+# spawn in background
+mmseqs gpuserver targetDB_gpu &
+PID=$!
+mmseqs search queryDB targetDB_gpu resultDB tmp --gpu 1 --gpu-server 1 --db-load-mode 2
+# stop the GPU server again
+kill $PID
+```
+
+In contrast to the k-mer based search, this mode does NOT allow to trade-off sensitivity for speed by reducing the search sensitivity `-s`. It always opperates at maximum sensitivity.
 
 ### Clustering
 
