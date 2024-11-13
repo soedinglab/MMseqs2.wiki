@@ -267,6 +267,8 @@ make install
 export PATH=$(pwd)/bin/:$PATH
 ```
 
+See the [GPU-accelerated search](#gpu-accelerated-search) section on how to use MMseqs2-GPU.
+
 ### Install MMseqs2 for macOS
 
 #### Install with Homebrew
