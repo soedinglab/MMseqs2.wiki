@@ -628,7 +628,7 @@ mmseqs makepaddedseqdb targetDB targetDB_gpu
 mmseqs search queryDB targetDB_gpu resultDB tmp --gpu 1
 ```
 
-GPU-databases can be indexed with `createindex` to reduce overheads. The `--index-subset 2` parameter is here useful to omit the large k-mer data structures required for the default MMseqs2 k-mer-based search. However, this index will only work for GPU-based searches (or CPU-based searches with the `ungappedprefilter`, which is also accessed in `search`/`easy-search` through `--prefilter-mode 1`). To additionally reduce process spawning overhead, the GPU database can be held resident on GPUs through the `gpuserver` module.
+GPU-databases can be indexed with `createindex` to reduce overheads. The `--index-subset 2` parameter is here useful to omit the large k-mer data structures required for the default MMseqs2 k-mer-based search. However, this index will only work for GPU-based searches (or CPU-based searches with the `ungappedprefilter`, which is also accessed in `search`/`easy-search` through `--prefilter-mode 1`). To additionally reduce process spawning overhead, the GPU database can be held resident on GPU(s) through the `gpuserver` module.
 
 ```
 mmseqs createindex targetDB_gpu tmp --index-subset 2
@@ -640,7 +640,9 @@ mmseqs search queryDB targetDB_gpu resultDB tmp --gpu 1 --gpu-server 1 --db-load
 kill $PID
 ```
 
-In contrast to the k-mer based search, this mode does NOT allow to trade-off sensitivity for speed by reducing the search sensitivity `-s`. It always opperates at maximum sensitivity.
+In contrast to the k-mer based search, this mode does NOT allow to trade-off sensitivity for speed by reducing the search sensitivity `-s`. It always operates at maximum sensitivity.
+
+If present, MMseqs2-GPU can utilize multiple GPUs. It spreads the target database evenly across multiple GPUs to accelerate the search further. We do not expose a special parameter for this, instead you should use the `CUDA_VISIBLE_DEVICES` environment variable to chose which GPUs MMseqs2 accesses.
 
 ### Clustering
 
