@@ -245,12 +245,26 @@ cd MMseqs2
 mkdir build
 cd build
 cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. ..
-make
+make -j8
 make install 
 export PATH=$(pwd)/bin/:$PATH
 ```
 
 Please note that you will need `git`, `g++` (version 4.9 or higher), and `cmake` (version 2.8.12 or higher) installed on your system to compile MMseqs2 from source. See the [Customizing compilation through CMake](#customizing-compilation-through-cmake) section if you want to customize the compilation process, including cross-compiling.
+
+#### Compile from source for Linux with GPU support
+
+MMseqs2 has gained for support for GPU-accelerated protein sequence and profile search with release 16. This requires an NVIDIA GPU of the Ampere generation or newer for full speed, however, also works at reduced speed for Tesla-generation GPUs. We recommend to install CUDA (>= 12.4) dependencies through conda. 
+
+```
+conda create -n nvcc -c conda-forge cuda-nvcc cuda-cudart-dev cuda-version=12.6 cmake
+conda activate nvcc
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=RELEASE -DCMAKE_INSTALL_PREFIX=. -DENABLE_CUDA=1 -DCMAKE_CUDA_ARCHITECTURES="75;80;86;89" ..
+make -j8
+make install
+export PATH=$(pwd)/bin/:$PATH
+```
 
 ### Install MMseqs2 for macOS
 
