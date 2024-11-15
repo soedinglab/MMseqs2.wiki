@@ -224,6 +224,14 @@ For very old systems with only support for SSE2, use this command:
 wget https://mmseqs.com/latest/mmseqs-linux-sse2.tar.gz 
 ```
 
+For GPU-accelerated searches, you can download the following binary:
+```
+wget https://mmseqs.com/latest/mmseqs-linux-gpu.tar.gz
+```
+Except GPU-support, this is the same as the AVX2 build above. However, this 
+is not a fully static binary. It can only be used on systems with glibc >= 2.29. 
+This does not require the CUDA toolkit to be installed, only nvidia driver >=525.60.13 is required.
+
 Extract the downloaded archive:
 
 ```
