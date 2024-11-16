@@ -193,7 +193,11 @@ conda install -c conda-forge -c bioconda mmseqs2
 ```
 (5) Using [Docker](https://github.com/moby/moby).
 ```
+# without GPU support
 docker pull ghcr.io/soedinglab/mmseqs2
+
+# with GPU support (see below)
+docker pull ghcr.io/soedinglab/mmseqs2:master-cuda12
 ```
 Alternatively use the [MMseqs2 Biocontainer](https://biocontainers.pro/#/tools/mmseqs2).
 
