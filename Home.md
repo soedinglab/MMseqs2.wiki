@@ -376,7 +376,7 @@ docker pull ghcr.io/soedinglab/mmseqs2
 To use the MMseqs2 Docker container, you must mount a folder from the host system into the container using the `-v` argument. The following command mounts the current working directory under `/app` inside the container and runs the easy-search command:
 
 ```
-docker run -v "$(pwd):/app" ghcr.io/soedinglab/mmseqs2 mmseqs easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
+docker run -v "$(pwd):/app" ghcr.io/soedinglab/mmseqs2 easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
 ```
 
 <!--dummy anchor to make sure old URLs will not break-->
