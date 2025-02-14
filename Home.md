@@ -905,7 +905,7 @@ This set of databases consists of four databases:
 The `expandaln` module expands for each centroid hit the cluster members. Here, we add an additional realignment step to increase alignment quality. `expandaln` doesn't perform alignments and projects the alignment of query to member sequences based on the alignment of centroid to member sequence (details in the upcoming manuscript).
 
 ```
-mmseqs search queryDB uniref30_2103_db res tmp
+mmseqs search queryDB uniref30_2103_db res tmp -a
 mmseqs expandaln queryDB uniref30_2103_db res uniref30_2103_db_aln res_expanded
 mmseqs align queryDB uniref30_2103_db_seq res_expanded res_expanded_realign
 mmseqs convertalis queryDB uniref30_2103_db_seq res_expanded res_expanded_realign.m8
