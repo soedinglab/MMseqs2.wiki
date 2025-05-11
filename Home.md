@@ -632,15 +632,16 @@ and (12) bit score.
 Read more about searching [here](#batch-sequence-searching-using-mmseqs-search).
 
 #### GPU-accelerated search
-MMseqs2 has a GPU-accelerated search backend since release 16. To utilize GPU accerleration,
-you need for format the target database for GPU use with the `makepaddedseqdb` module and pass the `--gpu 1` parameter to `search` or `easy-search`.
+MMseqs2 has a GPU-accelerated search backend since release 16. GPU-accelerated searches parallelize computation within a single query rather than across multiple queries (default of MMseqs2 CPU), enabling very fast searches even for small protein sets. To utilize GPU acceleration, you need for format the target database for GPU use with the `makepaddedseqdb` module and pass the `--gpu 1` parameter to `search` or `easy-search`. Clustering does not support GPUs yet. 
 
 ```
+mmseqs createdb examples/DB.fasta targetDB
 mmseqs makepaddedseqdb targetDB targetDB_gpu
-mmseqs search queryDB targetDB_gpu resultDB tmp --gpu 1
+mmseqs rmdb targetDB
+mmseqs easy-search examples/QUERY.fasta targetDB_gpu resultDB tmp --gpu 1
 ```
 
-GPU-databases can be indexed with `createindex` to reduce overheads. The `--index-subset 2` parameter is here useful to omit the large k-mer data structures required for the default MMseqs2 k-mer-based search. However, this index will only work for GPU-based searches (or CPU-based searches with the `ungappedprefilter`, which is also accessed in `search`/`easy-search` through `--prefilter-mode 1`). To additionally reduce process spawning overhead, the GPU database can be held resident on GPU(s) through the `gpuserver` module.
+To enable real-time searches against a database with minimal overhead (particularly important in server-like environments), GPU-compatible databases can be indexed using `createindex`. The `--index-subset 2` parameter is useful for omitting the large k-mer data structures required by the default MMseqs2 k-mer-based search, reducing memory usage to approximately 1 byte per residue in the target database instead of 7 bytes for the full k-mer index. However, this index will only work for GPU-based searches (or CPU-based searches with the `ungappedprefilter`, which is also accessed in `search`/`easy-search` through `--prefilter-mode 1` or `3`. To additionally reduce process spawning overhead, the GPU database can be held resident on GPU(s) through the `gpuserver` module.
 
 ```
 mmseqs createindex targetDB_gpu tmp --index-subset 2
@@ -654,8 +655,15 @@ kill $PID
 
 In contrast to the k-mer based search, this mode does NOT allow to trade-off sensitivity for speed by reducing the search sensitivity `-s`. It always operates at maximum sensitivity.
 
+#### Multi-GPU usage
 If present, MMseqs2-GPU can utilize multiple GPUs. It spreads the target database evenly across multiple GPUs to accelerate the search further. We do not expose a special parameter for this, instead you should use the `CUDA_VISIBLE_DEVICES` environment variable to chose which GPUs MMseqs2 accesses.
 
+```
+CUDA_VISIBLE_DEVICES=0,1 mmseqs easy-search examples/QUERY.fasta targetDB_gpu resultDB tmp --gpu 1
+```
+
+#### Database larger than GPU memory
+MMseqs2-GPU efficiently processes databases that exceed GPU memory by streaming data directly from host RAM using asynchronous CUDA streams. If the database fits into host RAM but exceeds GPU memory, MMseqs2-GPU maintains approximately 60% of its peak performance.
 ### Clustering
 
 Before clustering, convert your FASTA database into the MMseqs2 database (DB) format:
