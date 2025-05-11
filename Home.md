@@ -632,7 +632,7 @@ and (12) bit score.
 Read more about searching [here](#batch-sequence-searching-using-mmseqs-search).
 
 #### GPU-accelerated search
-MMseqs2 has a GPU-accelerated search backend since release 16. GPU-accelerated searches parallelize computation within a single query rather than across multiple queries (default of MMseqs2 CPU), enabling very fast searches even for small protein sets. To utilize GPU acceleration, you need for format the target database for GPU use with the `makepaddedseqdb` module and pass the `--gpu 1` parameter to `search` or `easy-search`. Clustering does not support GPUs yet. 
+MMseqs2 has a GPU-accelerated search backend since release 16. GPU-accelerated searches parallelize computation within a single query rather than across multiple queries (default of MMseqs2 CPU), enabling very fast searches even for small protein sets. In contrast to the k-mer based search, this mode does NOT allow to trade-off sensitivity for speed by reducing the search sensitivity `-s`. It always operates at maximum sensitivity. To utilize GPU acceleration, you need for format the target database for GPU use with the `makepaddedseqdb` module and pass the `--gpu 1` parameter to `search` or `easy-search`. Clustering does not support GPUs yet. 
 
 ```
 mmseqs createdb examples/DB.fasta targetDB
@@ -653,7 +653,8 @@ mmseqs search queryDB targetDB_gpu resultDB tmp --gpu 1 --gpu-server 1 --db-load
 kill $PID
 ```
 
-In contrast to the k-mer based search, this mode does NOT allow to trade-off sensitivity for speed by reducing the search sensitivity `-s`. It always operates at maximum sensitivity.
+> [!NOTE] 
+> The `gpuserver` as well as `search` require to use the same `--max-seqs` and `--prefilter-mode` parameter as well as the same `CUDA_VISIBLE_DEVICES`.
 
 #### Multi-GPU usage
 If present, MMseqs2-GPU can utilize multiple GPUs. It spreads the target database evenly across multiple GPUs to accelerate the search further. We do not expose a special parameter for this, instead you should use the `CUDA_VISIBLE_DEVICES` environment variable to chose which GPUs MMseqs2 accesses.
