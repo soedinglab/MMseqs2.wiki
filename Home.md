@@ -337,9 +337,11 @@ make
 
 This command sets the `CC` and `CXX` environment variables to use the `gcc-12` and `g++-12` compilers, respectively. It also sets the build type to `Release` and the installation prefix to the current directory.
 
+### Install MMseqs2 for Windows (preview)
+
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="install-mmseqs2-for-windows"></a>
-### Install MMseqs2 for Windows (preview)
+
 If you are using Windows 10 or later, we recommend installing the Windows Subsystem for Linux (WSL) to use MMseqs2. To install WSL, please refer to [Microsoft's documentation](https://docs.microsoft.com/en-us/windows/wsl/install).
 
 After installing WSL2 and rebooting, you can follow the [Linux instructions above](#install-mmseqs2-for-linux) to install and use MMseqs2 on Windows. Please note that the WSL2-based MMseqs2 should be faster than the Cygwin-based MMseqs2 described below.
@@ -363,9 +365,11 @@ bash xxd cmake make gcc-g++ zlib-devel libbz2-devel busybox-standalone binutils
 ```
 After installing the packages, you can use a similar workflow as the `util/build_windows.sh` script to build MMseqs2 on Windows.
 
+### Use the Docker container
+
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="use-the-docker-image"></a>
-### Use the Docker container
+
 You can pull the official docker container from the [our Github Container Registry](https://github.com/soedinglab/MMseqs2/pkgs/container/mmseqs2) by running:
 The MMseqs2 Docker container can be pulled from the [Github Container Registry](https://github.com/soedinglab/MMseqs2/pkgs/container/mmseqs2) using the following command:
 
@@ -379,9 +383,11 @@ To use the MMseqs2 Docker container, you must mount a folder from the host syste
 docker run -v "$(pwd):/app" ghcr.io/soedinglab/mmseqs2 easy-search /app/QUERY.fasta /app/DB.fasta /app/result.m8 /app/tmp
 ```
 
+#### Building the Docker container
+
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="building-the-docker-image"></a>
-#### Building the Docker container
+
 The Dockerfile used to build the MMseqs2 Docker container requires `docker buildx`, which should be installed with a regular Docker installation (version 19.03 or higher). To build the Docker container from the Git repository, follow these steps:
 ```
 git clone https://github.com/soedinglab/MMseqs2.git
@@ -390,9 +396,11 @@ docker buildx build -t mmseqs2 .
 ```
 This will create a new Docker image with the tag mmseqs2 that you can use to run MMseqs2 in a containerized environment.
 
+### Set up the Bash/Zsh command completion
+
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="set-up-the-bash-command-completion"></a>
-### Set up the Bash/Zsh command completion 
+
 MMseqs2 comes with a Bash command and parameter auto completion feature, which makes it easy to navigate and execute MMseqs2 modules, workflows and parameters by providing a list of available parameters or completing partially typed module/workflow names. To enable this feature, add the following lines to your `$HOME/.bashrc`:
 ```
 if [ -f /Path to MMseqs2/util/bash-completion.sh ]; then
@@ -665,6 +673,7 @@ CUDA_VISIBLE_DEVICES=0,1 mmseqs easy-search examples/QUERY.fasta targetDB_gpu re
 
 #### Database larger than GPU memory
 MMseqs2-GPU efficiently processes databases that exceed GPU memory by streaming data directly from host RAM using asynchronous CUDA streams. If the database fits into host RAM but exceeds GPU memory, MMseqs2-GPU maintains approximately 60% of its peak performance.
+
 ### Clustering
 
 Before clustering, convert your FASTA database into the MMseqs2 database (DB) format:
@@ -1121,9 +1130,10 @@ Use the parameter `--kmer-per-seq` to set the number of k-mers selected per sequ
 
 The output format of linclust is the same format as in `mmseqs cluster`. See section [Clustering Format](#clustering-format).
 
+### Updating a clustering database using `mmseqs clusterupdate`
+
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="updating-a-database-clustering-using-mmseqs-clusterupdate"></a>
-### Updating a clustering database using `mmseqs clusterupdate`
 
 ![Update clustering](images/cluster-updating-workflow.png)
 
@@ -1181,9 +1191,10 @@ If your seqTaxDB **does not contain Uniprot ids** or you wish to provide an alte
 * For the GTDB database see [Create a seqTaxDB for GTDB](#create-a-seqtaxdb-for-gtdb).
 * For other database types, the mapping must be created manually, as described in section [Create a seqTaxDB by manual annotation of a sequence database](#create-a-seqtaxdb-by-manual-annotation-of-a-sequence-database).
 
+#### Filtering a seqTaxDB
+
 <!--dummy anchor to make sure old URLs will not break-->
 <a name="extract-sequences-of-a-specific-taxon-from-database"></a>
-#### Filtering a seqTaxDB
 
 Once you have a seqTaxDB, you can use `filtertaxseqdb` to retain (or exclude) sequences based on their taxonomic labels. For example, if you wish to retain only sequences of eukaryotic origin:
 
