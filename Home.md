@@ -18,7 +18,7 @@ Table of Contents
     - [Customizing compilation through CMake](#customizing-compilation-through-cmake)
 - [Getting started](#getting-started)
     - [Usage of MMseqs2 modules](#usage-of-mmseqs2-modules)
-    - [Easy workflows](#easy-workflows)
+    - [Easy workflows](#easy-workflows-in-mmseqs2)
     - [Downloading databases](#downloading-databases)
     - [Searching](#searching)
       - [GPU-accelerated search](#gpu-accelerated-search)
