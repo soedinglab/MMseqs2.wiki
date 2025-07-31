@@ -152,7 +152,7 @@ Allocate memory as early as possible. Try not to allocate memory on the heap ins
 # C++ Standard
 
 Try to avoid using too many C++ features. MMseqs2 is coded in a way where we do not use not too many concepts from modern C++.
-Generally you have to support GCC 4.8, this is enforced by the Continuous Integration system.
+Generally you have to support GCC 4.9, this is enforced by the Continuous Integration system.
 It is more like C style C++. We do use classes to organize code. Some STL functionality should be used `std::string`, `std::vector`, sometimes also `std::map` (careful!).
 However, weight any new C++ concept heavily and try to avoid them as much as possible.
 
