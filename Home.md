@@ -926,7 +926,7 @@ The `expandaln` module expands for each centroid hit the cluster members. Here, 
 mmseqs search queryDB uniref30_2103_db res tmp -a
 mmseqs expandaln queryDB uniref30_2103_db res uniref30_2103_db_aln res_expanded
 mmseqs align queryDB uniref30_2103_db_seq res_expanded res_expanded_realign
-mmseqs convertalis queryDB uniref30_2103_db_seq res_expanded res_expanded_realign.m8
+mmseqs convertalis queryDB uniref30_2103_db_seq res_expanded_realign res_expanded_realign.m8
 ```
 
 `res_expanded_realign.m8` will contain the BLAST-tab formatted alignment results (see [Searching](#searching) section).
@@ -953,7 +953,7 @@ sudo vmtouch -t -l -d -w uniref30_2103_db.idx
 mmseqs search queryDB uniref30_2103_db res tmp --db-load-mode 2
 mmseqs expandaln queryDB uniref30_2103_db.idx res uniref30_2103_db.idx res_expanded --db-load-mode 2
 mmseqs align queryDB uniref30_2103_db.idx res_expanded res_expanded_realign --db-load-mode 2
-mmseqs convertalis queryDB uniref30_2103_db.idx res_expanded res_expanded_realign.m8 --db-load-mode 2
+mmseqs convertalis queryDB uniref30_2103_db.idx res_expanded_realign res_expanded_realign.m8 --db-load-mode 2
 ```
 
 ### Translated sequence searching
