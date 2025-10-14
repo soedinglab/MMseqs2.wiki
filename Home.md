@@ -133,7 +133,7 @@ Table of Contents
 Summary
 -------
 MMseqs2 (Many-against-Many searching) is a software suite to search and
-cluster huge sequence sets. MMseqs2 is open source GPL-licensed software
+cluster huge sequence sets. MMseqs2 is open source MIT-licensed software
 implemented in C++ for Linux, Mac OS and Windows. MMseqs2 is designed to run
 on multiple cores and servers, making it highly scalable.
 MMseqs2 matches the sensitivity of BLAST, but with several orders of magnitude faster speed. It can perform profile searches, like PSI-BLAST, but with a speed advantage of up to 400 times faster.
