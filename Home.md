@@ -3113,4 +3113,4 @@ We would also like to thank the developers of the open source libraries used in 
 
 License terms
 -------------
-The software is made available under the terms of the GNU General Public License v3. Its contributors assume no responsibility for errors or omissions in the software.
+The software is made available under the terms of the MIT License. Its contributors assume no responsibility for errors or omissions in the software.
