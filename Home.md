@@ -1032,8 +1032,8 @@ clustering:
     clustering modules with predefined parameters with a single
     iteration.
 
--   *Cascaded clustering* (default) clusters the sequence database using the
-    as first step linclust and then prefiltering, alignment and clustering modules incrementally in three steps.
+-   *Cascaded clustering* (default) clusters the sequence database using linclust
+    as first step and then prefiltering, alignment and clustering modules incrementally in three steps.
 
 #### Clustering criteria 
 
