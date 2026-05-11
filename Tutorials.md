@@ -357,7 +357,7 @@ This visualization can be created for the contigs assignments as well as for the
 
 To create a Kraken report (`--report-mode 0`) for the contig: 
 
-    mmseqs taxonomyreport swissprot assignRes contigReport.txt --report-mode 0
+    mmseqs taxonomyreport swissprot assignments contigReport.txt --report-mode 0
 
 ## Learn more...
 The [MMseqs2 Wiki](https://github.com/soedinglab/MMseqs2/wiki#taxonomy-assignment) provides further information about other taxonomic modules in MMseqs2 (e.g., creating subdbs of a seqTaxDb) and the various parameter values (e.g., controlling the LCA modes).
