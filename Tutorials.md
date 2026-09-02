@@ -83,7 +83,7 @@ hospital day 8. It returned 14 million short nucleotide sequences
 
 The authors of the study removed all human reads using Kraken (Wood and
 Salzberg 2014) and released a much smaller set of 226,908 reads on the
-SRA (<https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi>). Kraken
+SRA (<https://www.ncbi.nlm.nih.gov/sra/docs/>). Kraken
 extracts short nucleotide subsequences of length k, also called
 k-mers, and compares them to a reference database where k-mers point
 to taxonomic labels. In case of exact matching it is able to assign
