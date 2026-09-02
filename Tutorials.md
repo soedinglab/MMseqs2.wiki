@@ -26,8 +26,15 @@ We will use [Conda](https://conda.io/projects/conda/en/latest/user-guide/getting
 to setup all required software for this tutorial. If you haven't setup
 Conda yet, please do so first and then execute:
 
-    conda create -n tutorial -c conda-forge -c bioconda mmseqs2 plass megahit prodigal hmmer sra-tools
+    # Use tutorial environment for run tools
+    conda create -n tutorial -c conda-forge -c bioconda mmseqs2 plass megahit prodigal hmmer
+
+    # Use sra environment for SRA related tasks
+    conda create -n sra -c conda-forge -c bioconda sra-tools
+
+    # conda activate / deactivate environment example command
     conda activate tutorial
+    conda deactivate
 
 The generic syntax for `mmseqs` and `plass` calls is always the
 following:
