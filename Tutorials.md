@@ -211,7 +211,7 @@ character.
 We now get a list of all queries that were **filtered out**, meaning
 they were annotated as pathogenic.
 
-    grep -Pv '\t1$' lca_only_pathogen.index > pathogenic_read_ids
+    grep -v $'\t1$' lca_only_pathogen.index > pathogenic_read_ids
 
 With a few more commands we can convert our taxonomic labels back into a
 FASTA file:
