@@ -100,6 +100,7 @@ Table of Contents
 - [How to run MMseqs2 on multiple servers using MPI](#how-to-run-mmseqs2-on-multiple-servers-using-mpi)
 - [How to run MMseqs2 on multiple servers using batch systems](#how-to-run-mmseqs2-on-multiple-servers-using-batch-systems)
 - [Frequently Asked Questions](#frequently-asked-questions)
+    - [How to cluster protein sets with more than 4B sequences](#how-to-cluster-protein-sets-with-more-than-4b-sequences)
     - [How to set the right alignment coverage to cluster](#how-to-set-the-right-alignment-coverage-to-cluster)
     - [How do parameters of CD-HIT relate to MMeqs2](#how-do-parameters-of-cd-hit-relate-to-mmseqs2)
     - [How does MMseqs2 compute the sequence identity](#how-does-mmseqs2-compute-the-sequence-identity)
@@ -2529,6 +2530,15 @@ Frequently Asked Questions
 --------------------------
 
 This section describes common questions.
+
+
+### How to cluster protein sets with more than 4B sequences
+The default MMseqs2 binary only support 32-bit (~4B sequences), however, we have a 64-bit build which raises the limit to 2^64 entries. The rest of the workflow is unchanged: `createdb`, `linclust`, `cluster` etc. work exactly as with the standard binary.
+
+```
+# precompiled binary
+wget https://mmseqs.com/latest/mmseqs-linux-avx2-64bit.tar.gz; tar xvfz mmseqs-linux-avx2-64bit.tar.gz; export PATH=$(pwd)/mmseqs/bin/:$PATH
+```
 
 ### How to set the right alignment coverage to cluster 
 MMseqs2 has three modes to control the sequence length overlap "coverage": `--cov-mode` (`0`) bidirectional, (`1`) target coverage, (`2`) query coverage and (`3`) target-in-query length coverage. In the context of `cluster` or `linclust`, the query is seen representative sequence and target is a member sequence. The `--cov-mode` flag also automatically sets the `--cluster-mode`. 
